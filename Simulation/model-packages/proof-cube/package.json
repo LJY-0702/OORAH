@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "proof-cube",
+  "asset": "model.glb",
+  "mesh_index": 0,
+  "license": "CC0-1.0",
+  "provenance": "Original BASTION geometric fixture",
+  "dimensions_m": [
+    2,
+    2,
+    2
+  ]
+}

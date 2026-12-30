@@ -1,0 +1,212 @@
+{
+ "schema": "bastion.lab-jobs/1",
+ "first": "smoke",
+ "reserve_gb": 20,
+ "files": {
+  "hipparcos": {
+   "path": "{sim}/.setup-cache/environment-assets/hipparcos.fits",
+   "sha256": "35825e9c14fc972829b3a24df3777aca097359b833f7f1c8713395d93f3d05c9",
+   "release": {"tag": "run-20261224-v1-acceptance-4", "asset": "hipparcos.fits"},
+   "how": "登入 gh 後執行 Ensure-LabEnvironment.ps1，會從私有 Release 下載（63 MB）；雜湊不對時先把舊檔移到別處。網站每次產生的檔案內容都不同，不能從網站下載代替"
+  }
+ },
+ "jobs": [
+  {
+   "name": "smoke",
+   "title": "冒煙：派工、執行、帶回",
+   "issues": [96],
+   "estimate_min": [2, 3], "timeout_min": 20, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_all.py", "--only", "od_chain,designed_world,solar_system,gmat", "--report", "{job}/checks.json"]}
+   ],
+   "passes_when": "四支檢查都通過（純 Python、天文資料、GMAT 各有用到）",
+   "returns": ["checks.json"]
+  },
+  {
+   "name": "progress-ps7",
+   "title": "T27：Windows 上的 PowerShell 7 進度與紅字",
+   "issues": [43],
+   "after": ["smoke"],
+   "estimate_min": [1, 3], "timeout_min": 15, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_progress_output.py", "--report", "{job}/progress-output.json"], "forbid": "NOT tested"}
+   ],
+   "passes_when": "全部通過，而且 menu_console 有測到 pwsh（輸出沒有 NOT tested）",
+   "returns": ["progress-output.json"]
+  },
+  {
+   "name": "worlds-v3",
+   "title": "第 3 版開發世界，種子 1–3",
+   "issues": [37, 71],
+   "after": ["smoke"],
+   "estimate_min": [6, 20], "timeout_min": 60, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/build_designed_world.py", "--seed", "1", "--output", "{job}/world-1"], "output": "{job}/world-1"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-1"]},
+    {"args": ["tools/build_designed_world.py", "--seed", "2", "--output", "{job}/world-2"], "output": "{job}/world-2"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-2"]},
+    {"args": ["tools/build_designed_world.py", "--seed", "3", "--output", "{job}/world-3"], "output": "{job}/world-3"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-3"]}
+   ],
+   "passes_when": "三個世界的條件全部符合。不符合時不可以放寬條件或換種子",
+   "returns": ["world-*/designed-world.json"]
+  },
+  {
+   "name": "image-worlds",
+   "title": "真實世界的影像鏈檢查（縮小：第一個小時）",
+   "issues": [34],
+   "after": ["worlds-v3"], "needs": ["hipparcos"],
+   "estimate_min": [4, 15], "timeout_min": 45, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_image_worlds.py", "--world", "{jobs}/worlds-v3/world-1", "--stars", "{outputs}/stars-v12.npz", "--output", "{job}/chain", "--workers", "{workers}"], "output": "{job}/chain"}
+   ],
+   "passes_when": "所有檢查通過",
+   "returns": ["chain/images-timing.json", "chain/noisy/od/losses.json", "chain/noisy/od/score.json"]
+  },
+  {
+   "name": "scenario-50x500",
+   "title": "50 顆觀測者 × 500 個目標的情境（多世界與續跑驗證用）",
+   "issues": [],
+   "after": ["smoke"],
+   "estimate_min": [1, 3], "timeout_min": 15, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/build_population_campaign.py", "--output", "{job}/campaign"], "output": "{job}/campaign"}
+   ],
+   "passes_when": "情境產生並通過格式檢查。觀測者、目標與相機和既有的 T01 情境相同，只有星點的顯示設定不同",
+   "returns": ["campaign/campaign.json"]
+  },
+  {
+   "name": "benchmark-full",
+   "title": "T26：縮短的跑分對完整掃描",
+   "issues": [44],
+   "after": ["smoke"],
+   "estimate_min": [40, 75], "timeout_min": 150, "disk_gb": 85,
+   "steps": [
+    {"args": ["tools/build_scenario.py", "--spec", "{sim}/scenarios/specs/v1-5x50.json", "--no-check", "--output", "{job}/scenario-5x50"], "output": "{job}/scenario-5x50"},
+    {"args": ["tools/verify_benchmark.py", "--full", "--long-scenario", "{job}/scenario-5x50/scenario.json", "--report", "{job}/verify-benchmark.json"]}
+   ],
+   "passes_when": "matches_full_scan（建議值與完整掃描相同）、wall_time（5 分鐘以內）與其他檢查都通過",
+   "returns": ["verify-benchmark.json"]
+  },
+  {
+   "name": "multi-world-full",
+   "title": "T07：多世界完整版",
+   "issues": [],
+   "after": ["scenario-50x500"],
+   "estimate_min": [15, 45], "timeout_min": 120, "disk_gb": 20,
+   "steps": [
+    {"args": ["tools/verify_multi_world.py", "--full", "--scenario-a", "{jobs}/scenario-50x500/campaign/world-01.json", "--report", "{job}/verify-multi-world.json"]}
+   ],
+   "passes_when": "四項檢查都通過",
+   "returns": ["verify-multi-world.json"]
+  },
+  {
+   "name": "resume-full",
+   "title": "T06：中斷後續跑",
+   "issues": [],
+   "after": ["scenario-50x500"],
+   "estimate_min": [10, 30], "timeout_min": 90, "disk_gb": 20,
+   "steps": [
+    {"args": ["tools/verify_resume.py", "--scenario", "{jobs}/scenario-50x500/campaign/world-01.json", "--report", "{job}/verify-resume.json"]}
+   ],
+   "passes_when": "六項檢查都通過",
+   "returns": ["verify-resume.json"]
+  },
+  {
+   "name": "geometry-v1",
+   "title": "對 v1 驗收的影像補做幾何驗證",
+   "issues": [67],
+   "after": ["smoke"],
+   "estimate_min": [2, 20], "timeout_min": 60, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_image_geometry.py", "--run", "{acceptance_run}", "--output", "{job}/report"], "output": "{job}/report"}
+   ],
+   "passes_when": "exit 0，而且 geometry-report.md 各項的結論是通過；「沒有測到」的項目不算通過，要看原因",
+   "returns": ["report/geometry-report.md", "report/geometry-report.json"]
+  },
+  {
+   "name": "star-removal",
+   "title": "V2-17：兩種去除星星的做法，整個世界、每秒 1 張",
+   "issues": [69],
+   "after": ["image-worlds"], "needs": ["hipparcos"],
+   "estimate_min": [30, 180], "timeout_min": 420, "disk_gb": 4,
+   "steps": [
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/exact-both", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "both", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/exact-m1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "m1", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/wrong-both", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "both", "--catalogue-error", "0.2", "0.02", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/wrong-m1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "m1", "--catalogue-error", "0.2", "0.02", "--images-only", "--workers", "{workers}"]}
+   ],
+   "passes_when": "四次都跑完。這是比較，沒有及格線；結論由讀結果的人寫",
+   "returns": ["*/images-timing.json", "*/noisy/od/losses.json", "*/noisy/od/score.json"]
+  },
+  {
+   "name": "image-chain",
+   "title": "V2-05：影像到目錄，三個開發世界、每一幀",
+   "issues": [34],
+   "after": ["image-worlds"], "needs": ["hipparcos"],
+   "estimate_min": [100, 330], "timeout_min": 720, "disk_gb": 4,
+   "steps": [
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/world-1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-2", "--output", "{job}/world-2", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-3", "--output", "{job}/world-3", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--workers", "{workers}"]}
+   ],
+   "passes_when": "三次都跑完，再看每個 score.json 有沒有達到 07 第 3 節；沒達到時看 losses.json 損失在哪一段，並用乾淨影像再跑那個世界（07 以乾淨影像驗收；含雜訊較嚴，所以先看）",
+   "return_limit_mb": 15, "returns": ["*/images-timing.json", "world-1/noisy/detections.npz", "*/noisy/od/losses.json", "*/noisy/od/score.json"]
+  },
+  {
+   "name": "image-chain-all",
+   "title": "V2-05：不靠真值挑影像，一個世界的每一張（360 萬張）",
+   "issues": [34],
+   "after": ["image-chain"], "needs": ["hipparcos"],
+   "estimate_min": [450, 1260], "timeout_min": 2160, "disk_gb": 4,
+   "steps": [
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/world-1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--coverage", "all", "--block", "1000", "--workers", "{workers}"]}
+   ],
+   "passes_when": "跑完，而且找到率、配對率與軌道合格率和 image-chain 的世界 1 相近；差距要說明",
+   "returns": ["*/images-timing.json", "*/noisy/od/losses.json", "*/noisy/od/score.json"]
+  },
+  {
+   "name": "study-b",
+   "title": "研究 B：觀測條件",
+   "issues": [62],
+   "after": ["smoke"],
+   "estimate_min": [60, 220], "timeout_min": 360, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/build_designed_world.py", "--seed", "201", "--output", "{job}/world-201"], "output": "{job}/world-201"},
+    {"args": ["tools/build_designed_world.py", "--seed", "202", "--output", "{job}/world-202"], "output": "{job}/world-202"},
+    {"args": ["tools/build_designed_world.py", "--seed", "203", "--output", "{job}/world-203"], "output": "{job}/world-203"},
+    {"args": ["tools/run_observation_study.py", "--worlds", "{job}/world-201", "{job}/world-202", "{job}/world-203", "--output", "{job}/study", "--workers", "{workers}"]}
+   ],
+   "passes_when": "跑完並產生 study.json。這是比較，沒有及格線；結論由讀結果的人寫",
+   "returns": ["world-*/designed-world.json", "study/study.json", "study/report.md", "study/timing.json", "study/curves/*.svg"]
+  },
+  {
+   "name": "acceptance-worlds",
+   "title": "最終驗收世界，種子 101–103",
+   "issues": [37, 34],
+   "after": ["image-chain"],
+   "wait": "image-chain 在三個開發世界都達到 07 第 3 節的門檻，而且 M1–M5 的方法（包含台上用的 C++ 版）都已定案。在那之前不可以產生或查看"
+  },
+  {
+   "name": "geometry-reference",
+   "title": "用 Unreal 高解析度參考檢查感測器影像的小光點",
+   "issues": [67],
+   "after": ["smoke"],
+   "wait": "v2 之後再做（v2 不用 Unreal）。先要有一個 Unreal 感測器影像的 run；目前實驗室只有 v1 影像。做法在 03 第 2 節「影像幾何驗證」"
+  },
+  {
+   "name": "acceptance-3h",
+   "title": "T28、T29：同一情境重跑 3 小時驗收",
+   "issues": [45, 46],
+   "after": ["smoke"],
+   "wait": "v2 之後再做（v2 不用 Unreal）。T28 與 T29 的程式還沒做；做完後用選單選項 3，上次實測 4 小時 12 分、輸出 1.7 GB"
+  },
+  {
+   "name": "show-render",
+   "title": "展示世界的完整渲染",
+   "issues": [37],
+   "after": ["acceptance-worlds", "acceptance-3h"],
+   "wait": "v2 之後再做（v2 不用 Unreal）。要先有最終驗收世界、T28、T29，並由使用者啟動"
+  }
+ ]
+}

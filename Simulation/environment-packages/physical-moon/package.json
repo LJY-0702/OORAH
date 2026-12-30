@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "physical-moon",
+  "asset": "model.glb",
+  "asset_sha256": "f1659801883023ab1a01f507537848cf5b3a51e42369db66dd5ea32133ada024",
+  "mesh_index": 0,
+  "license": "LicenseRef-NASA-Media",
+  "provenance": "Original BASTION untextured sphere; NASA Moon Fact Sheet radius reference",
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>軌道世界 · 模擬進度</title>
+<style>
+body{margin:0;background:#091320;color:#eef5ff;font:16px system-ui;display:grid;place-items:center;min-height:100vh}
+main{width:min(1100px,92vw);padding:24px 0}h1{font-size:25px}#duration{font-size:clamp(20px,4vw,30px);font-variant-numeric:tabular-nums}
+#map{width:100%;height:360px;background:#07101b;border:1px solid #28445c;border-radius:12px}#preview{max-width:320px;width:100%;border-radius:8px}#activity{color:#ffd170}.legend{font-size:14px}
+progress{width:100%;height:18px;accent-color:#68c8ff}p{color:#acbfd5;line-height:1.7}#error{color:#ffb4ab;white-space:pre-wrap}
+</style>
+<main><h1>世界模擬進行中</h1><div id="duration">讀取進度…</div><progress id="bar" max="100" value="0"></progress>
+<p id="phase">模擬完成後，這個頁面會自動顯示小地圖。</p><canvas id="map" aria-label="即時軌道小地圖"></canvas><p class="legend">藍色：50 顆觀測衛星　灰色：500 個目標　黃色：近期擷取衛星　紅色：mask 入鏡目標</p><p id="activity">讀取即時世界…</p><img id="preview" hidden alt="最近完成的衛星擷取畫面"><p id="basis"></p><p>每 2 秒更新。高亮顯示最近完成的擷取；GPU 當下排程尚無遙測，保存佇列可能造成延遲。</p><p id="error" role="alert"></p></main>
+<script>
+function duration(seconds){const s=Math.floor(seconds);return Math.floor(s/86400)+'天 '+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function drawMap(world){const c=document.getElementById('map'),dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#07101b';g.fillRect(0,0,w,h);g.strokeStyle='#203649';g.lineWidth=1;for(let x=0;x<=12;x++){g.beginPath();g.moveTo(x*w/12,0);g.lineTo(x*w/12,h);g.stroke()}for(let y=0;y<=6;y++){g.beginPath();g.moveTo(0,y*h/6);g.lineTo(w,y*h/6);g.stroke()}const sats=new Set(world.captures.map(e=>e.observer_id)),targets=new Set(world.captures.flatMap(e=>e.targets)),points=new Map(),angle=world.era0+7.292115e-5*world.timestamp_s;for(const e of world.entities){const [x,y,z]=e.position_m,lon=Math.atan2(y,x)-angle,lat=Math.atan2(z,Math.hypot(x,y)),px=((lon+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)/(2*Math.PI)*w,py=(.5-lat/Math.PI)*h,active=e.kind==='observer'?sats.has(e.id):targets.has(e.id);points.set(e.kind+e.id,[px,py]);g.fillStyle=active?(e.kind==='observer'?'#ffd170':'#ff687b'):(e.kind==='observer'?'#68c8ff':'#8291a3');g.beginPath();g.arc(px,py,active?6:e.kind==='observer'?3:1.5,0,2*Math.PI);g.fill();if(active){g.font='12px system-ui';g.fillText(e.id,Math.min(px+8,w-100),Math.max(14,py-8))}}g.strokeStyle='#ffd170';for(const e of world.captures){const a=points.get('observer'+e.observer_id);for(const id of e.targets){const b=points.get('object'+id);if(a&&b&&Math.abs(a[0]-b[0])<w/2){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}}}g.fillStyle='#acbfd5';g.fillText('經度 −180° → +180° · 緯度 +90° → −90°',12,h-12)}
+async function updateMap(){try{const r=await fetch('/live.json',{cache:'no-store'});if(!r.ok)return;const world=await r.json();drawMap(world);document.getElementById('basis').textContent=world.basis;document.getElementById('activity').textContent=world.captures.length?world.captures.map(e=>e.observer_id+' → '+(e.targets.length?'入鏡目標 '+e.targets.join('、'):'前後緩衝／主mask無目標')+'（'+e.timestamp_s.toFixed(2)+' 秒）').join('；'):'目前無近期擷取，顯示普通小地圖。';const img=document.getElementById('preview');img.hidden=!world.preview;if(world.preview)img.src='/live.jpg?t='+world.preview.capture_index}catch(e){document.getElementById('activity').textContent='即時小地圖暫時無法更新。'}}
+async function update(){try{const r=await fetch('/progress.json',{cache:'no-store'});if(!r.ok)throw Error('無法讀取進度');const p=await r.json();
+await updateMap();
+document.getElementById('duration').textContent=duration(p.elapsed_s)+' / '+duration(p.total_s)+' ('+p.percent.toFixed(p.percent<1?4:2)+'%)';
+document.getElementById('bar').value=p.percent;document.getElementById('error').textContent='';
+if(p.status==='failed'){document.querySelector('h1').textContent='模擬停止';document.getElementById('error').textContent=typeof p.error==='object'?p.error.message:String(p.error||'請查看本次執行的錯誤記錄');return}
+if(p.map_ready){location.reload();return}
+if(p.status==='recording_backpressure'){document.querySelector('h1').textContent='世界模擬 · 正在保存錄影片段';document.getElementById('phase').textContent='錄影速度已自動調整，保留全部影格。待處理 '+p.consumer_backlog+' 張，已處理 '+p.consumed_captures+' 張。';setTimeout(update,2000);return}
+document.querySelector('h1').textContent='世界模擬進行中';
+document.getElementById('phase').textContent=p.status==='precomputing'?'正在準備軌跡 '+Number(p.trajectory_percent||0).toFixed(2)+'%，世界尚未開始推進。':p.percent>=100?'模擬完成，正在完成影片、小地圖與資料驗證。':p.status==='starting'||p.status==='initializing'?'正在初始化世界。':'世界持續推進中；已擷取 '+p.captures+' 張，已處理 '+p.consumed_captures+' 張。'+(p.capture_inactive_speed_x===null?'':' 未啟動截錄速度 '+Number(p.capture_inactive_speed_x).toFixed(2)+'×。');
+}catch(e){document.getElementById('error').textContent='連線暫時中斷，2 秒後重試。'}setTimeout(update,2000)}update();
+</script></html>

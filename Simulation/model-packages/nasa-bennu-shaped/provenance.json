@@ -1,0 +1,31 @@
+{
+  "source": {
+    "files": [
+      "bennu.stl"
+    ],
+    "display_name": "Synthetic metre-scale Bennu-shaped object",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Printing/Asteroid%20101955%20Bennu/Asteroid%20101955%20Bennu.stl",
+    "scale_notice": "Original NASA Bennu shape uniformly resized to 2.5 m longest span; not actual Bennu size or a measured meteorite",
+    "mass_notice": "5000 kg synthetic mass assumption; not Bennu measured mass"
+  },
+  "converter": "Simulation/assets/build_packages.py",
+  "source_sha256": {
+    "bennu.stl": "b73419a201cc41cf855197c4b1ffd263b961fa2535b0bf138705c6ec22acc187"
+  },
+  "properties": {
+    "scale_factor": 4.419616024952056,
+    "geometry_center_source_units": [
+      0.001730009913444519,
+      0.0010899901390075684,
+      0.009745001792907715
+    ],
+    "dimensions_m": [
+      2.44568291500706,
+      2.4275182556742747,
+      2.5
+    ],
+    "com": "AABB geometric center assumed COM",
+    "inertia": "uniform bounding box estimate",
+    "materials": "opaque; source node transforms baked; NASA textures omitted; unsupported material extensions omitted"
+  }
+}

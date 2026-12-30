@@ -1,0 +1,46 @@
+{
+  "contract": "bastion.designed-world-spec/1",
+  "conditions_version": 1,
+  "source": "07_v2規格.md section 3, table 設計條件第 1 版 (fixed before any improved M4 score existed; do not tune to scores)",
+  "scenario": {
+    "epoch_utc": "2026-10-12T00:00:00Z",
+    "duration_s": 7200,
+    "fps": 30,
+    "force_model": "point_mass",
+    "camera_profile": "wide",
+    "target_model": "nasa-landsat7",
+    "observers": {"count": 50, "source": "stargaze-gmat-50-10.json"}
+  },
+  "conditions": {
+    "observers": 50,
+    "duration_s": 7200,
+    "event_merge_gap_frames": 10,
+    "eligible_min_events": 3,
+    "eligible_count": [50, 80],
+    "long_event_min_s": 10,
+    "min_long_events": 3,
+    "min_long_event_observers": 2,
+    "max_gap_s": 3600,
+    "bystander_events": [1, 2],
+    "min_bystander_ratio": 0.5,
+    "orbit": {"orbit_classes": ["bound"], "min_perigee_alt_m": 500000, "max_apogee_alt_m": 2000000, "max_eccentricity": 0.1}
+  },
+  "pool": {
+    "chunk": 250,
+    "max_candidates": 40000,
+    "perigee_alt_m": [500000, 1200000],
+    "shells": [
+      {"name": "near_circular", "eccentricity": [0.0, 0.02]},
+      {"name": "moderate_ellipse", "eccentricity": [0.02, 0.1]}
+    ]
+  },
+  "selection": {"eligible": 65, "bystanders": 65},
+  "notes": {
+    "event": "one observer x one object visible run; frame gaps <= event_merge_gap_frames are merged (same rule as od_chain.evaluate)",
+    "long_event": "(last - first visible frame) / fps >= long_event_min_s; the long events themselves must come from >= min_long_event_observers observers",
+    "gap": "start of an event minus the latest end of all earlier events of that object, over all its events; overlapping events count as 0",
+    "leftovers": "an object with >= eligible_min_events events that breaks a row, or that is never seen, may not be in the world",
+    "orbit": "LEO = apogee altitude <= 2000 km (inference); near-circular e < 0.02, moderate ellipse e 0.02-0.1, which is the largest e a 500 km perigee allows in LEO (inference)",
+    "selection": "eligible 65 is the middle of 50-80; bystanders 1:1 is above the required half (inference). Objects are taken in draw order, so nothing is ranked by difficulty."
+  }
+}

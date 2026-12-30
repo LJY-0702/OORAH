@@ -1,0 +1,4 @@
+NASA Goddard Blue Marble 2002: Reto Stoeckli, Robert Simmon; MODIS groups, USGS EROS/Flagstaff. https://visibleearth.nasa.gov/images/57723/the-blue-marble
+NASA media guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/ ; no endorsement. Historical mosaic, not current weather.
+Original BASTION geodetic ellipsoid tessellation and UV mapping; NGA WGS84 a=6378137 m, 1/f=298.257223563. Texture embedded unchanged; physical-scale geometry. Unlit display approximation, no day/night illumination or atmosphere.
+NGA.STND.0036_1.0.0 2014-07-08 defining parameters: https://earth-info.nga.mil/?action=wgs84&dir=wgs84

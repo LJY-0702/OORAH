@@ -1,0 +1,70 @@
+{
+  "contract": "bastion.model",
+  "schema_version": 1,
+  "model_id": "kenney-banana",
+  "display_name": "Kenney stylized banana",
+  "body_origin": "center_of_mass",
+  "render_scope": "opaque_static_pbr",
+  "asset": {
+    "file": "model.glb",
+    "sha256": "ce56d5ab5e6cf802b546f995fa0c7a280e7182b79101380a4ba3363570788874",
+    "mesh_index": 0
+  },
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0.5,
+      -0.5,
+      -0.5,
+      0.5
+    ]
+  },
+  "dimensions_m": [
+    0.25,
+    0.05461433187609617,
+    0.07771445119491996
+  ],
+  "mass_kg": 0.12,
+  "inertia_kg_m2": [
+    [
+      9.022261170799972e-05,
+      0,
+      0
+    ],
+    [
+      0,
+      0.0006853953592452759,
+      0
+    ],
+    [
+      0,
+      0,
+      0.0006548272524627237
+    ]
+  ],
+  "physical_provenance": {
+    "dimensions": {
+      "kind": "estimated",
+      "source": "Stylized banana scaled to assumed 0.25 m longest dimension, not a scan or measurement"
+    },
+    "mass": {
+      "kind": "synthetic_assumption",
+      "source": "0.12 kg synthetic banana mass assumption"
+    },
+    "inertia": {
+      "kind": "estimated",
+      "source": "Uniform bounding box about assumed geometric-center COM; no measured inertia"
+    }
+  },
+  "license": {
+    "spdx": "CC0-1.0",
+    "source": "https://kenney.nl/media/pages/assets/food-kit/83086fa91c-1719418518/kenney_food-kit.zip",
+    "notice_file": "LICENSE.txt",
+    "redistribution_allowed": true,
+    "dataset_use_allowed": true
+  }
+}

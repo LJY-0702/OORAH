@@ -1,0 +1,198 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "bastion.celestial_snapshot"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epoch_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "frame_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "elapsed_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "time_scale": {
+      "const": "TDB"
+    },
+    "jd_tdb": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "frame": {
+      "const": "ICRS_aligned_SSB"
+    },
+    "units": {
+      "const": "SI"
+    },
+    "time_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "maxItems": 255
+    },
+    "bodies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "body_id": {
+            "enum": [
+              "sun",
+              "mercury",
+              "venus",
+              "earth",
+              "moon",
+              "mars",
+              "jupiter",
+              "saturn",
+              "uranus",
+              "neptune"
+            ]
+          },
+          "represented_naif_id": {
+            "type": "integer"
+          },
+          "ephemeris_target_id": {
+            "type": "integer"
+          },
+          "center_id": {
+            "const": 0
+          },
+          "center_kind": {
+            "enum": [
+              "body_center",
+              "system_barycenter_proxy"
+            ]
+          },
+          "position_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "velocity_m_s": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "orientation": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "body_id",
+          "represented_naif_id",
+          "ephemeris_target_id",
+          "center_id",
+          "center_kind",
+          "position_m",
+          "velocity_m_s",
+          "orientation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 10,
+      "maxItems": 10
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "bastion-de440s"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "kernel_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "kernel_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "coverage_jd_tdb": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "snapshot_id",
+    "epoch_utc",
+    "frame_index",
+    "fps",
+    "elapsed_s",
+    "timestamp_utc",
+    "time_scale",
+    "jd_tdb",
+    "frame",
+    "units",
+    "time_assumptions",
+    "bodies",
+    "producer",
+    "coverage_jd_tdb"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bastion.invalid/contracts/celestial_snapshot-1.schema.json"
+}

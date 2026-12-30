@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "Pillow",
+  "version": "12.2.0",
+  "filename": "pillow-12.2.0-cp313-cp313-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/3f/82/8a3739a5e470b3c6cbb1d21d315800d8e16bff503d1f16b03a4ec3212786/pillow-12.2.0-cp313-cp313-win_amd64.whl",
+  "sha256": "390ede346628ccc626e5730107cde16c42d3836b89662a115a921f28440e6a3b",
+  "source": "https://github.com/python-pillow/Pillow/tree/12.2.0",
+  "license": "MIT-CMU",
+  "usage": "replay/annotations.py: strict PNG mask decoding; no image editing"
+}

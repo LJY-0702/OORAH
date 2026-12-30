@@ -1,0 +1,14 @@
+{
+  "purpose": "V2-13: which scenes and noise seeds tune M1 on linear 16-bit sensor images, and which are held out. Committed before any M1 change was scored. Do not edit after scoring; add a new split instead.",
+  "worlds": "designed development worlds, seeds 1-3 (07 section 3); acceptance seeds 101-103 are refused",
+  "development": {
+    "scenes": [{"seed": 1, "from_frame": 0, "to_frame": 108000}, {"seed": 2, "from_frame": 0, "to_frame": 108000}],
+    "noise_seed": 13, "event_seed": 1
+  },
+  "held_out": {
+    "scenes": [{"seed": 1, "from_frame": 108000, "to_frame": 216000}, {"seed": 3, "from_frame": 0, "to_frame": 216000}],
+    "noise_seed": 29, "event_seed": 2
+  },
+  "events": "random events (observer x object), not chosen by brightness; consecutive frames from the middle of each",
+  "rule": "constants of od/m1.py come from the sensor model or from the development side only; the held-out side is scored once, after they are fixed. M2-M5 are never run to choose a constant."
+}

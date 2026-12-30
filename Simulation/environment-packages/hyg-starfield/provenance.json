@@ -1,0 +1,20 @@
+{
+  "source": {
+    "files": [
+      "hyg-v41.csv"
+    ],
+    "url": "https://raw.githubusercontent.com/astronexus/HYG-Database/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/CURRENT/hygdata_v41.csv"
+  },
+  "converter": "Simulation/assets/build_packages.py",
+  "source_sha256": {
+    "hyg-v41.csv": "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd"
+  },
+  "properties": {
+    "star_count": 5070,
+    "epoch_equinox": "2000.0",
+    "ra_units": "hours",
+    "dec_units": "degrees",
+    "render_shell_radius_m": 100000000.0,
+    "brightness": "schematic monotonic apparent magnitude; finite angular quads, no sensor PSF"
+  }
+}

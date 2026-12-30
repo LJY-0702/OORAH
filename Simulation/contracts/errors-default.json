@@ -1,0 +1,31 @@
+{
+  "schema": "bastion.errors/1",
+  "seed": 0,
+  "angle_noise": {
+    "enabled": false,
+    "sigma_arcsec": 1.0
+  },
+  "missed_detection": {
+    "enabled": false,
+    "probability": 0.0
+  },
+  "false_alarm": {
+    "enabled": false,
+    "mean_per_frame": 0.0
+  },
+  "timestamp": {
+    "enabled": false,
+    "sigma_s": 0.0
+  },
+  "observer_position": {
+    "enabled": false,
+    "residual_min_m": 0.085,
+    "residual_max_m": 5.0
+  },
+  "attitude": {
+    "enabled": false,
+    "pitch_arcsec": 1.0,
+    "yaw_arcsec": 1.0,
+    "roll_arcsec": 10.0
+  }
+}

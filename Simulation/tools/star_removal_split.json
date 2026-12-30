@@ -1,0 +1,21 @@
+{
+  "purpose": "V2-17 and V2-14: which images choose the way M1 removes stars, and which are held out. Committed before any method was scored. Do not edit after scoring; add a new split instead.",
+  "refused_seeds": [11, 12, 13, 101, 102, 103],
+  "development": {
+    "scenes": [
+      {"camera": "star_tracker", "seed": 1, "sequences": 8}, {"camera": "star_tracker", "seed": 2, "sequences": 8}, {"camera": "star_tracker", "seed": 3, "sequences": 8},
+      {"camera": "wide", "seed": 1, "sequences": 4}, {"camera": "wide", "seed": 2, "sequences": 4}
+    ],
+    "noise_seed": 41, "case_seed": 1
+  },
+  "held_out": {
+    "scenes": [
+      {"camera": "star_tracker", "seed": 21, "sequences": 12}, {"camera": "star_tracker", "seed": 22, "sequences": 12},
+      {"camera": "wide", "seed": 21, "sequences": 8}
+    ],
+    "noise_seed": 43, "case_seed": 2
+  },
+  "tested_frames_per_sequence": 8,
+  "seconds_between_frames": 1.0,
+  "rule": "constants come from the camera, from Gaussian noise or from the development side only. The held-out side is scored once, after method and constants are committed."
+}

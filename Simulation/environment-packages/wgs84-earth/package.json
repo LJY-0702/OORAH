@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "wgs84-earth",
+  "asset": "model.glb",
+  "asset_sha256": "377dc7378c605c5b552aef637cfd41daaf7a2172927657aa3da077d9b50d8e0e",
+  "mesh_index": 0,
+  "license": "LicenseRef-NASA-Media",
+  "provenance": "NGA WGS84 ellipsoid; NASA Blue Marble",
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

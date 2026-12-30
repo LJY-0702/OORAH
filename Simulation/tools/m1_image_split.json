@@ -1,0 +1,47 @@
+{
+  "purpose": "V2-04: which existing rendered images score M1, and which of them are held out. Fixed before any M1 score was seen; do not edit after scoring, add a new split instead.",
+  "root": "Simulation/outputs (git-ignored; pass --outputs to score_m1.py)",
+  "image_format": {
+    "rgb": "8-bit RGB PNG after Unreal tone mapping (FinalColorLDR, manual exposure, film toe 0, bloom on, FXAA on, one sample per pixel). Non-linear; no HDR or raw electron counts are stored in these runs.",
+    "exposure": "instantaneous; no motion blur, so no streaks. exposure_s and aperture_m are recorded but not applied.",
+    "mask": "uint16 local ID in R+256*G; used by the scorer only",
+    "truth": "sub-pixel target centre from native/trajectory.bin (Hermite), observer attitude and pinhole camera; same code as the ideal layer"
+  },
+  "sets": {
+    "population": {
+      "run": "t01-tracer-20261106b", "kind": "autonomous", "split_frame": 3600,
+      "content": "50 observers, 500 Landsat-7 targets, 30 FPS, 600 s; 3453 unique images in 161 events; 2654 of them come from satellite-30. Apparent size mostly 1.3 px bounding diameter, plus close passes of 5 to 150 px. Earth never in view."
+    },
+    "special": {
+      "run": "t08-special-unreal2", "kind": "autonomous", "split_frame": 9000,
+      "content": "5 observers, 12 targets (hyperbolic, comet, high ellipse, debris); 2518 images in 12 events; apparent size mostly 2 to 4 px. Earth never in view."
+    },
+    "v1-5x50": {
+      "run": "t04-trigger-5x50", "kind": "autonomous", "all": "development",
+      "content": "5 observers, 50 targets; 54 images, targets 24 to 42 px"
+    },
+    "v1-acceptance": {
+      "run": "rehearsal-run", "kind": "autonomous", "all": "held_out",
+      "content": "5 observers, 50 targets, other seed; 34 images, targets 2.7 and 28 px"
+    },
+    "bennu": {
+      "run": "verify-multi-world-20261116T005434/alone_b", "kind": "autonomous", "all": "held_out",
+      "content": "Bennu-shaped targets, bounding diameter 0.54 px; 33 images"
+    },
+    "earth-a": {
+      "run": "p3-catalogue-300", "kind": "persistent", "observer": "observer-1", "step": 20, "all": "development",
+      "content": "one 100 px target beside the sunlit Earth limb, 60 deg field; only for Earth rejection"
+    },
+    "earth-b": {
+      "run": "keep-local-alpha-m18-m20-v2/01-rotation-alpha", "kind": "persistent", "observer": "observer-3", "step": 20, "all": "held_out",
+      "content": "one large target in front of the sunlit Earth, other viewpoint, 60 deg field; only for Earth rejection"
+    }
+  },
+  "split_rule": "frame < split_frame is development, the rest is held out; 'all' puts the whole set on one side",
+  "not_used": {
+    "same world and times as population": ["t02-smoke", "t02-hangtest-w1", "t05-fixture-run-50x500-60s", "t09-rehearsal-bench", "verify-benchmark-*", "verify-bug-report-*", "verify-consumer-storage-*", "verify-multi-world-*/alone_a", "verify-resume-*"],
+    "same scenes as special": ["t08-special-unreal"],
+    "same scenes as v1-5x50": ["t05-consumer-5x50", "t09-summarize-test"],
+    "older renderer or no scenario file": ["_records", "stargaze-50-10-events", "p2-*", "other p3-*", "native-*"]
+  }
+}

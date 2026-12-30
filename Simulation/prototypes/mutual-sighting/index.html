@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衛星互拍：幾何與身分原型</title>
+<style>
+:root{color-scheme:light;--ink:#17283d;--muted:#52647a;--line:#ccd5df;--accent:#175ca7;--good:#096449;--bad:#a52b2b}
+*{box-sizing:border-box}body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:#f5f7fa;color:var(--ink);margin:0;line-height:1.65}main{max-width:1060px;margin:auto;padding:28px 20px 60px}h1{font-size:26px;line-height:1.4;margin:0 0 12px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:8px 0}small,.muted{color:var(--muted)}section{background:white;border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}.notice{border-left:5px solid var(--accent);padding:10px 14px;background:#eaf1fa}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap}label{display:block}button,select,input{font:inherit}button,select{padding:7px 12px;border:1px solid #95a8bc;border-radius:5px;background:white;color:var(--ink)}button{cursor:pointer;white-space:nowrap}button[aria-selected="true"],button.primary{background:var(--accent);color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eea938;outline-offset:3px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}input[type=range]{width:220px;max-width:100%}input[type=number]{width:130px;padding:6px 8px;border:1px solid #95a8bc;border-radius:5px}.unsure{color:#7a4b00;font-weight:700}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px}th{color:var(--muted)}.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}.badge{font-size:13px;background:#eaf1fa;padding:2px 7px;border-radius:4px}canvas{width:100%;height:auto;display:block;background:#101d30;border-radius:6px}.result{font-size:18px;font-weight:650}.steps{display:flex;flex-wrap:wrap;gap:8px}details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}code{font-size:13px;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.decision{border:2px solid var(--accent)}@media(max-width:650px){main{padding:18px 12px}.grid{grid-template-columns:1fr}section{padding:14px}h1{font-size:23px}th,td{padding:7px}}
+</style>
+<main>
+<header>
+<p class="badge">步驟 05：可丟棄原型，等待你的決定</p>
+<h1>衛星互拍：方向對嗎？地面會認錯誰？</h1>
+<p>兩顆衛星互相拍照。地面收到照片裡的方向後，要從「目錄」（已知物體的名單和位置）找出拍到的是誰。這一頁讓你看三種認法各在什麼時候對、什麼時候錯。</p>
+<p class="notice">這是一個很小的試驗：資料完美、衛星走直線、每顆衛星一台相機。它能說明<strong>道理</strong>，不能告訴你實際上<strong>多常</strong>認錯。</p>
+<p><strong>怎麼用：</strong>選一個情境，看下面的結果；再改「範圍」或「目錄誤差」，看答案什麼時候變錯。所有計算都在你的瀏覽器裡，不用網路。</p>
+</header>
+</header>
+<section aria-labelledby="case-title">
+<h2 id="case-title">1．選一個情境</h2>
+<div class="tabs" role="tablist" aria-label="互拍情境">
+<button role="tab" data-case="simultaneous" aria-selected="true">同時互拍</button>
+<button role="tab" data-case="asynchronous" aria-selected="false">不同時間</button>
+<button role="tab" data-case="close" aria-selected="false">近鄰候選</button>
+<button role="tab" data-case="missing" aria-selected="false">目錄缺物體</button>
+<button role="tab" data-case="ambiguous" aria-selected="false">身分歧義</button>
+</div>
+<p id="guide"></p>
+<div class="controls">
+<label>範圍（角秒）<br><input id="gate" type="number" min="0" max="2000" step="1" value="10"></label>
+<label>目錄把 B 那一帶記偏（公尺）<br><input id="off" type="number" min="0" max="2000" step="1" value="0"></label>
+<label>C 離 B 多遠（公尺）<br><input id="far" type="number" min="1" max="2000" step="1" value="25"></label>
+</div>
+<p class="muted">角秒是很小的角度，3600 角秒等於 1 度。這裡兩顆衛星相距約 200 公里，差 1 公尺大約就是差 1 角秒。</p>
+<div class="controls">
+<label>方向模型<select id="light"><option value="1">算入光行時</option><option value="0">不算光行時</option></select></label>
+<label>時間標記<select id="tag"><option value="mid">曝光中點</option><option value="start">曝光開始</option><option value="end">曝光結束</option></select></label>
+<label>A 相機接收中點：<output id="time-label">6.0 秒</output><br><input id="time" type="range" min="4.5" max="9.5" step="0.1" value="6"></label>
+<button id="reset">重設目前情境</button>
+</div>
+<p class="muted">光行時：光從 B 走到 A 要約 0.67 毫秒，這段時間 B 已經移動了幾公尺，所以 A 看到的是 B 稍早的位置。</p>
+<p class="muted">每張照片曝光 10 毫秒，每秒 10 張。時間可以記在曝光的開始、中間或結束，計算前都會換成中間；換標記不應該改變答案。</p>
+</section>
+<section aria-labelledby="result-title" aria-live="polite">
+<h2 id="result-title">2．三種認法並排</h2>
+<ol>
+<li><strong>最近就選：</strong>目錄裡方向最接近的就是它，不管差多遠。兩個一樣近時分不出來，不算對。</li>
+<li><strong>最近，而且在範圍內：</strong>和第 1 種一樣，但差太多就不認。</li>
+<li><strong>範圍內只有一個才認（謹慎法）：</strong>範圍內有兩個以上說「不確定」，一個都沒有說「無匹配」。</li>
+</ol>
+<p class="muted">第 1、2 種的差別是「範圍」的效果；第 2、3 種的差別是「只能有一個」的效果。認的時候程式看不到真正身分，真正身分只用來打分數。</p>
+<div class="scroll"><table><thead><tr><th>誰拍的</th><th>真正拍到</th><th>目錄裡各物體差幾角秒</th><th>1 最近就選</th><th>2 最近且在範圍內</th><th>3 範圍內只有一個</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="opposition"></p>
+</section>
+<section>
+<h2>3．謹慎法什麼時候幫得上忙，什麼時候也會錯</h2>
+<p>下面是 A 拍 B 的八個例子。例子是刻意挑的，用來把每種情形各演示一次，所以<strong>不能拿來算認錯率</strong>。</p>
+<div class="scroll"><table><thead><tr><th>情形</th><th>設定</th><th>1 最近就選</th><th>2 最近且在範圍內</th><th>3 謹慎法</th><th></th></tr></thead><tbody id="examples"></tbody></table></div>
+<p class="notice"><strong>範圍不能隨便訂。</strong>太窄，目錄稍有誤差就認不出來，甚至只剩錯的那個在範圍內；太寬，錯的物體也會進來。範圍應該由「目錄有多不準」加上「量測有多不準」算出來。10 角秒只是這一頁的例子。</p>
+<p>範圍訂得再好也有極限：如果 B 不在目錄裡，而 C 剛好就在旁邊幾公尺、落在範圍內，單看一個方向就會認錯。這要靠更多次觀測或其他資料才可能分開，本頁沒有試。</p>
+<p class="muted">這裡沒有量測誤差。目錄也沒有誤差時，範圍設成 0 都能認對，所以本頁不能說明「多窄才算太窄」。</p>
+</section>
+<section>
+<h2>4．看畫面，並用另一套算法檢查</h2>
+<div class="grid">
+<div><label>檢視相機<select id="view"><option value="A.cam0">A 的相機</option><option value="B.cam0">B 的相機</option></select></label><canvas id="image" width="640" height="480" aria-label="合成單一點光源與獨立位置對照"></canvas><p class="muted">藍圈是算出的位置，黃十字是另一套算法的位置，白點是模擬的光點。標記有放大。這不是實拍，也不是 Unreal 畫面。</p></div>
+<div><dl id="state"></dl><p id="row-metrics" class="result"></p><details><summary>這個案例怎麼算？</summary><p>一套用三維向量逐步逼近光行時，曝光取 5 個時刻平均；另一套用角度和公式直接解，曝光取 33 個時刻平均。</p><p>兩套共用光速、座標方向和時間標記的約定，這些若寫錯，兩套會一起錯而看不出來。所以另有用紙筆就能算的固定數字，在自動測試裡核對（光行時、三種時間標記、仰角 5° 的相機、進出畫面的時刻）。</p><p>相機 1280×960 像素、水平視角 17.29°，是專案的假設。光點只有一個，沒有試兩個光點黏在一起。</p></details></div>
+</div>
+<details open><summary>故意算錯會差多少？</summary><div class="controls"><label>哪一種錯<select id="fault"><option value="light">忘了算光行時</option><option value="tag">不換算曝光時間標記</option><option value="axis">把相機朝向轉錯 0.1°</option></select></label></div><p id="fault-result"></p><p class="muted">時間標記選「開始」或「結束」時，忘了換算才會有差；選「不算光行時」時，本來就沒有光行時可忘。</p></details>
+</section>
+<section>
+<h2>5．固定案例的檢查</h2>
+<p>五個情境都算一遍，實際上只有 <strong id="n-geo"></strong> 種不同的拍攝幾何、<strong id="n-dec"></strong> 個不同的辨認判斷。換時間標記，或換情境但同一台相機看到同樣的東西，都不算新的證據。</p>
+<div id="summary"></div>
+<div class="scroll"><table><thead><tr><th>方法</th><th>認對</th><th>認錯</th><th>沒有認定</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p class="muted">這是幾個挑出來的判斷，不是認錯率。上表謹慎法沒有認錯，是因為這些案例裡目錄沒有誤差、錯的物體也都在範圍外；第 3 節就有它認錯的例子。第 2、3 種在這些判斷裡結果相同；「只能有一個」的效果也要看第 3 節。</p>
+<h3>進出畫面的時刻</h3>
+<div class="scroll"><table><thead><tr><th>相機／模型</th><th>首／末可見影格</th><th>另一套算法的進／出時刻</th><th>最大時間差</th></tr></thead><tbody id="events"></tbody></table></div>
+<p class="muted">光點至少有 1% 的光落在畫面內就算看得見；另一套算法則看中心點何時跨過邊界。兩者應相差不到一張照片的間隔（0.1 秒）。</p>
+</section>
+<section>
+<h2>6．一顆衛星裝多台相機（示意圖）</h2>
+<p class="notice"><strong>只是示意，和上面的數字無關。</strong>公開論文只說每顆 Starlink 有 2–4 台星象儀、共六種裝法、當時量產型上仰 5°。每台朝哪個方位沒有公開，所以這裡的方向是隨意設的。</p>
+<div class="controls">
+<label>宿主<select id="host"><option>A</option><option>B</option></select></label>
+<label>每星相機數<select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>選相機<select id="camera-slot"><option value="0">第1台</option></select></label>
+<label>方位角 <output id="az-value"></output><br><input id="az" type="range" min="-180" max="180" step="1" value="0"></label>
+<label>上仰角 <output id="tilt-value"></output><br><input id="tilt" type="range" min="-90" max="90" step="1" value="5"></label>
+</div>
+<canvas id="layout" width="720" height="280" aria-label="兩顆衛星的相機指向示意，非真實配置"></canvas>
+<p id="layout-state"></p>
+<p class="muted">圖上只畫方位，上仰角用數字表示。多裝相機不會變成多一顆衛星。</p>
+</section>
+<section>
+<h2>7．這個試驗沒有回答的事</h2>
+<ul>
+<li><strong>地球背景：</strong>B 往地球的方向看，整個畫面背後都是地球，占所有拍攝的一半。實際上這時可能根本看不到 A；這裡沒有計算亮度。</li>
+<li><strong>光行差：</strong>相機自己在高速移動，看到的方向會再偏，以這裡的速度最多約 5 角秒，這裡沒有算。正式製作前要先說定「方向」指的是哪一種。</li>
+<li><strong>直線運動：</strong>衛星走直線，不是真實軌道。</li>
+<li>量測、姿態和時鐘的誤差，兩個光點黏在一起，多台相機的影像，目錄更新和碰撞警報，也都還沒有試。</li>
+</ul>
+</section>
+<section class="decision">
+<h2>請你決定一件事</h2>
+<p><strong>正式設計要不要以這個原則為起點：「範圍內恰好一個候選才認定，其餘標示不確定或無匹配；範圍由目錄和量測的不準程度算出」？</strong></p>
+<p>好處：目錄缺了物體，或兩個候選分不開時，它會說不知道，不會硬選一個。代價：有些本來選最近就會對的，也會變成不確定。它<strong>不保證不會認錯</strong>，第 3 節有例子。</p>
+<p>你決定的是原則，不是 10 角秒這個數字。</p>
+</section>
+<footer><p><strong>來源支持 source-supported：</strong>Roa Vicens 等，Stargaze，AMOS 2026，第 2–3 頁；NASA/JPL NAIF《Aberration Corrections Required Reading》接收光行時章節。<strong>推論 inference：</strong>直線運動、點光源、10 角秒和示意朝向。<strong>專案驗證 project-validated：</strong>本頁由瀏覽器當場算出的合成結果，僅限上述條件。</p><p>可丟棄的原型，正式程式不得匯入。</p></footer>
+</main>
+<script id="engine">
+// Throwaway pure calculator: no DOM, network, production imports or scoring access in ground().
+const Engine=(()=>{
+const C=299792458,AS=180*3600/Math.PI,W=1280,H=960,FOV=17.29,FPS=10,E=.01,F=W/(2*Math.tan(FOV*Math.PI/360));
+const nodes=[[0,.5688888888888889],[-.5384693101056831,.4786286704993665],[.5384693101056831,.4786286704993665],[-.906179845938664,.2369268850561891],[.906179845938664,.2369268850561891]];
+const cases=['simultaneous','asynchronous','close','missing','ambiguous'];
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),scale=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.sqrt(dot(a,a)),unit=a=>scale(a,1/norm(a));
+const at=(s,t)=>add(s.p,scale(s.v,t));
+function sep(a,b){const cross=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];return Math.atan2(norm(cross),dot(a,b))*AS;}
+function axes(q){const y=q.yaw,p=q.pitch||0;return[[-Math.sin(y),Math.cos(y),0],[-Math.sin(p)*Math.cos(y),-Math.sin(p)*Math.sin(y),Math.cos(p)],[Math.cos(p)*Math.cos(y),Math.cos(p)*Math.sin(y),Math.sin(p)]];}
+function ray(q,b,t,lt){const a=at(q.navigation,t);let delay=0;if(lt)for(let k=0;k<8;k++)delay=norm(sub(at(b,t-delay),a))/C;return{d:sub(at(b,t-delay),a),delay};}
+function project(q,d){const[r,v,z]=axes(q),fwd=dot(d,z);return fwd<=0?null:[W/2+F*dot(d,r)/fwd,H/2+F*dot(d,v)/fwd];}
+function unproject(q,p){const[r,v,z]=axes(q);return unit(add(z,add(scale(r,(p[0]-W/2)/F),scale(v,(p[1]-H/2)/F))));}
+function refPixel(q,b,t,lt){const a=q.navigation;let d=b.p.map((x,i)=>x+b.v[i]*t-a.p[i]-a.v[i]*t);if(lt){const av=C*C-dot(b.v,b.v),bv=dot(d,b.v),rr=dot(d,d),delay=rr/(Math.sqrt(bv*bv+av*rr)+bv);d=d.map((x,i)=>x-b.v[i]*delay);}const y=q.yaw,p=q.pitch||0,planar=d[0]*Math.cos(y)+d[1]*Math.sin(y),forward=planar*Math.cos(p)+d[2]*Math.sin(p),side=d[1]*Math.cos(y)-d[0]*Math.sin(y),down=d[2]*Math.cos(p)-planar*Math.sin(p);if(forward<=0)return null;const alpha=Math.atan2(side,forward),beta=Math.atan2(down,Math.hypot(forward,side));return[W/2+F*Math.tan(alpha),H/2+F*Math.tan(beta)/Math.cos(alpha)];}
+function refDirection(q,pixel){const sx=(pixel[0]-W/2)/F,sy=(pixel[1]-H/2)/F,y=q.yaw,p=q.pitch||0,v=[Math.cos(p)*Math.cos(y)-sx*Math.sin(y)-sy*Math.sin(p)*Math.cos(y),Math.cos(p)*Math.sin(y)+sx*Math.cos(y)-sy*Math.sin(p)*Math.sin(y),Math.sin(p)+sy*Math.cos(p)],size=Math.sqrt(v.reduce((s,x)=>s+x*x,0));return v.map(x=>x/size);}
+function predicted(q,b,t,lt,reference=false){let samples=[];if(reference){for(let i=0;i<=32;i++)samples.push([t+E*(i/32-.5),(i===0||i===32?1:i%2?4:2)/96]);}else samples=nodes.map(([x,w])=>[t+E*x/2,w/2]);const pairs=samples.map(([s])=>reference?refPixel(q,b,s,lt):project(q,ray(q,b,s,lt).d));if(pairs.some(p=>p===null))return null;return[0,1].map(k=>pairs.reduce((s,p,i)=>s+p[k]*samples[i][1],0));}
+function erf(x){const sign=x<0?-1:1,a=Math.abs(x),t=1/(1+.3275911*a);return sign*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a));}
+function image(q,b,t,lt){const pixels=new Map;for(const[x,w]of nodes){const p=project(q,ray(q,b,t+E*x/2,lt).d);if(!p)continue;const[u,v]=p;for(let yy=Math.max(0,Math.floor(v)-5);yy<Math.min(H,Math.floor(v)+6);yy++){const fy=(erf((yy+1-v)/Math.SQRT2)-erf((yy-v)/Math.SQRT2))/2;for(let xx=Math.max(0,Math.floor(u)-5);xx<Math.min(W,Math.floor(u)+6);xx++){const fx=(erf((xx+1-u)/Math.SQRT2)-erf((xx-u)/Math.SQRT2))/2,key=yy*W+xx;pixels.set(key,(pixels.get(key)||0)+w/2*fx*fy);}}}let flux=0,sx=0,sy=0;for(const[key,value]of pixels){flux+=value;sx+=(key%W+.5)*value;sy+=(Math.floor(key/W)+.5)*value;}return{centroid:flux?[sx/flux,sy/flux]:null,flux,pixels};}
+const mid=(ts,tag)=>ts+({start:E/2,mid:0,end:-E/2}[tag]);
+const TIE=1e-6,NEIGHBOUR={close:25,missing:1000};
+function ground(d,q,catalogue,lt,gate=10){const ranked=[];for(const[id,b]of catalogue){const p=predicted(q,b,mid(d.timestamp_s,d.exposure_tag),lt);if(p)ranked.push({identity:id,arcsec:sep(d.direction,unproject(q,p))});}ranked.sort((a,b)=>a.arcsec-b.arcsec||(a.identity<b.identity?-1:a.identity>b.identity?1:0));const candidates=ranked.filter(x=>x.arcsec<=gate).map(x=>x.identity),tied=ranked.filter(x=>x.arcsec-ranked[0].arcsec<=TIE).map(x=>x.identity),nearest=tied.length===1?tied[0]:null;return{nearest,nearest_tied:tied.length>1?tied:[],nearest_in_gate:candidates.includes(nearest)?nearest:null,gated:candidates.length===1?candidates[0]:null,status:candidates.length===1?'matched':candidates.length?'uncertain':'unmatched',candidates,residuals:ranked};}
+function scene(){const a={p:[7000000,0,0],v:[0,7500,0]},b={p:[7200000,100000,10000],v:[0,-6500,80]},cameras=[{observer_id:'A.cam0',satellite_id:'A',navigation:a,yaw:0},{observer_id:'B.cam0',satellite_id:'B',navigation:b,yaw:Math.PI}];return{a,b,cameras};}
+const outcome=(answer,truth)=>answer===null?'undecided':answer===truth?'right':'wrong';
+function evaluate(which,lt=true,tag='mid',time=6,gate=10,off=0,far=null){if(far===null)far=NEIGHBOUR[which]??null;const{a,b,cameras}=scene(),rows=[];cameras.forEach((q,k)=>{const target=k?a:b,truth=k?'A':'B',t=time+(which==='asynchronous'&&k?2:0),pixel=predicted(q,target,t,lt),reference=predicted(q,target,t,lt,true);if(!pixel||pixel[0]<0||pixel[0]>=W||pixel[1]<0||pixel[1]>=H)return;const ts=t-({start:E/2,mid:0,end:-E/2}[tag]),d={observer_id:q.observer_id,satellite_id:q.satellite_id,timestamp_s:ts,exposure_tag:tag,exposure_s:E,direction:unproject(q,pixel),pixel};const listed=z=>({p:add(b.p,[0,0,z-off]),v:[...b.v]});let catalogue=k?[['B',b],['A',a]]:[['B',listed(0)],['A',a]];if(!k&&which==='close')catalogue.unshift(['C',listed(far)]);if(!k&&which==='missing')catalogue[0]=['C',listed(far)];if(!k&&which==='ambiguous')catalogue.unshift(['B-alternative',listed(0)]);const result=ground(d,q,catalogue,lt,gate),raster=image(q,target,t,lt),noDelay=predicted(q,target,t,false,true),wrongTime=predicted(q,target,ts,lt,true),wrongAxis=predicted({...q,yaw:q.yaw+.1*Math.PI/180},target,t,lt,true),delay=ray(q,target,t,lt).delay;rows.push({observer_id:q.observer_id,satellite_id:q.satellite_id,receive_mid_s:t,timestamp_s:ts,exposure_tag:tag,exposure_start_s:t-E/2,exposure_end_s:t+E/2,emit_mid_s:t-delay,light_time_s:delay,direction:d.direction,pixel,reference_pixel:reference,image_centroid:raster.centroid,flux:raster.flux,direction_error_arcsec:sep(d.direction,refDirection(q,reference)),image_error_px:Math.hypot(raster.centroid[0]-reference[0],raster.centroid[1]-reference[1]),omitted_light_time_arcsec:sep(d.direction,unproject(q,noDelay)),unconverted_tag_arcsec:sep(d.direction,unproject(q,wrongTime)),wrong_axis_arcsec:sep(d.direction,unproject(q,wrongAxis)),geometry:[q.observer_id,t,lt],decision:[q.observer_id,t,lt,gate,catalogue.map(([n,x])=>[n,x.p,x.v])],result,score:{truth,nearest:outcome(result.nearest,truth),nearest_in_gate:outcome(result.nearest_in_gate,truth),only_in_gate:outcome(result.gated,truth)}});});return{case:which,light_time:lt,tag,gate_arcsec:gate,catalogue_off_m:off,neighbour_m:far,rows,opposition_arcsec:rows.length===2?sep(rows[0].direction,scale(rows[1].direction,-1)):null};}
+function runAll(){const out=[];for(const c of cases)for(const lt of[false,true])for(const tag of['start','mid','end'])out.push(evaluate(c,lt,tag));return out;}
+function events(){const{a,b,cameras}=scene(),out=[];for(const lt of[false,true])cameras.forEach((q,k)=>{const target=k?a:b,inside=t=>{const p=refPixel(q,target,t,lt);return p&&p[0]>=0&&p[0]<W&&p[1]>=0&&p[1]<H;},edges=[];for(let i=0;i<56;i++){let lo=i/4,hi=(i+1)/4;const before=!!inside(lo);if(before===!!inside(hi))continue;for(let j=0;j<45;j++){const m=(lo+hi)/2;if(!!inside(m)===before)lo=m;else hi=m;}edges.push((lo+hi)/2);}const frames=[];for(let i=0;i<=140;i++)if(image(q,target,i/FPS,lt).flux>=.01)frames.push(i);out.push({observer_id:q.observer_id,light_time:lt,first_frame:frames[0],last_frame:frames.at(-1),reference_edges_s:edges,errors_s:[Math.abs(frames[0]/FPS-edges[0]),Math.abs(frames.at(-1)/FPS-edges[1])]});});return out;}
+const EXAMPLES=[['missing',10,0,1000],['ambiguous',10,0,null],['close',40,16,25],['missing',10,0,5],['close',10,16,25],['missing',1100,0,1000],['simultaneous',10,16,null],['close',30,0,25]];
+const examples=()=>EXAMPLES.map(([c,gate,off,far])=>evaluate(c,true,'mid',6,gate,off,far));
+function counts(){const rows=runAll().flatMap(x=>x.rows),distinct=key=>[...new Map(rows.map(r=>[JSON.stringify(r[key]),r])).values()],decisions=distinct('decision'),out={geometries:distinct('geometry').length,decisions:decisions.length};for(const rule of['nearest','nearest_in_gate','only_in_gate'])out[rule]=Object.fromEntries(['right','wrong','undecided'].map(n=>[n,decisions.filter(r=>r.score[rule]===n).length]));return out;}
+function handValues(){const{a,b,cameras}=scene(),q={navigation:{p:[0,0,0],v:[0,0,0]},yaw:0,pitch:5*Math.PI/180},ahead={p:[200000,0,0],v:[0,0,0]},centre=[W/2,H/2],stamp=(t,tag)=>t-({start:E/2,mid:0,end:-E/2}[tag]),edge=events().map(x=>x.reference_edges_s);return{light_time_a_s:ray(cameras[0],b,6,true).delay,light_time_b_s:ray(cameras[1],a,6,true).delay,middle_of_start_tag_s:mid(6,'start'),middle_of_mid_tag_s:mid(6,'mid'),middle_of_end_tag_s:mid(6,'end'),start_tag_of_middle_s:stamp(6,'start'),mid_tag_of_middle_s:stamp(6,'mid'),end_tag_of_middle_s:stamp(6,'end'),pitched_row_vector:project(q,ray(q,ahead,0,false).d)[1],pitched_row_scalar:refPixel(q,ahead,0,false)[1],pitched_axis_z_vector:unproject(q,centre)[2],pitched_axis_z_scalar:refDirection(q,centre)[2],enter_no_light_time_s:edge[0][0],leave_no_light_time_s:edge[0][1],enter_a_s:edge[2][0],leave_a_s:edge[2][1],enter_b_s:edge[3][0],leave_b_s:edge[3][1]};}
+return{evaluate,runAll,events,examples,counts,handValues,image,scene,W,H,E,FPS};
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id),names={matched:'認定',uncertain:'不確定',unmatched:'無匹配'},descriptions={simultaneous:'A 和 B 在同一時刻互拍。算入光行時後，兩個方向不會剛好相反，這是正常的。',asynchronous:'A 先拍，B 晚 2 秒才拍。地面要用各自的拍攝時刻去比對，不能要求兩個方向相反。',close:'B 旁邊另有一個物體 C，兩個都在目錄裡。',missing:'A 拍到 B，但目錄裡沒有 B，只有附近的 C。',ambiguous:'目錄裡有兩筆資料在完全相同的位置，其中一筆是 B。只看一個方向，誰也分不出來。'};
+const marks={right:['認對','good'],wrong:['認錯','bad'],undecided:['沒有認定','unsure']};
+const why=['目錄缺 B，C 在 1 公里外','兩筆資料方向完全相同','目錄偏了 16 公尺，範圍夠寬','目錄缺 B，C 只在 5 公尺外','目錄偏了 16 公尺，範圍卻只有 10 角秒','範圍寬到 1100 角秒','目錄偏了 16 公尺，附近沒有別的物體','目錄準確，但範圍寬到把 C 也包進來'];
+function cell(tr,text,cls){const td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;tr.append(td);return td;}
+function answers(r){const x=r.result;return[['nearest',x.nearest??(x.nearest_tied.length?'並列：'+x.nearest_tied.join('、'):'無候選')],['nearest_in_gate',x.nearest_in_gate??(x.nearest_tied.length&&x.candidates.length?'並列，分不出':'無匹配')],['only_in_gate',names[x.status]+(x.gated?' '+x.gated:x.candidates.length?'：'+x.candidates.join('、'):'')]].map(([rule,text])=>{const[label,cls]=marks[r.score[rule]];return[text+'（'+label+'）',cls];});}
+const amount=(id,low)=>{const v=Number($(id).value);return Number.isFinite(v)?Math.min(2000,Math.max(low,v)):low;};
+let selected='simultaneous',current;
+function num(x,d=6){return Number.isFinite(x)?x.toFixed(d):'無資料';}
+function show(c,gate=10,off=0,far=null){selected=c;$('time').value=6;$('gate').value=gate;$('off').value=off;$('far').disabled=!(c==='close'||c==='missing');$('far').value=far??(c==='missing'?1000:25);render();}
+function render(){current=Engine.evaluate(selected,$('light').value==='1',$('tag').value,Number($('time').value),amount('gate',0),amount('off',0),$('far').disabled?null:amount('far',1));$('guide').textContent=descriptions[selected];$('time-label').textContent=num(Number($('time').value),1)+' 秒';document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.case===selected)));
+$('results').replaceChildren();for(const r of current.rows){const tr=document.createElement('tr');cell(tr,r.satellite_id+' 的相機');cell(tr,r.score.truth);cell(tr,r.result.residuals.filter(x=>x.identity!==r.satellite_id).map(x=>x.identity+'：'+num(x.arcsec,1)).join('、'));for(const[text,cls]of answers(r))cell(tr,text,cls);$('results').append(tr);}if(!current.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='此刻目標不在畫面裡，請把時間移回 6 秒。';tr.append(td);$('results').append(tr);}
+$('opposition').textContent=current.opposition_arcsec===null?'有一方不在畫面裡，此刻不算互拍。':'A 看 B 和 B 看 A 的方向，與完全相反差 '+num(current.opposition_arcsec,3)+' 角秒。這不是誤差。';drawImage();}
+function drawImage(){const canvas=$('image'),ctx=canvas.getContext('2d');ctx.fillStyle='#101d30';ctx.fillRect(0,0,640,480);const r=current.rows.find(x=>x.observer_id===$('view').value);$('state').replaceChildren();if(!r){ctx.fillStyle='white';ctx.fillText('此刻沒有入鏡量測',25,40);$('row-metrics').textContent='移回6秒查看固定案例。';$('fault-result').textContent='沒有可比較的量測。';return;}
+const{a,b,cameras}=Engine.scene(),k=r.observer_id==='A.cam0'?0:1,raster=Engine.image(cameras[k],k?a:b,r.receive_mid_s,current.light_time);for(const[key,value]of raster.pixels){ctx.fillStyle=`rgba(255,255,255,${Math.min(1,value*8)})`;ctx.fillRect(key%1280/2,Math.floor(key/1280)/2,1,1);}const[u,v]=r.pixel.map(x=>x/2),[x,y]=r.reference_pixel.map(z=>z/2);ctx.strokeStyle='#58b5ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(u,v,9,0,2*Math.PI);ctx.stroke();ctx.strokeStyle='#ffcc6e';ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();
+const fields=[['相機／衛星',r.observer_id+'／'+r.satellite_id],['曝光開始',num(r.exposure_start_s,6)+' 秒'],['曝光中點（接收）',num(r.receive_mid_s,6)+' 秒'],['曝光結束',num(r.exposure_end_s,6)+' 秒'],['原時間標記',num(r.timestamp_s,6)+' 秒'],['發光時刻（中點光線）',num(r.emit_mid_s,9)+' 秒'],['光行時',num(r.light_time_s*1000,6)+' 毫秒'],['理想曝光位置',r.pixel.map(x=>num(x,6)).join('，')+' 像素'],['像素積分質心',r.image_centroid.map(x=>num(x,6)).join('，')+' 像素']];for(const[k,v]of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('state').append(dt,dd);}
+$('row-metrics').textContent='方向差 '+r.direction_error_arcsec.toExponential(2)+' 角秒；影像差 '+r.image_error_px.toExponential(2)+' 像素。';$('row-metrics').className='result '+(r.direction_error_arcsec<=.01&&r.image_error_px<=1?'good':'bad');const key={light:'omitted_light_time_arcsec',tag:'unconverted_tag_arcsec',axis:'wrong_axis_arcsec'}[$('fault').value],error=r[key];$('fault-result').textContent='錯誤預測與正確觀測相差 '+num(error,4)+' 角秒；'+(error>.01?'超過0.01角秒門檻，應被抓到。':'此設定未造成超標；試切換方向模型或時間標記。');$('fault-result').className=error>.01?'bad':'muted';}
+document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.case)));for(const id of['light','tag','time','gate','off','far'])$(id).addEventListener('input',render);for(const id of['view','fault'])$(id).addEventListener('change',drawImage);$('reset').onclick=()=>show(selected);
+Engine.examples().forEach((e,i)=>{const tr=document.createElement('tr'),r=e.rows[0];cell(tr,why[i]);cell(tr,'範圍 '+e.gate_arcsec+' 角秒');for(const[text,cls]of answers(r))cell(tr,text,cls);const button=document.createElement('button');button.textContent='套用';button.setAttribute('aria-label','套用：'+why[i]);button.onclick=()=>{$('light').value='1';$('tag').value='mid';show(e.case,e.gate_arcsec,e.catalogue_off_m,e.neighbour_m);$('case-title').scrollIntoView();};cell(tr,'').append(button);$('examples').append(tr);});
+const tally=Engine.counts();$('n-geo').textContent=tally.geometries;$('n-dec').textContent=tally.decisions;for(const[rule,name]of[['nearest','1 最近就選'],['nearest_in_gate','2 最近且在範圍內'],['only_in_gate','3 範圍內只有一個才認']]){const tr=document.createElement('tr'),n=tally[rule];cell(tr,name);cell(tr,n.right);cell(tr,n.wrong);cell(tr,n.undecided);$('counts').append(tr);}
+const all=Engine.runAll(),allRows=all.flatMap(x=>x.rows),eventRows=Engine.events(),angle=Math.max(...allRows.map(r=>r.direction_error_arcsec)),pixel=Math.max(...allRows.map(r=>r.image_error_px)),eventMax=Math.max(...eventRows.flatMap(r=>r.errors_s));$('summary').textContent='方向最大差 '+angle.toExponential(3)+' 角秒；影像最大差 '+pixel.toExponential(3)+' 像素；進出畫面的時刻最大差 '+num(eventMax,3)+' 秒。這是兩套算法彼此的差，不是真實相機的準確度。';$('summary').className='result '+(angle<=.01&&pixel<=1&&eventMax<=.1?'good':'bad');for(const r of eventRows){const tr=document.createElement('tr');[r.observer_id+'／'+(r.light_time?'算入光行時':'不算光行時'),r.first_frame+'／'+r.last_frame,r.reference_edges_s.map(x=>num(x,6)).join('／')+' 秒',num(Math.max(...r.errors_s),6)+' 秒'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('events').append(tr);}
+const mounts={A:{count:1,az:[0,90,180,-90],tilt:[5,5,5,5]},B:{count:1,az:[180,90,0,-90],tilt:[5,5,5,5]}};
+function layout(sync=true){const host=$('host').value,m=mounts[host];if(sync){$('count').value=m.count;$('camera-slot').replaceChildren();for(let i=0;i<m.count;i++)$('camera-slot').add(new Option('第'+(i+1)+'台',i));}const slot=Number($('camera-slot').value);$('az').value=m.az[slot];$('tilt').value=m.tilt[slot];$('az-value').textContent=m.az[slot]+'°';$('tilt-value').textContent=m.tilt[slot]+'°';const ctx=$('layout').getContext('2d');ctx.fillStyle='#101d30';ctx.fillRect(0,0,720,280);ctx.font='15px system-ui';for(const[name,x]of[['A',175],['B',545]]){const s=mounts[name];ctx.fillStyle='#eaf1fa';ctx.fillRect(x-20,120,40,40);ctx.fillText('衛星 '+name,x-27,200);for(let i=0;i<s.count;i++){const az=s.az[i]*Math.PI/180,half=17.29*Math.PI/360;ctx.beginPath();ctx.moveTo(x,140);ctx.lineTo(x+110*Math.cos(az-half),140-110*Math.sin(az-half));ctx.lineTo(x+110*Math.cos(az+half),140-110*Math.sin(az+half));ctx.closePath();ctx.fillStyle=name===host&&i===slot?'#246fb9':'#29405b';ctx.fill();ctx.strokeStyle='#73b5f1';ctx.stroke();ctx.fillStyle='white';ctx.fillText(String(i+1),x+125*Math.cos(az),140-125*Math.sin(az));}}$('layout-state').textContent='物理衛星固定2顆；相機共'+(mounts.A.count+mounts.B.count)+'台。'+host+'第'+(slot+1)+'台：方位'+m.az[slot]+'°、上仰'+m.tilt[slot]+'°。這些設定不影響上方單相機數值。';}
+$('host').onchange=()=>layout();$('count').onchange=()=>{mounts[$('host').value].count=Number($('count').value);layout();};$('camera-slot').onchange=()=>layout(false);for(const id of['az','tilt'])$(id).oninput=()=>{mounts[$('host').value][id][Number($('camera-slot').value)]=Number($(id).value);layout(false);};layout();show('simultaneous');
+</script>
+</html>

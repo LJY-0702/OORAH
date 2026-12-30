@@ -1,0 +1,288 @@
+"""The C++ core (od/cpp) against the Python reference: builds it, then compares. Synthetic input only; needs CMake and a C++ compiler.
+
+    python Simulation/tools/verify_od_native.py
+    python Simulation/tools/verify_od_native.py --runs <folder> <folder>    # only compares two results of run_od.py of the same input
+
+What must agree: the tracklets, the groups, and the orbits of objects seen in two or more tracklets. The candidates of a single
+tracklet are only listed: they change as much when the last bit of the input of the same program changes (02 section 5).
+Where an Android NDK is installed (the CI has one), the same source is also compiled for the phone and its machine code searched
+for fused multiply-add."""
+import argparse
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from od import data, m1, m2, m3, native, orbit  # noqa: E402
+from od.parallel import pool_map  # noqa: E402
+from stage import compare, phone  # noqa: E402
+from stage.world import IdealWorld  # noqa: E402
+from tools import run_od, verify_mixed_cameras as mixed, verify_od_chain as chain  # noqa: E402
+
+DIRECTION = 1e-12       # rad, largest difference of a sample of M2; the best M1 error is 1e-5
+TOLERANCE = compare.load_tolerance(ROOT / 'contracts' / 'stage-default.json')
+# M3, about ten, two and thirty times what a change of the last bit of the input does (7e-4, 5 of 309, 0.002)
+BEST_CHI2, NUMBER, FARTHEST_CHI2 = 0.01, 0.03, 0.05
+ORBIT = 0.01            # largest difference of a position, as a share of its own standard deviation
+
+FAILED = []
+
+
+def check(name, ok, detail=''):
+    print(f"{'PASS' if ok else 'FAIL'} {name} {detail}", flush=True)
+    if not ok:
+        FAILED.append(name)
+
+
+def frame():
+    lib = native.library()
+    header = (native.SOURCE / 'bastion_od.h').read_text(encoding='utf-8')
+    check('the interface number', f'#define BOD_INTERFACE {lib.bod_interface()}\n' in header)
+    check('a C++ function called from Python', lib.bod_multiply_add(2.0, 3.0, 4.0) == 10.0)
+    x = 1.0 + 2.0**-30
+    check('no fused multiply-add', lib.bod_multiply_add(x, x, -(1.0 + 2.0**-29)) == 0.0)
+
+
+def android(needed):
+    """The machine code for the phone. Object files only: the C++ runtime of the NDK is not ours."""
+    ndk = next((Path(p) for p in map(os.environ.get, ('ANDROID_NDK_LATEST_HOME', 'ANDROID_NDK_HOME', 'ANDROID_NDK')) if p and Path(p).is_dir()), None)
+    if ndk is None:
+        print('INFO no Android NDK here: the build for the phone is not checked')
+        if needed:
+            check('an Android NDK', False)
+        return
+    with tempfile.TemporaryDirectory(prefix='od_native_android_') as tmp:
+        library = native.build(tmp, f'-DCMAKE_TOOLCHAIN_FILE={ndk}/build/cmake/android.toolchain.cmake', '-DANDROID_ABI=arm64-v8a', '-DANDROID_PLATFORM=android-31')
+        check('builds for the phone (arm64)', library.stat().st_size > 0)
+        objdump = next(ndk.glob('toolchains/llvm/prebuilt/*/bin/llvm-objdump*'))
+        code = ''.join(subprocess.run([str(objdump), '-d', str(p)], capture_output=True, text=True, check=True).stdout for p in Path(tmp).rglob('*.o'))
+        fused = re.findall(r'\bf(?:n?m(?:add|sub)|ml[as])\b.*', code)
+        check('no fused multiply-add in the code for the phone', 'fmul' in code and not fused, f'{len(code.splitlines())} lines; {fused[:3]}')
+
+
+def spread(values, unit):
+    return f'median {np.median(values):.2g}, largest {np.max(values):.2g} {unit}' if len(values) else 'none'
+
+
+def compare_tracklets(name, a, b):
+    """a: Python, b: C++."""
+    same = len(a) == len(b) and all((x.observer, x.satellite, x.n_detections, len(x.t)) == (y.observer, y.satellite, y.n_detections, len(y.t)) for x, y in zip(a, b))
+    check(f'{name}: the same tracklets', same and len(a) > 0, f'{len(a)} and {len(b)}')
+    if same and a:
+        gap = {k: np.concatenate([np.abs(getattr(x, k) - getattr(y, k)).ravel() for x, y in zip(a, b)]) for k in ('t', 'u', 'sigma', 'pos', 'vel')}
+        check('  the same samples', gap['u'].max() < DIRECTION and gap['t'].max() < 1e-9 and gap['pos'].max() < 1e-4 and gap['vel'].max() < 1e-7 and gap['sigma'].max() < DIRECTION,
+              f'direction {spread(gap["u"], "rad")}; time {spread(gap["t"], "s")}; observer {spread(gap["pos"], "m")}')
+    return same
+
+
+def list_candidates(a, b):
+    """For each candidate the closest one of the other program."""
+    metres, sigmas = [], []
+    for x, y in zip(a, b):
+        for p, q in ((x, y), (y, x)) if len(x.chi2) and len(y.chi2) else ():
+            for state, cov in zip(p.states, p.covs):
+                d = np.linalg.norm(q.states[:, :3] - state[:3], axis=1).min(); metres.append(d); sigmas.append(d / math.sqrt(np.trace(cov[:3, :3])))
+    print(f'INFO   candidates: another number for {sum(len(x.chi2) != len(y.chi2) for x, y in zip(a, b))} of {len(a)} tracklets; closest candidate: position '
+          f'{spread(metres, "m")}; {spread(sigmas, "of its standard deviation")}')
+    check('  a candidate for the same tracklets', [bool(len(x.chi2)) for x in a] == [bool(len(y.chi2)) for y in b])
+
+
+def compare_runs(first, second):
+    """Two results of run_od.py."""
+    (a, ca, _), (b, cb, _) = (data.read_tracks(Path(p) / 'tracks.bin') for p in (first, second))
+    if not compare_tracklets('whole chain', a, b):
+        return
+    list_candidates(ca, cb)
+    one, two = ({tuple(o['tracklets']): o for o in data.read_catalogue(Path(p) / 'catalogue.json')['orbits']} for p in (first, second))
+    several = [k for k in one if len(k) >= 2]
+    check('  the same objects found', one.keys() == two.keys() and several, f'{len(one)} and {len(two)}, {len(several)} of them from two or more tracklets')
+    pairs = [(one[k], two[k]) for k in several if k in two and one[k]['state'] and two[k]['state']]
+    if pairs:
+        d = np.array([np.subtract(x['state'], y['state']) for x, y in pairs]); r, v = np.linalg.norm(d[:, :3], axis=1), np.linalg.norm(d[:, 3:], axis=1)
+        share = r / np.sqrt([np.trace(data.unpack_cov(x['cov_upper'])[:3, :3]) for x, _ in pairs])
+        check('  the same orbits', len(pairs) == len(several) and share.max() < ORBIT, f'position {spread(r, "m")} ({spread(share, "of its standard deviation")}); velocity {spread(v, "m/s")}')
+    times = [json.loads((Path(p) / 'timing.json').read_text(encoding='utf-8'))['wall_s'] for p in (first, second)]
+    print('INFO   seconds: ' + '; '.join(f'{k} {times[0][k]} and {times[1][k]}' for k in ('M2', 'M3')))
+
+
+def linking():
+    """M2 with cameras of three kinds, with and without false alarms."""
+    for clutter in (False, True):
+        z = [mixed.one_camera(k, clutter)[0] for k in range(len(mixed.CAMERAS))]; z = data.Measurements(*(np.concatenate([getattr(x, k) for x in z]) for k in ('t', 'observer', 'u', 'sigma')))
+        density = [m1.false_alarms_per_sr(c[2] / 2 / math.tan(math.radians(c[1] / 2))) for c in mixed.CAMERAS] if clutter else None
+        rates, clock = [c[0] for c in mixed.CAMERAS], [time.perf_counter()]
+        a = m2.link(z, mixed.STILL, rates, false_per_sr=density)[0]; clock.append(time.perf_counter())
+        b = native.link(z, mixed.STILL, rates, false_per_sr=density); clock.append(time.perf_counter())
+        compare_tracklets(f'M2, {len(z.t)} detections{" with false alarms" if clutter else ""}', a, b)
+        print(f'INFO   seconds: Python {clock[1] - clock[0]:.2f}, C++ {clock[2] - clock[1]:.3f}')
+
+
+def crowded_scene(k):
+    """Measurements and density of false alarms (scenes of bastion-32's review of #102)."""
+    rng = np.random.default_rng(50 + k); alarms = 1200 + 200 * k; frame, xy = [rng.integers(0, 400, alarms)], [rng.uniform(-0.13, 0.13, (alarms, 2))]
+    for _ in range(10):
+        f = np.arange(rng.integers(5, 81)); f = f[rng.random(len(f)) < rng.uniform(0.3, 1.0)]; t = f / 10; rate = rng.choice([0.002, 0.01, 0.04]); a, b = rng.uniform(0, 2 * math.pi, 2)
+        path = rng.uniform(-0.1, 0.1, 2) + rate * t[:, None] * [math.cos(a), math.sin(a)] + 0.5 * rate * rng.uniform(0, 0.1) * t[:, None]**2 * [math.cos(b), math.sin(b)]
+        frame.append(f + rng.integers(0, 320)); xy.append(path)
+    frame, xy = np.concatenate(frame), np.concatenate(xy); sigma = 10**rng.uniform(-4.5, -3.5, len(frame)); xy[alarms:] += rng.normal(size=(len(frame) - alarms, 2)) * sigma[alarms:, None]
+    u = np.column_stack([xy, np.ones(len(xy))]); u /= np.linalg.norm(u, axis=1)[:, None]
+    return data.Measurements(frame / 10, np.zeros(len(frame), int), u, sigma), alarms / 400 / 0.0676
+
+
+def crowded_reference(k):
+    z, density = crowded_scene(k)
+    return m2.link(z, mixed.STILL, 10, false_per_sr=density)[0]
+
+
+def crowded_scenes():
+    """M2 where its rules matter: many false alarms, missed detections, errors of very different size."""
+    with pool_map(2) as run:
+        reference = run(crowded_reference, range(12))
+    different, off = [], 0.0
+    for k, a in enumerate(reference):
+        z, density = crowded_scene(k); b = native.link(z, mixed.STILL, 10, false_per_sr=density)
+        same = len(a) == len(b) and all((x.n_detections, x.t_start, x.t_end, len(x.t)) == (y.n_detections, y.t_start, y.t_end, len(y.t)) for x, y in zip(a, b))
+        gap = max((np.abs(x.u - y.u).max() for x, y in zip(a, b)), default=0.0) if same else math.inf
+        off = max(off, gap)
+        if not gap < DIRECTION:
+            different.append(k)
+    found = sum(map(len, reference))
+    check('M2 in crowded scenes: the same tracklets', not different and found > 60, f'{found} tracklets in 12 scenes; different scenes: {different}; direction: largest {off:.2g} rad')
+
+
+def passing_targets(count=40):
+    """Tracklets of two-body orbits seen from another orbit, 3 to 40 samples in 3 to 60 s, errors of 10 arcsec."""
+    rng, made = np.random.default_rng(8), []
+    while len(made) < count:
+        r = rng.uniform(6.8e6, 8.2e6, 2) * [1.0, 0.0] + [0.0, 6.928e6]
+        own, target = (chain.circular(x, *rng.uniform(0.2, 2.0, 1), *rng.uniform(0, 2 * math.pi, 2), s) for x, s in zip((r[1], r[0]), (1.0, rng.uniform(1.0, 1.05))))
+        t = np.sort(rng.choice(np.arange(1, 600), rng.choice([3, 5, 9, 12, 20, 40]), replace=False)) / 599 * rng.choice([3.0, 10.0, 25.0, 60.0]); n = len(t)
+        (p, v, _), (q, _, _) = (orbit.propagate(np.tile(x[:3], (n, 1)), np.tile(x[3:], (n, 1)), t) for x in (own, target)); ray = q - p; far = np.linalg.norm(ray, axis=1)
+        if far.max() > 2.5e6 or far.min() < 1e5:
+            continue
+        sigma = 10 * orbit.ARCSEC; u = ray / far[:, None]; e1, e2 = orbit.tangent_basis(u); u = u + sigma * (rng.normal(size=(n, 1)) * e1 + rng.normal(size=(n, 1)) * e2); u /= np.linalg.norm(u, axis=1)[:, None]
+        made.append(data.Tracklet(0, n, t[0], t[-1], t, u, np.full(n, sigma), p, v, 0, np.zeros(n)))
+    return made
+
+
+def candidates():
+    """M3 directly: M4 and M5 fit the orbits again and would hide its errors. Only tracklets that an orbit fits: the rest changes with the last bit."""
+    tracklets = passing_targets(); a, b = m3.find_candidates(tracklets, workers=2), native.find_candidates(tracklets, workers=2)
+    pairs = [(x, y) for t, x, y in zip(tracklets, a, b) if len(x.chi2) and x.chi2[0] < 100 * max(1, 2 * len(t.t) - 6)]
+    both = all(len(y.chi2) for _, y in pairs) and len(pairs) > 25
+    check('M3: candidates for the same tracklets', both, f'{len(pairs)} of {len(tracklets)} tracklets that an orbit fits')
+    if both:
+        best = max(abs(x.chi2[0] - y.chi2[0]) for x, y in pairs); n, m = (sum(len(c.chi2) for c in side) for side in zip(*pairs)); far, away = (max(c.chi2[-1] - c.chi2[0] for c in side) for side in zip(*pairs))
+        check('  the same best chi2', best < BEST_CHI2, f'largest difference {best:.2g}')
+        check('  as many candidates', abs(n - m) <= NUMBER * n, f'{n} and {m}')
+        check('  as far from the best one', abs(far - away) < FARTHEST_CHI2, f'chi2 up to {far:.3f} and {away:.3f} above it')
+
+
+ONE_THREAD = """import sys
+sys.path.insert(0, sys.argv[1])
+from pathlib import Path
+from od import data, native
+lib = native.load(sys.argv[2]); native.library = lambda: lib
+raw = Path(sys.argv[3]).read_bytes(); tracklets, candidates, meta = data.unpack_tracks(raw)
+print(data.pack_tracks(tracklets, native.find_candidates(tracklets, workers=6), meta) == raw)"""
+
+
+def threads_refused():
+    """The system gives one more thread instead of five: the same result, not the end of the program. In a process of its own, because it may die."""
+    tracklets = passing_targets(12)
+    with tempfile.TemporaryDirectory(prefix='od_native_threads_', ignore_cleanup_errors=True) as tmp:
+        tmp = Path(tmp); path = native.build(tmp / 'build', f'-DCMAKE_CXX_FLAGS={"/D" if os.name == "nt" else "-D"}BOD_TEST_THREADS=1')
+        data.write_tracks(tmp / 'tracks.bin', tracklets, native.find_candidates(tracklets, workers=1), {})
+        done = subprocess.run([sys.executable, '-B', '-c', ONE_THREAD, str(ROOT), str(path), str(tmp / 'tracks.bin')], capture_output=True, text=True, timeout=120)
+    check('threads that cannot be started: the others finish the work', done.returncode == 0 and done.stdout.strip() == 'True', f'exit {done.returncode} {done.stdout.strip()} {done.stderr[-200:]}')
+
+
+NO_REPORT = native.REPORT()
+
+
+def files_and_errors():
+    """The C++ side writes the bytes that Python would, and refuses what it cannot use."""
+    z = mixed.one_camera(0, False)[0]; still = data.ObserverStates(mixed.STILL.step, mixed.STILL.states, np.array([0, 0, 2])); tracklets = native.link(z, still, 10)
+    check('the satellite of a camera is kept', all(x.satellite == 0 for x in tracklets) and native.link(data.Measurements(z.t, z.observer + 1, z.u, z.sigma), still, 10)[0].satellite == 0)
+    candidates = native.find_candidates(tracklets[:2], workers=1); raw, result = data.pack_tracks(tracklets[:2], candidates, {}), native.Bytes()
+    native.check(native.library().bod_m3_find_candidates(raw, len(raw), 2, '{"note": "é"}'.encode(), NO_REPORT, None, result)); again = data.unpack_tracks(native.take(result))
+    check('tracks.bin: the same bytes as from Python, whatever the number of threads', data.pack_tracks(*again) == data.pack_tracks(tracklets[:2], candidates, {'note': 'é'}) and any(len(c.chi2) for c in candidates))
+    native.check(native.library().bod_m3_find_candidates(raw, len(raw), 1, None, NO_REPORT, None, result)); check('  also the file as a whole', native.take(result) == raw)
+    broken = bytearray(raw); broken[60] ^= 1
+    check('a damaged file is refused', chain.raises(ValueError, lambda: native.check(native.library().bod_m3_find_candidates(bytes(broken), len(raw), 1, None, NO_REPORT, None, result))))
+    inexact = data.ObserverStates(still.step, still.states, None, np.ones(3))
+    check('wrong input is refused', chain.raises(ValueError, native.link, data.Measurements(z.t, z.observer + 3, z.u, z.sigma), still, 10)
+          and chain.raises(ValueError, native.link, data.Measurements(z.t, z.observer, z.u, 0 * z.sigma), still, 10)
+          and chain.raises(ValueError, native.link, data.Measurements(z.t + 1e6, z.observer, z.u, z.sigma), still, 10)
+          and chain.raises(ValueError, native.link, z, still, [10, 0, 10])
+          and chain.raises(ValueError, native.find_candidates, native.link(z, inexact, 10)))
+    check('no detections, no tracklets', native.link(data.Measurements(z.t[:0], z.observer[:0], z.u[:0], z.sigma[:0]), still, 10) == [] and native.find_candidates([]) == [])
+
+
+def whole_chain():
+    """The small world of verify_od_chain.py from measurements to the catalogue."""
+    with tempfile.TemporaryDirectory(prefix='od_native_') as tmp:
+        tmp = Path(tmp); chain.make_world(tmp)
+        for engine in ('python', 'cpp'):
+            code, text = chain.call(run_od.main, '--measurements', tmp / 'ideal', '--scenario', tmp / 'scenario.json', '--trajectory', tmp / 'trajectory.bin', '--noise-arcsec', chain.NOISE_ARCSEC,
+                                    '--seed', 3, '--workers', 2, '--engine', engine, '--output', tmp / engine)
+            if code:
+                check(f'run_od.py --engine {engine}', False, text)
+                return
+        compare_runs(tmp / 'python', tmp / 'cpp')
+        found = compare.compare_tracks(tmp / 'cpp' / 'tracks.bin', tmp / 'python' / 'tracks.bin', TOLERANCE)
+        check('  within what the stage demo allows between phone and laptop', found['problem'] is None, str(found))
+        as_the_phone(tmp)
+
+
+def as_the_phone(tmp):
+    """One job of the phone link (stage/phone.py), answered by the C++ core: a few cameras with their own numbers, progress, metadata."""
+    (tmp / 'measurements').mkdir(); (tmp / 'ideal').rename(tmp / 'measurements' / 'ideal'); (tmp / 'native').mkdir(); (tmp / 'trajectory.bin').rename(tmp / 'native' / 'trajectory.bin')
+    scenario = json.loads((tmp / 'scenario.json').read_text(encoding='utf-8'))
+    scenario.update(epoch_utc='2027-01-01T00:00:00Z', observers=[dict(x, camera=dict(width=1280, height=960)) for x in scenario['observers']])
+    (tmp / 'scenario.json').write_text(json.dumps(scenario), encoding='utf-8')
+    chosen = sorted({x.observer for x in data.read_tracks(tmp / 'cpp' / 'tracks.bin')[0]})[-2:]
+    job, payload, observers = IdealWorld(tmp, chain.NOISE_ARCSEC, 3, 0, 1).phone_input(chosen); job = dict(job, run_id='test')
+    with np.load(io.BytesIO(payload)) as z:
+        spots = data.Measurements(z['t'], np.searchsorted(chosen, z['observer']), z['u'], z['sigma']); states = data.ObserverStates(float(z['step']), z['states'], z['satellite'])
+    tracklets = native.link(spots, states, job['rates_hz'], false_per_sr=job['false_per_sr'], numbers=chosen); told = []
+    data.write_tracks(tmp / 'phone.bin', tracklets, native.find_candidates(tracklets, workers=2, progress=told.append), dict(provenance=job['provenance'], job=phone.job_mark(job, payload)))
+    full = m2.link(data.Measurements(spots.t, np.array(chosen)[spots.observer], spots.u, spots.sigma), observers, chain.FPS)[0]
+    data.write_tracks(tmp / 'laptop.bin', full, m3.find_candidates(full, workers=2), {})
+    count = phone.check_tracks(tmp / 'phone.bin', job, payload, observers, 0.01); found = compare.compare_tracks(tmp / 'phone.bin', tmp / 'laptop.bin', TOLERANCE)
+    check('a job of the phone link, answered in C++', count == len(full) > 0 and found['problem'] is None, f'cameras {chosen}; {found}')
+    check('  progress up to the end', told[0] == 0 and told[-1] == 1 and told == sorted(told), str(told))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--runs', type=Path, nargs=2, metavar='FOLDER', help='compare two results of run_od.py instead')
+    ap.add_argument('--need-android', action='store_true', help='fail when there is no Android NDK (used in the CI)')
+    a = ap.parse_args()
+    if a.runs:
+        compare_runs(*a.runs)
+        return
+    frame()
+    linking()
+    crowded_scenes()
+    candidates()
+    files_and_errors()
+    threads_refused()
+    whole_chain()
+    android(a.need_android)
+
+
+if __name__ == '__main__':
+    main()
+    print(f'{"FAILED: " + ", ".join(FAILED) if FAILED else "ALL PASSED"}')
+    raise SystemExit(bool(FAILED))

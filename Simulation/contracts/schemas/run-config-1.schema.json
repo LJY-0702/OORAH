@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bastion.project/schemas/run-config-1.schema.json",
+  "title": "BastionRunConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "trigger",
+    "unclear",
+    "storage",
+    "consumer"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "bastion.run-config/1"
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "min_visible_pixels",
+        "pad_frames",
+        "min_lit_frames"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "const": "oracle_mask"
+        },
+        "min_visible_pixels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pad_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_lit_frames": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "unclear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "min_brightness",
+        "min_pixels"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "min_brightness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0
+        },
+        "min_pixels": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "full_event_fraction",
+        "min_full_events",
+        "seed"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "m1_subset",
+            "full"
+          ]
+        },
+        "full_event_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "min_full_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "png_compress_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        }
+      }
+    },
+    "consumer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workers",
+        "max_in_flight",
+        "checkpoint_interval_s"
+      ],
+      "properties": {
+        "workers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_in_flight": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checkpoint_interval_s": {
+          "type": "number",
+          "exclusiveMinimum": 0.0
+        }
+      }
+    },
+    "sensor": {
+      "description": "Optional sensor mode (V2-13). Absent or disabled: version 1 output. Other keys override contracts/sensor-default.json and are checked by adapter/sensor_model.py.",
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

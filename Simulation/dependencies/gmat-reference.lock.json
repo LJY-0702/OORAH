@@ -1,0 +1,31 @@
+{
+  "release": "R2026a",
+  "commit": "08c2a2aae0b5fed077b2e7b4fda992ff54386c60",
+  "purpose": "unmodified upstream API examples; not installed runtime",
+  "files": [
+    {
+      "path": "application/api/Ex_R2020a_BasicFM.py",
+      "local_path": "dependencies/gmat-reference/Ex_R2020a_BasicFM.py",
+      "url": "https://raw.githubusercontent.com/nasa/GMAT/08c2a2aae0b5fed077b2e7b4fda992ff54386c60/application/api/Ex_R2020a_BasicFM.py",
+      "sha256": "9ab023a1224b4fca08e1322e618df34d6f521d58ca34c6a28cef291d39cc4e85"
+    },
+    {
+      "path": "application/api/Ex_R2020a_PropagationStep.py",
+      "local_path": "dependencies/gmat-reference/Ex_R2020a_PropagationStep.py",
+      "url": "https://raw.githubusercontent.com/nasa/GMAT/08c2a2aae0b5fed077b2e7b4fda992ff54386c60/application/api/Ex_R2020a_PropagationStep.py",
+      "sha256": "3058ee25e47d1b7c90905cf2b046b494122868589016d11df78f508ce06857ff"
+    },
+    {
+      "path": "License.txt",
+      "local_path": "dependencies/gmat-reference/License.txt",
+      "url": "https://raw.githubusercontent.com/nasa/GMAT/08c2a2aae0b5fed077b2e7b4fda992ff54386c60/License.txt",
+      "sha256": "b9ea20f6e648554b46334d2322b9c237657febc746d862f52e47ea1bfacb87be"
+    },
+    {
+      "path": "application/api/load_gmat.py",
+      "local_path": "dependencies/gmat-reference/load_gmat.py",
+      "url": "https://raw.githubusercontent.com/nasa/GMAT/08c2a2aae0b5fed077b2e7b4fda992ff54386c60/application/api/load_gmat.py",
+      "sha256": "25dd33907819f62d41fc030f6ebdbfd9725547cc921ad4cedba2bb3a2c6476e6"
+    }
+  ]
+}

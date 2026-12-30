@@ -1,0 +1,46 @@
+{
+  "profile": "star_tracker",
+  "horizontal_fov_deg": 17.29,
+  "width": 1280,
+  "height": 960,
+  "exposure_s": 0.01,
+  "fps": 10,
+  "aperture_m": 0.0133,
+  "limiting_mag": 7,
+  "sun_exclusion_deg": 20,
+  "pixel_um": 3.75,
+  "central_sampling_arcsec": 49,
+  "sensor": {
+    "efficiency": 3.2,
+    "blur_sigma_px": 0.7,
+    "read_noise_e": 4.0,
+    "bit_depth": 12,
+    "electrons_per_count": 3.2
+  },
+  "source": "Older star tracker of Roa Vicens et al., Stargaze: SpaceX's Space Situational Awareness System, AMOS 2026 (article/Stargaze.pdf), section 2.1.1 and table 1: 17 deg horizontal, 49 arcsec per pixel at the centre, 1.2 megapixel monochrome sensor with 3.75 um pixels and rolling shutter, 13.3 mm, 10 Hz, 10 ms, limiting magnitude about 7. The paper does not name the sensor. Sensor of the same class (1280 x 960, 3.75 um, monochrome, rolling shutter, 12 bit): onsemi AR0130CS data sheet Rev. 12, https://www.pierro-astro.com/images/fichiers/AR0130CS.PDF, table 1 and figure 26; ZWO ASI120 manual, https://cdn.shopify.com/s/files/1/0071/4935/5059/files/ZWO_ASI120_Manual_EN.pdf, sections 4 and 5.",
+  "notes": [
+    "Field and sampling: on a flat pinhole image 17 deg at 49 arcsec needs 1258 px, and 1280 px over exactly 17 deg gives 48.2 arcsec. Chosen: 1280 px at exactly 49 arcsec, which is 17.29 deg. Both published numbers then hold after rounding.",
+    "efficiency is electrons per V-band photon of zero_flux_photons_s_m2 (contracts/sensor-default.json). It is above 1 because the sensor has no colour filter and also collects light outside the V band: quantum efficiency curve (peak 78 %) times a 5772 K spectrum, 390 to 1100 nm, gives 3.55; times 0.9 for the lens (assumption) gives 3.2.",
+    "read_noise_e is a fitted effective value, not the read noise of the sensor. At this low gain (3.2 electrons per count) a camera of this class has about 6.6 electrons (its manual gives 4.0 to 6.6, the higher value at low gain), and M1 then finds half of the sources at V 6.5. The paper states about 7 at base gain, but filters over time and space before it looks for peaks. We do not model that gain in processing; 4.0 stands for it and gives V 7.0. Chosen from the limiting magnitude only, never from orbit results.",
+    "Not simulated: rolling shutter, hot pixels, lens distortion, stray light, attitude error (02, section 5)."
+  ],
+  "labels": {
+    "horizontal_fov_deg": "source-supported (17 deg); the third digit is an assumption, see notes",
+    "width": "assumption (1.2 megapixel is source-supported)",
+    "height": "assumption (1.2 megapixel is source-supported)",
+    "exposure_s": "source-supported",
+    "fps": "source-supported",
+    "aperture_m": "source-supported",
+    "sun_exclusion_deg": "source-supported (newer baffle of the same camera; about 60 deg with the older one), between the Sun and the camera axis; no attitude means no observations",
+    "limiting_mag": "source-supported (approximately)",
+    "pixel_um": "source-supported",
+    "central_sampling_arcsec": "source-supported",
+    "readout": "source-supported (rolling shutter); line time unpublished, not simulated",
+    "distortion": "unpublished; assumed zero",
+    "efficiency": "inference",
+    "blur_sigma_px": "assumption, same as contracts/sensor-default.json",
+    "read_noise_e": "fitted effective value (inference): stands for processing gains that are not modelled; the sensor itself has about 6.6 at this gain",
+    "bit_depth": "source-supported for the sensor class",
+    "electrons_per_count": "inference: 13000 electrons full well (ZWO) over 4096 counts"
+  }
+}

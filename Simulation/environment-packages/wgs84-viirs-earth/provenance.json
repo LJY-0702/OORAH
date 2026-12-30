@@ -1,0 +1,17 @@
+{
+  "source_supported": {
+    "source_url": "https://svs.gsfc.nasa.gov/30763/",
+    "original_sha256": "e51ba5bad47be7e3f91e26e4e61fd3db6b0be87ab96619e34f6d65776dd7ca92",
+    "derived_jpeg_sha256": "edce5621bfa6789ab9c4b21a1eb081b25cbdd1c68d2005d653717fb8bfa7d5a0"
+  },
+  "inference": {
+    "appearance": "historical opaque cloud-inclusive mosaic; approximate PBR display"
+  },
+  "project_validated": {
+    "dimensions_px": [
+      10800,
+      5400
+    ],
+    "geometry": "unchanged original WGS84 template"
+  }
+}

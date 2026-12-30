@@ -1,0 +1,12 @@
+Credit: ESA. ESA, 1997, The Hipparcos and Tycho Catalogues, ESA SP-1200.
+Original catalogue: CC BY-NC 3.0 IGO, noncommercial restriction.
+https://www.cosmos.esa.int/web/hipparcos/catalogues
+https://creativecommons.org/licenses/by-nc/3.0/igo/
+Mirror field mapping: https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/hipparcos.html
+BASTION propagates original J1991.25 positions with Astropy/ERFA and creates approximate circular unlit spots.
+No calibrated PSF or radiometric claim. No ESA/NASA endorsement.
+
+JPL / NASA NAIF DE440s ephemeris:
+https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
+Astronomy algorithms: Astropy 8.0.1 / PyERFA 2.0.1.5 (BSD-3-Clause); jplephem 2.24 (MIT).
+Skyfield 1.54 (Brandon Rhodes, MIT) is used only for independent development comparison.

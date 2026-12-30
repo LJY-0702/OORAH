@@ -1,0 +1,107 @@
+{
+  "purpose": "Inputs of prototypes/stage-demo/m4_bench.py and od_chain.py; paths are relative to Simulation/outputs. Used by tools/bench_inputs.py.",
+  "groups": [
+    {
+      "name": "scenario",
+      "regenerate": [
+        "Exact (checked 2026-12-25, same SHA-256). Run in the repository root:",
+        "python Simulation/tools/build_population_campaign.py --output Simulation/outputs/<new folder>",
+        "Load <new folder>/world-01.json, set environment.star_display gain=20 and radius_px=1 (the base scenario changed later),",
+        "and write json.dumps(data, separators=(',', ':')) without a final newline to Simulation/outputs/population-five-day-autonomous-v5-20261015/scenario.json"
+      ],
+      "files": [
+        {
+          "path": "population-five-day-autonomous-v5-20261015/scenario.json",
+          "bytes": 233222,
+          "sha256": "b9cdc94338211e6f251201921f92fc2cae66d9a376dcb76ac41dcf6cd88a5b50"
+        }
+      ]
+    },
+    {
+      "name": "trajectory",
+      "regenerate": [
+        "Best: copy the file from a computer that has it. A rebuild has NOT been shown to give the same bytes:",
+        "it came from an October 2026 GMAT R2026a run (5 days, 2 s step, about 20 minutes) and trajectory.py changed since.",
+        "With GMAT installed: python -c \"import sys; sys.path.insert(0, 'Simulation'); from adapter.trajectory import build; build('Simulation/outputs/population-five-day-autonomous-v5-20261015/scenario.json', 'Simulation/outputs/population-five-day-autonomous-v5-20261015/native', 432000)\"",
+        "If the SHA-256 then differs, scores are not comparable with earlier ones; do not edit this manifest to make it pass."
+      ],
+      "files": [
+        {
+          "path": "population-five-day-autonomous-v5-20261015/native/trajectory.bin",
+          "bytes": 5723162536,
+          "sha256": "5bb90b5ab791016bf6a07e2e0ac35ce35f8ad2e5be6c43f5fec1497d12bc23ad"
+        }
+      ]
+    },
+    {
+      "name": "ideal measurements",
+      "regenerate": [
+        "Exact when scenario and trajectory are the listed ones (checked 2026-12-25, all 12 files identical; about 1 minute):",
+        "python Simulation/tools/run_ideal_measurements.py --scenario Simulation/outputs/population-five-day-autonomous-v5-20261015/scenario.json --trajectory Simulation/outputs/population-five-day-autonomous-v5-20261015/native/trajectory.bin --output Simulation/outputs/proto-ideal-6h --duration 21600",
+        "The output folder must not exist yet; move an incomplete one away first."
+      ],
+      "files": [
+        {
+          "path": "proto-ideal-6h/ideal/l1-0000.npz",
+          "bytes": 2094756,
+          "sha256": "0028ee1147a3084ce3726da5ea5b6ab87b8ad13300eaa45a935fbdcbccede5c8"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/l1-0001.npz",
+          "bytes": 2614253,
+          "sha256": "114d29ef8aaa0f2b5ffd522a2646394704ac7f27feca84bc5c8b35c815c38cc5"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/l1-0002.npz",
+          "bytes": 2090130,
+          "sha256": "b6c05c2216c013a442e6bab4e202ad099adbf1b53454a66f9f33340ed302c3f2"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/l1-0003.npz",
+          "bytes": 1995911,
+          "sha256": "89d714a792baf45bd9f8e357b5369c2f29fcc476d57e3aa80846c7a88770bf58"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/l1-0004.npz",
+          "bytes": 2442431,
+          "sha256": "1e2af5f50419868ebef8173e37721fc0356f28713aeb13b97a4e4b5207be190f"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/l1-0005.npz",
+          "bytes": 2416497,
+          "sha256": "d097df11b80ad7d3ea8fd811b15bcad4dfd5bae2e69f67e64411190d6d5e20da"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/truth-0000.npz",
+          "bytes": 3471795,
+          "sha256": "b5172575e346da3f38f5ecf728f97530b82a9ca9aba291b72aa00412d578febd"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/truth-0001.npz",
+          "bytes": 4355556,
+          "sha256": "78801a82b7359b68f8b094c481327a4a1dbecdfd6216d67979a89fb0698fce19"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/truth-0002.npz",
+          "bytes": 3447029,
+          "sha256": "953efc977c76e18df9aece106d7a4cf37b8affd7e7aae46e80cf0dc6f8423a38"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/truth-0003.npz",
+          "bytes": 3295793,
+          "sha256": "e955bdca503b74d468e7578bbd0a3c59e95de2ca853521b25b62afa4735310f6"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/truth-0004.npz",
+          "bytes": 4075955,
+          "sha256": "b6ffa660d2b32dc4e02b557d06545c9c78b67873cb069d5805de08a2c775e48f"
+        },
+        {
+          "path": "proto-ideal-6h/ideal/truth-0005.npz",
+          "bytes": 4044143,
+          "sha256": "6ebec5860398c35637616f3991790ee4f1518dadfa7f78716300ad068a235900"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "contract": "bastion.model",
+  "schema_version": 1,
+  "model_id": "nasa-landsat7",
+  "display_name": "NASA Landsat 7 geometry; nominal-scale approximation",
+  "body_origin": "center_of_mass",
+  "render_scope": "opaque_static_pbr",
+  "asset": {
+    "file": "model.glb",
+    "sha256": "0c05c4fcc689af7f92881a099c11aa0610169f174734507b0a68649b15386b6e",
+    "mesh_index": 0
+  },
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0.5,
+      -0.5,
+      -0.5,
+      0.5
+    ]
+  },
+  "dimensions_m": [
+    2.758935476687823,
+    8.424365320099906,
+    4.667852048707139
+  ],
+  "mass_kg": 2200,
+  "inertia_kg_m2": [
+    [
+      17005.77519577226,
+      0,
+      0
+    ],
+    [
+      0,
+      5390.104080743451,
+      0
+    ],
+    [
+      0,
+      0,
+      14406.636935355253
+    ]
+  ],
+  "physical_provenance": {
+    "dimensions": {
+      "kind": "estimated",
+      "source": "Fit longest body/body2 AABB dimension to USGS nominal 4.3 m; identifying this span with published length is an assumption. Deployed outer span is not measured."
+    },
+    "mass": {
+      "kind": "synthetic_assumption",
+      "source": "USGS approximate 2200 kg chosen as nominal mass; no fuel/current-mass measurement"
+    },
+    "inertia": {
+      "kind": "estimated",
+      "source": "Uniform bounding box about assumed geometric-center COM; no measured inertia"
+    }
+  },
+  "license": {
+    "spdx": "NASA-1.3",
+    "source": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Landsat%207/Landsat%207.glb",
+    "notice_file": "LICENSE.txt",
+    "redistribution_allowed": true,
+    "dataset_use_allowed": true
+  }
+}

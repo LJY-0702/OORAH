@@ -1,0 +1,31 @@
+{
+  "source": {
+    "files": [
+      "landsat7.glb"
+    ],
+    "display_name": "NASA Landsat 7 geometry; nominal-scale approximation",
+    "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/Landsat%207/Landsat%207.glb",
+    "scale_notice": "Fit longest body/body2 AABB dimension to USGS nominal 4.3 m; identifying this span with published length is an assumption. Deployed outer span is not measured.",
+    "mass_notice": "USGS approximate 2200 kg chosen as nominal mass; no fuel/current-mass measurement"
+  },
+  "converter": "Simulation/assets/build_packages.py",
+  "source_sha256": {
+    "landsat7.glb": "0ecb0a11a405d6f21a9cca60a65fdbaaaf1d00e026de50ad55e9074279829687"
+  },
+  "properties": {
+    "scale_factor": 6.709605096565969,
+    "geometry_center_source_units": [
+      0.3493799894441665,
+      -0.03800850783269458,
+      -4.024505525210276e-06
+    ],
+    "dimensions_m": [
+      2.758935476687823,
+      8.424365320099906,
+      4.667852048707139
+    ],
+    "com": "AABB geometric center assumed COM",
+    "inertia": "uniform bounding box estimate",
+    "materials": "opaque; source node transforms baked; NASA textures omitted; unsupported material extensions omitted"
+  }
+}

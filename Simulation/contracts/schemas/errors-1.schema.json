@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bastion.project/schemas/errors-1.schema.json",
+  "title": "BastionErrorsConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "seed",
+    "angle_noise",
+    "missed_detection",
+    "false_alarm",
+    "timestamp",
+    "observer_position",
+    "attitude"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "bastion.errors/1"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "angle_noise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "sigma_arcsec"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "sigma_arcsec": {
+          "type": "number",
+          "minimum": 0.0
+        }
+      }
+    },
+    "missed_detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "probability"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "false_alarm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "mean_per_frame"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mean_per_frame": {
+          "type": "number",
+          "minimum": 0.0
+        }
+      }
+    },
+    "timestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "sigma_s"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "sigma_s": {
+          "type": "number",
+          "minimum": 0.0
+        }
+      }
+    },
+    "observer_position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "residual_min_m",
+        "residual_max_m"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "residual_min_m": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "residual_max_m": {
+          "type": "number",
+          "minimum": 0.0
+        }
+      }
+    },
+    "attitude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "pitch_arcsec",
+        "yaw_arcsec",
+        "roll_arcsec"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "pitch_arcsec": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "yaw_arcsec": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "roll_arcsec": {
+          "type": "number",
+          "minimum": 0.0
+        }
+      }
+    }
+  }
+}

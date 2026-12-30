@@ -1,0 +1,188 @@
+{
+  "contract": "bastion.scenario",
+  "schema_version": 1,
+  "scenario_id": "observer-aware-sky-demo",
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "seed": 7,
+  "duration_s": 0.06666666666666667,
+  "fps": 30,
+  "world_frame": "GCRF",
+  "model_packages": [
+    {
+      "model_id": "nasa-landsat7",
+      "manifest": "../model-packages/nasa-landsat7/model.json"
+    },
+    {
+      "model_id": "nasa-bennu-shaped",
+      "manifest": "../model-packages/nasa-bennu-shaped/model.json"
+    },
+    {
+      "model_id": "kenney-banana",
+      "manifest": "../model-packages/kenney-banana/model.json"
+    }
+  ],
+  "objects": [
+    {
+      "instance_id": 1101,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          5250238.070140839,
+          4443376.941374843,
+          -1.0
+        ],
+        "velocity_m_s": [
+          -4917.999393265515,
+          5811.027390467644,
+          0.0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0.9071968099152372,
+          0.4207064868523148
+        ],
+        "angular_velocity_body_rad_s": [
+          0.04,
+          0.12,
+          0.08
+        ]
+      }
+    },
+    {
+      "instance_id": 1102,
+      "model_id": "nasa-bennu-shaped",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          5250251.671418359,
+          4443377.013830543,
+          1.0
+        ],
+        "velocity_m_s": [
+          -4917.837021699765,
+          5810.910619432555,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.2,
+          0.1,
+          0.3
+        ]
+      }
+    },
+    {
+      "instance_id": 1103,
+      "model_id": "kenney-banana",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          5250267.621976283,
+          4443361.170150356,
+          -0.2
+        ],
+        "velocity_m_s": [
+          -4917.837021699765,
+          5810.910619432555,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.05,
+          0.15,
+          0.1
+        ]
+      }
+    }
+  ],
+  "observers": [
+    {
+      "observer_id": "observer-1",
+      "initial_state": {
+        "position_m": [
+          5250268.820585547,
+          4443359.753875017,
+          0
+        ],
+        "velocity_m_s": [
+          -4917.837021699765,
+          5810.910619432555,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 512,
+        "height": 512,
+        "horizontal_fov_deg": 60,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            -0.6292565405788647,
+            -0.3225464402822013,
+            0.3225464402822013,
+            0.6292565405788646
+          ]
+        },
+        "pointing": {
+          "mode": "inertial_fixed"
+        }
+      }
+    }
+  ],
+  "dynamics": {
+    "mode": "two_body_torque_free",
+    "integrator": "RK4",
+    "gravity_mu_m3_s2": 398600441800000,
+    "physics_steps_per_frame": 4,
+    "approximations": [
+      "Earth point-mass only; no J2, drag or third bodies",
+      "GCRF treated as fixed geocentric inertial axes; no EOP correction",
+      "No external or gravity-gradient torque",
+      "observer_attitude_constant_body_rate"
+    ]
+  },
+  "environment": {
+    "earth_manifest": "../environment-packages/wgs84-earth/package.json",
+    "starfield_manifest": "../environment-packages/hipparcos-starfield/package.json",
+    "sun_direction_gcrf": [
+      1,
+      0,
+      0.3
+    ],
+    "earth_orientation": "ERA_UTC_as_UT1_CIRS_as_GCRF",
+    "starfield_reference": "Hipparcos_J1991.25_observer_GCRS",
+    "star_display": {
+      "gain": 1,
+      "radius_px": 1
+    }
+  }
+}

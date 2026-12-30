@@ -1,0 +1,58 @@
+{
+  "contract": "bastion.designed-world-spec/1",
+  "conditions_version": 2,
+  "source": "07_v2規格.md section 3, table 設計條件第 2 版 (fixed before any method was scored on a version 2 world; do not tune to scores)",
+  "scenario": {
+    "epoch_utc": "2026-10-12T00:00:00Z",
+    "duration_s": 7200,
+    "fps": 10,
+    "force_model": "point_mass",
+    "camera_profile": "star_tracker",
+    "target_model": "nasa-landsat7",
+    "observers": {"count": 50, "source": "stargaze-gmat-50-10.json", "mounting": {"tilt_deg": [0, 5], "azimuth_step_deg": 137.508}}
+  },
+  "conditions": {
+    "observers": 50,
+    "duration_s": 7200,
+    "event_merge_gap_frames": 10,
+    "limiting_mag": 7,
+    "sun_exclusion_deg": 20,
+    "bright_mag": 6,
+    "eligible_min_events": 3,
+    "eligible_count": [50, 80],
+    "long_event_min_s": 10,
+    "min_long_events": 3,
+    "min_long_event_observers": 2,
+    "max_gap_s": 3600,
+    "bystander_events": [1, 2],
+    "min_bystander_ratio": 0.5,
+    "camera_tilt_deg": [0, 5],
+    "size_m": [0.1, 10.0],
+    "albedo": [0.05, 0.3],
+    "orbit": {"orbit_classes": ["bound"], "min_perigee_alt_m": 500000, "max_apogee_alt_m": 2000000, "max_eccentricity": 0.1}
+  },
+  "pool": {
+    "chunk": 250,
+    "max_candidates": 40000,
+    "perigee_alt_m": [500000, 1200000],
+    "size_m": [0.1, 10.0],
+    "albedo": [0.05, 0.3],
+    "shells": [
+      {"name": "near_circular", "eccentricity": [0.0, 0.02]},
+      {"name": "moderate_ellipse", "eccentricity": [0.02, 0.1]}
+    ]
+  },
+  "selection": {"eligible": 65, "bystanders": 65},
+  "notes": {
+    "unchanged": "every row of version 1 is kept; version 2 adds brightness, sizes and the camera mounting",
+    "visible": "a frame counts only if the target is in the image, sunlit, not behind Earth, V <= limiting_mag, and the Sun is at least sun_exclusion_deg from the camera axis (both from the camera profile; source-supported: Stargaze 2.1.1, about 7, and 20 deg with the newer baffle)",
+    "event": "one observer x one object visible run; frame gaps <= event_merge_gap_frames are merged, which is 1 s at 10 fps (0.33 s in version 1); same number of frames as M2 and the scorer",
+    "long_event": "(last - first visible frame) / fps >= long_event_min_s, and every visible frame of the event is brighter than bright_mag. The strict reading of 'events whose frames are brighter than V 6'. Observers of long events are counted among these events only",
+    "size_and_albedo": "drawn for each candidate before anything is seen, size log-uniform and albedo uniform, the leo_mixed range of tools/build_scenario.py (inference). Nothing is brightened: what is too faint is skipped like any other candidate",
+    "mounting": "tilt 0 deg (earlier satellites) and 5 deg (current ones) alternate (source-supported: Stargaze 2.1.1). Azimuth is unpublished: steps of the golden angle spread the cameras evenly around the horizon (inference). The observer orbits stay as in version 1: 550 km, 53 deg, one of the published altitudes and inclinations",
+    "gap": "start of an event minus the latest end of all earlier events of that object, over all its visible events; overlapping events count as 0",
+    "leftovers": "an object with >= eligible_min_events visible events that breaks a row, or that is never seen, may not be in the world",
+    "orbit": "as in version 1",
+    "selection": "as in version 1: objects are taken in draw order, so nothing is ranked by difficulty or brightness"
+  }
+}

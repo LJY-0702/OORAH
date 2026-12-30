@@ -1,0 +1,2846 @@
+{
+  "contract": "bastion.scenario",
+  "schema_version": 1,
+  "scenario_id": "stargaze-gmat-50-10",
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "seed": 7,
+  "duration_s": 10,
+  "fps": 30,
+  "world_frame": "GCRF",
+  "model_packages": [
+    {
+      "model_id": "nasa-landsat7",
+      "manifest": "../model-packages/nasa-landsat7-source-pbr/model.json"
+    },
+    {
+      "model_id": "nasa-bennu-shaped",
+      "manifest": "../model-packages/nasa-bennu-shaped/model.json"
+    }
+  ],
+  "objects": [
+    {
+      "instance_id": 10001,
+      "model_id": "nasa-bennu-shaped",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2719052.213550037,
+          -6374445.40629708,
+          -422.54928471196615
+        ],
+        "velocity_m_s": [
+          4022.991027330831,
+          -1716.4112876290008,
+          6200.319027281698
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10002,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2718811.7935689893,
+          -6374711.1117180055,
+          -678.4133053646681
+        ],
+        "velocity_m_s": [
+          3966.180258971568,
+          -1692.1562664287585,
+          6250.702299933705
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10003,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2718506.597927509,
+          -6375004.4685801715,
+          -987.0190339540857
+        ],
+        "velocity_m_s": [
+          3908.8376574034965,
+          -1667.6740069765785,
+          6300.466804933155
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10004,
+      "model_id": "nasa-bennu-shaped",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2718135.7725049765,
+          -6375325.833578029,
+          -1347.3149983589014
+        ],
+        "velocity_m_s": [
+          3850.9684251489516,
+          -1642.9683913784334,
+          6349.605878143717
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10005,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2717698.4748898502,
+          -6375675.554735001,
+          -1758.2354773765642
+        ],
+        "velocity_m_s": [
+          3792.5778348082818,
+          -1618.0433349979555,
+          6398.112921711859
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10006,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2717193.8745675837,
+          -6376053.971315791,
+          -2218.7006853076637
+        ],
+        "velocity_m_s": [
+          3733.6712285589565,
+          -1592.9027859188295,
+          6445.981404941796
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10007,
+      "model_id": "nasa-bennu-shaped",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2716621.1531068855,
+          -6376461.413740466,
+          -2727.61695932996
+        ],
+        "velocity_m_s": [
+          3674.254017645641,
+          -1567.5507244022697,
+          6493.204865162912
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10008,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2715979.504344281,
+          -6376898.203500347,
+          -3283.8769496252708
+        ],
+        "velocity_m_s": [
+          3614.331681861296,
+          -1541.9911623396504,
+          6539.776908589581
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10009,
+      "model_id": "nasa-landsat7",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2715268.1345669436,
+          -6377364.653075681,
+          -3886.359812259047
+        ],
+        "velocity_m_s": [
+          3553.909769019324,
+          -1516.228142700386,
+          6585.691211173227
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    },
+    {
+      "instance_id": 10010,
+      "model_id": "nasa-bennu-shaped",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          -2714486.262693767,
+          -6377861.065855152,
+          -4533.931404759402
+        ],
+        "velocity_m_s": [
+          3492.9938944168293,
+          -1490.265738975126,
+          6630.9415194465255
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0.1,
+          0.05,
+          0.03
+        ]
+      }
+    }
+  ],
+  "observers": [
+    {
+      "observer_id": "satellite-01",
+      "initial_state": {
+        "position_m": [
+          -2718797.96020976,
+          -6372379.456869172,
+          0.0
+        ],
+        "velocity_m_s": [
+          4198.641954283931,
+          -1791.365259746589,
+          6057.721051030391
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.5568059958615701,
+          -0.43585213429855446,
+          0.18238267820854165,
+          0.6831812048713574
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-02",
+      "initial_state": {
+        "position_m": [
+          54598.97975215837,
+          -6117105.415057157,
+          3252248.850143147
+        ],
+        "velocity_m_s": [
+          5146.376876063541,
+          2651.51646755204,
+          4900.799277466455
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.47319462363030185,
+          -0.20340540992298856,
+          0.3455187498606874,
+          0.784429653236124
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-03",
+      "initial_state": {
+        "position_m": [
+          2807140.965199819,
+          -3525305.0174593413,
+          5262249.179404375
+        ],
+        "velocity_m_s": [
+          4128.370750103382,
+          6081.609025975847,
+          1871.938751951259
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.34326366469729236,
+          0.04895205318466409,
+          0.47483303890578243,
+          0.8088926616993694
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-04",
+      "initial_state": {
+        "position_m": [
+          4487450.513153335,
+          413042.076097401,
+          5262249.179404376
+        ],
+        "velocity_m_s": [
+          1533.4673157646314,
+          7188.733642765023,
+          -1871.9387519512586
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.17973166660512718,
+          0.296517748257592,
+          0.5576673617464615,
+          0.7541756205489091
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-05",
+      "initial_state": {
+        "position_m": [
+          4453706.487915434,
+          4193621.1353687565,
+          3252248.850143148
+        ],
+        "velocity_m_s": [
+          -1647.1685125591418,
+          5550.006344087806,
+          -4900.799277466454
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.0013937192785037215,
+          0.5150582201704335,
+          0.5859133177224154,
+          0.6256346150085926
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-06",
+      "initial_state": {
+        "position_m": [
+          2718797.9602097594,
+          6372379.456869172,
+          -6.776039597496835e-10
+        ],
+        "velocity_m_s": [
+          -4198.641954283931,
+          1791.365259746588,
+          -6057.721051030391
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.1823826782085417,
+          0.6831812048713574,
+          0.5568059958615702,
+          0.4358521342985544
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-07",
+      "initial_state": {
+        "position_m": [
+          -54598.97975215913,
+          6117105.415057157,
+          -3252248.850143148
+        ],
+        "velocity_m_s": [
+          -5146.37687606354,
+          -2651.5164675520405,
+          -4900.799277466454
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.34551874986068754,
+          0.7844296532361239,
+          0.4731946236303019,
+          0.20340540992298853
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-08",
+      "initial_state": {
+        "position_m": [
+          -2807140.96519982,
+          3525305.0174593404,
+          -5262249.179404376
+        ],
+        "velocity_m_s": [
+          -4128.370750103382,
+          -6081.6090259758475,
+          -1871.9387519512586
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.47483303890578243,
+          0.8088926616993694,
+          0.34326366469729225,
+          -0.04895205318466418
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-09",
+      "initial_state": {
+        "position_m": [
+          -4487450.513153335,
+          -413042.0760974019,
+          -5262249.179404375
+        ],
+        "velocity_m_s": [
+          -1533.4673157646307,
+          -7188.7336427650225,
+          1871.938751951259
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.5576673617464616,
+          0.754175620548909,
+          0.17973166660512718,
+          -0.2965177482575921
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-10",
+      "initial_state": {
+        "position_m": [
+          -4453706.487915434,
+          -4193621.135368758,
+          -3252248.850143147
+        ],
+        "velocity_m_s": [
+          1647.1685125591425,
+          -5550.006344087805,
+          4900.799277466455
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.5859133177224154,
+          -0.6256346150085926,
+          0.0013937192785038878,
+          0.5150582201704333
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-11",
+      "initial_state": {
+        "position_m": [
+          5522738.981446756,
+          -4125230.6249502418,
+          693475.828381976
+        ],
+        "velocity_m_s": [
+          2261.1531305944095,
+          4037.475224394217,
+          6009.9541111894405
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.6707793655447644,
+          0.0026939381231010128,
+          0.5924020780488598,
+          0.4462147054727633
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-12",
+      "initial_state": {
+        "position_m": [
+          5681949.959222487,
+          -1169755.5979266816,
+          3787637.626909385
+        ],
+        "velocity_m_s": [
+          -1724.688420522051,
+          5921.059517674158,
+          4415.888599871414
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.45488677697754526,
+          0.14045001453756686,
+          0.7706900800245355,
+          0.4235429306447616
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-13",
+      "initial_state": {
+        "position_m": [
+          3670849.174951307,
+          2232526.3089744155,
+          5435050.589025403
+        ],
+        "velocity_m_s": [
+          -5051.757615002461,
+          5543.000324613629,
+          1135.1037339356915
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.194466701297225,
+          0.264457864956303,
+          0.873537567253876,
+          0.3594118227681301
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-14",
+      "initial_state": {
+        "position_m": [
+          257608.77342323642,
+          4782059.046625635,
+          5006458.956708853
+        ],
+        "velocity_m_s": [
+          -6449.227103478035,
+          3047.703407202394,
+          -2579.252177606548
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.08498913003524723,
+          0.3625787369668246,
+          0.8908771111062939,
+          0.26009898150953653
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-15",
+      "initial_state": {
+        "position_m": [
+          -3254029.4237523396,
+          5505007.76467478,
+          2665570.1662108595
+        ],
+        "velocity_m_s": [
+          -5383.311039592036,
+          -611.7126241312932,
+          -5308.421422860266
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.356125633165781,
+          0.4252078759684271,
+          0.8210113962178086,
+          0.1353258397246246
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-16",
+      "initial_state": {
+        "position_m": [
+          -5522738.981446757,
+          4125230.624950241,
+          -693475.8283819767
+        ],
+        "velocity_m_s": [
+          -2261.1531305944086,
+          -4037.475224394217,
+          -6009.9541111894405
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.5924020780488598,
+          0.4462147054727633,
+          0.6707793655447644,
+          -0.0026939381231010128
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-17",
+      "initial_state": {
+        "position_m": [
+          -5681949.959222488,
+          1169755.597926681,
+          -3787637.626909386
+        ],
+        "velocity_m_s": [
+          1724.6884205220522,
+          -5921.059517674158,
+          -4415.888599871413
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.7706900800245355,
+          -0.4235429306447616,
+          -0.4548867769775452,
+          0.1404500145375669
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-18",
+      "initial_state": {
+        "position_m": [
+          -3670849.1749513065,
+          -2232526.308974416,
+          -5435050.589025403
+        ],
+        "velocity_m_s": [
+          5051.757615002461,
+          -5543.000324613628,
+          -1135.1037339356908
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.873537567253876,
+          -0.3594118227681301,
+          -0.1944667012972249,
+          0.2644578649563031
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-19",
+      "initial_state": {
+        "position_m": [
+          -257608.77342324104,
+          -4782059.046625633,
+          -5006458.956708854
+        ],
+        "velocity_m_s": [
+          6449.227103478035,
+          -3047.7034072023976,
+          2579.2521776065437
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.8908771111062939,
+          -0.26009898150953664,
+          0.08498913003524688,
+          0.3625787369668246
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-20",
+      "initial_state": {
+        "position_m": [
+          3254029.4237523363,
+          -5505007.764674781,
+          -2665570.1662108637
+        ],
+        "velocity_m_s": [
+          5383.311039592039,
+          611.712624131289,
+          5308.421422860264
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.8210113962178087,
+          -0.13532583972462478,
+          0.3561256331657808,
+          0.425207875968427
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-21",
+      "initial_state": {
+        "position_m": [
+          5225963.276956122,
+          4335316.883954023,
+          1376015.128687986
+        ],
+        "velocity_m_s": [
+          -3888.8926074303263,
+          2825.530411714164,
+          5867.406604842471
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.4934589415391333,
+          0.39647444504699736,
+          0.7740537334102373,
+          -0.0121286946299696
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-22",
+      "initial_state": {
+        "position_m": [
+          2140037.5540108816,
+          5024306.274359543,
+          4263293.095674218
+        ],
+        "velocity_m_s": [
+          -6509.198475187245,
+          -503.96629138394763,
+          3861.3367211324166
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.23011158369176338,
+          0.3733216317462069,
+          0.8886560460842636,
+          -0.13405241541688512
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-23",
+      "initial_state": {
+        "position_m": [
+          -1763309.7773653243,
+          3794181.4378490704,
+          5522138.004115653
+        ],
+        "velocity_m_s": [
+          -6643.211764941624,
+          -3640.965000357622,
+          380.36745195785477
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.05576069924903479,
+          0.313625496045342,
+          0.9162705133368131,
+          -0.2428541517846973
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-24",
+      "initial_state": {
+        "position_m": [
+          -4993132.706482987,
+          1114808.2515642,
+          4671713.885552417
+        ],
+        "velocity_m_s": [
+          -4239.743954951478,
+          -5387.238831043458,
+          -3245.8892556504147
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.33617473643970097,
+          0.22322951163423801,
+          0.8541940387118995,
+          -0.32788363171145224
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-25",
+      "initial_state": {
+        "position_m": [
+          -6315748.6520629,
+          -1990383.7958793512,
+          2036853.8484229927
+        ],
+        "velocity_m_s": [
+          -216.83805776677244,
+          -5075.770533783945,
+          -5632.326591318322
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.583681648160532,
+          0.1109822672929117,
+          0.7085031000580402,
+          -0.38081757726669646
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-26",
+      "initial_state": {
+        "position_m": [
+          -5225963.276956119,
+          -4335316.883954025,
+          -1376015.128687989
+        ],
+        "velocity_m_s": [
+          3888.8926074303295,
+          -2825.530411714161,
+          -5867.406604842469
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.7740537334102373,
+          0.012128694629969707,
+          -0.49345894153913306,
+          0.3964744450469975
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-27",
+      "initial_state": {
+        "position_m": [
+          -2140037.5540108816,
+          -5024306.274359543,
+          -4263293.095674218
+        ],
+        "velocity_m_s": [
+          6509.198475187245,
+          503.96629138394763,
+          -3861.3367211324166
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.8886560460842636,
+          0.13405241541688512,
+          -0.23011158369176338,
+          0.3733216317462069
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-28",
+      "initial_state": {
+        "position_m": [
+          1763309.7773653253,
+          -3794181.4378490695,
+          -5522138.004115653
+        ],
+        "velocity_m_s": [
+          6643.211764941624,
+          3640.9650003576226,
+          -380.36745195785403
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.9162705133368132,
+          0.24285415178469733,
+          0.055760699249034845,
+          0.31362549604534196
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-29",
+      "initial_state": {
+        "position_m": [
+          4993132.706482988,
+          -1114808.2515641993,
+          -4671713.885552416
+        ],
+        "velocity_m_s": [
+          4239.743954951478,
+          5387.238831043458,
+          3245.8892556504156
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.8541940387118994,
+          0.3278836317114523,
+          0.336174736439701,
+          0.22322951163423801
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-30",
+      "initial_state": {
+        "position_m": [
+          6315748.6520629,
+          1990383.795879352,
+          -2036853.848422992
+        ],
+        "velocity_m_s": [
+          216.83805776677158,
+          5075.770533783945,
+          5632.326591318323
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.7085031000580401,
+          0.3808175772666965,
+          0.5836816481605321,
+          0.11098226729291169
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-31",
+      "initial_state": {
+        "position_m": [
+          -2933643.72213453,
+          5936669.369479329,
+          2036853.8484229944
+        ],
+        "velocity_m_s": [
+          -3514.134899554607,
+          -3668.9673155613923,
+          5632.326591318321
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.12697372385341263,
+          -0.5804127871641592,
+          -0.6283061217509235,
+          0.5022251360868386
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-32",
+      "initial_state": {
+        "position_m": [
+          -4260024.521220862,
+          2833083.6099385987,
+          4671713.885552416
+        ],
+        "velocity_m_s": [
+          -955.1328655721932,
+          -6788.6296286772,
+          3245.8892556504156
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.07339808182180049,
+          -0.3968092613204021,
+          -0.636791669829128,
+          0.6570019033088625
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-33",
+      "initial_state": {
+        "position_m": [
+          -3959220.7461088235,
+          -1352643.7956284294,
+          5522138.004115653
+        ],
+        "velocity_m_s": [
+          1968.697459286716,
+          -7315.266160672899,
+          -380.36745195785403
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.2665851718537892,
+          -0.17436328024591027,
+          -0.5829436124760049,
+          0.7474667466335859
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-34",
+      "initial_state": {
+        "position_m": [
+          -2146129.214946932,
+          -5021707.245937064,
+          4263293.095674218
+        ],
+        "velocity_m_s": [
+          4140.552268263662,
+          -5047.7196560434995,
+          -3861.3367211324166
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.43367704785661876,
+          0.06515059355946012,
+          -0.47203297272675443,
+          0.7647643368907583
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-35",
+      "initial_state": {
+        "position_m": [
+          486710.732075557,
+          -6772649.209849367,
+          1376015.128687989
+        ],
+        "velocity_m_s": [
+          4730.8568429593615,
+          -852.1158084864127,
+          -5867.406604842469
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.5583175928095756,
+          0.29828707333635335,
+          -0.31491645675989977,
+          0.7072014654266097
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-36",
+      "initial_state": {
+        "position_m": [
+          2933643.7221345287,
+          -5936669.369479331,
+          -2036853.8484229927
+        ],
+        "velocity_m_s": [
+          3514.134899554608,
+          3668.96731556139,
+          -5632.326591318322
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.6283061217509233,
+          0.5022251360868385,
+          -0.12697372385341277,
+          0.5804127871641593
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-37",
+      "initial_state": {
+        "position_m": [
+          4260024.521220862,
+          -2833083.6099385982,
+          -4671713.885552417
+        ],
+        "velocity_m_s": [
+          955.1328655721925,
+          6788.629628677201,
+          -3245.8892556504147
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.6367916698291279,
+          0.6570019033088627,
+          0.07339808182180053,
+          0.39680926132040206
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-38",
+      "initial_state": {
+        "position_m": [
+          3959220.7461088235,
+          1352643.7956284303,
+          -5522138.004115653
+        ],
+        "velocity_m_s": [
+          -1968.6974592867164,
+          7315.266160672899,
+          380.36745195785477
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.5829436124760049,
+          0.7474667466335859,
+          0.26658517185378927,
+          0.17436328024591025
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-39",
+      "initial_state": {
+        "position_m": [
+          2146129.214946932,
+          5021707.245937064,
+          -4263293.095674218
+        ],
+        "velocity_m_s": [
+          -4140.552268263662,
+          5047.7196560434995,
+          3861.3367211324166
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.47203297272675443,
+          0.7647643368907583,
+          0.43367704785661876,
+          -0.06515059355946012
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-40",
+      "initial_state": {
+        "position_m": [
+          -486710.7320755578,
+          6772649.209849368,
+          -1376015.1286879885
+        ],
+        "velocity_m_s": [
+          -4730.8568429593615,
+          852.1158084864117,
+          5867.40660484247
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.31491645675989977,
+          0.7072014654266096,
+          0.5583175928095756,
+          -0.29828707333635346
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-41",
+      "initial_state": {
+        "position_m": [
+          -6225840.011937217,
+          -1460388.3475080212,
+          2665570.1662108595
+        ],
+        "velocity_m_s": [
+          3283.656511242448,
+          -4309.504611865516,
+          5308.421422860267
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.2513449558937193,
+          -0.49442180122856033,
+          -0.1977178725393533,
+          0.8082576560077871
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-42",
+      "initial_state": {
+        "position_m": [
+          -3273891.939246188,
+          -3495151.295108345,
+          5006458.956708853
+        ],
+        "velocity_m_s": [
+          6662.994084645345,
+          -2546.6715764876185,
+          2579.2521776065482
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.3001414408469596,
+          -0.2204577243167429,
+          -0.11037100824498569,
+          0.92148344956075
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-43",
+      "initial_state": {
+        "position_m": [
+          928571.578742578,
+          -4194885.243800495,
+          5435050.589025403
+        ],
+        "velocity_m_s": [
+          7497.294384553212,
+          188.90344292527212,
+          -1135.1037339356908
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.31955799036171534,
+          0.07508629067048249,
+          -0.012220260663566226,
+          0.9445080227179884
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-44",
+      "initial_state": {
+        "position_m": [
+          4776352.314638829,
+          -3292315.6082662446,
+          3787637.626909386
+        ],
+        "velocity_m_s": [
+          5467.883053225479,
+          2852.3237677325847,
+          -4415.888599871413
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.30769397728842685,
+          0.3632803363699316,
+          0.0871266911751657,
+          0.8750775698372377
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-45",
+      "initial_state": {
+        "position_m": [
+          6799728.808587279,
+          -1132193.312066074,
+          693475.8283819767
+        ],
+        "velocity_m_s": [
+          1349.926242075162,
+          4426.25336018521,
+          -6009.9541111894405
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.2657107338881474,
+          0.6159139716225552,
+          0.1779450754343198,
+          0.719988427396876
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-46",
+      "initial_state": {
+        "position_m": [
+          6225840.011937216,
+          1460388.347508022,
+          -2665570.1662108595
+        ],
+        "velocity_m_s": [
+          -3283.6565112424487,
+          4309.5046118655155,
+          -5308.421422860266
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.19771787253935327,
+          0.8082576560077871,
+          0.2513449558937193,
+          0.4944218012285603
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-47",
+      "initial_state": {
+        "position_m": [
+          3273891.939246187,
+          3495151.295108345,
+          -5006458.956708853
+        ],
+        "velocity_m_s": [
+          -6662.994084645345,
+          2546.6715764876176,
+          -2579.252177606548
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.11037100824498565,
+          0.92148344956075,
+          0.3001414408469596,
+          0.22045772431674288
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-48",
+      "initial_state": {
+        "position_m": [
+          -928571.5787425851,
+          4194885.243800495,
+          -5435050.5890254015
+        ],
+        "velocity_m_s": [
+          -7497.294384553211,
+          -188.90344292527683,
+          1135.1037339356967
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.012220260663566062,
+          0.9445080227179884,
+          0.31955799036171534,
+          -0.07508629067048297
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-49",
+      "initial_state": {
+        "position_m": [
+          -4776352.314638834,
+          3292315.6082662423,
+          -3787637.6269093812
+        ],
+        "velocity_m_s": [
+          -5467.883053225472,
+          -2852.323767732588,
+          4415.888599871418
+        ],
+        "quaternion_body_to_world_xyzw": [
+          -0.08712669117516585,
+          0.8750775698372375,
+          0.30769397728842685,
+          -0.36328033636993223
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    },
+    {
+      "observer_id": "satellite-50",
+      "initial_state": {
+        "position_m": [
+          -6799728.80858728,
+          1132193.3120660698,
+          -693475.8283819711
+        ],
+        "velocity_m_s": [
+          -1349.9262420751547,
+          -4426.253360185212,
+          6009.954111189441
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0.1779450754343199,
+          -0.7199884273968757,
+          -0.2657107338881473,
+          0.6159139716225556
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0.001094823692885802,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 30,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pointing": {
+          "mode": "body_fixed"
+        }
+      },
+      "body_model_id": "nasa-landsat7"
+    }
+  ],
+  "dynamics": {
+    "mode": "two_body_torque_free",
+    "integrator": "GMAT_PrinceDormand78",
+    "gravity_mu_m3_s2": 398600441800000,
+    "physics_steps_per_frame": 4,
+    "approximations": [
+      "Earth point-mass only; no J2, drag or third bodies",
+      "GCRF treated as fixed geocentric inertial axes; no EOP correction",
+      "No external or gravity-gradient torque",
+      "observer_attitude_constant_body_rate",
+      "Synthetic initial orbit rotated around inertial Z toward actual ephemeris Sun for one daytime visual preview; not a real satellite orbit",
+      "P2 camera rigidly attached to observer body; no ideal target lock",
+      "Synthetic Walker-like 5-plane/10-slot 550km fleet; ten independent elliptic encounter orbits, not real Starlink ephemerides",
+      "GMAT EarthICRF axes used for GCRF; no relativistic apparent-coordinate correction"
+    ]
+  },
+  "environment": {
+    "earth_manifest": "../environment-packages/wgs84-viirs-earth-smooth/package.json",
+    "starfield_manifest": "../environment-packages/hipparcos-starfield/package.json",
+    "sun_direction_gcrf": [
+      1,
+      0,
+      0.3
+    ],
+    "earth_orientation": "ERA_UTC_as_UT1_CIRS_as_GCRF",
+    "starfield_reference": "Hipparcos_J1991.25_observer_GCRS",
+    "star_display": {
+      "gain": 5,
+      "radius_px": 2,
+      "normalization": "schematic",
+      "solar_reference_intensity": 5
+    },
+    "moon_manifest": "../environment-packages/physical-moon/package.json",
+    "illumination": {
+      "exposure_bias_ev": 2.5,
+      "sun_intensity": 5,
+      "atmosphere_enabled": true,
+      "earthshine_enabled": true,
+      "film_toe": 0,
+      "target_shadow_mode": "raytraced_sun"
+    }
+  }
+}

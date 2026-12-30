@@ -1,0 +1,10 @@
+{
+    "schema_version":  1,
+    "tag":  "run-20261116-v1-acceptance",
+    "asset":  "BASTION-runtime-runtime-autonomous-async-v8-win64.zip",
+    "bytes":  409267172,
+    "sha256":  "8b4a9a524bc38a754fc3688b415d8b641d63b2b5c2818da8c36ddc457d083bc0",
+    "runtime_dir":  "runtime-autonomous-async-v8",
+    "runtime_exe_sha256":  "91a7a1afb3157be8acc2c2ccdc72e116752ecc783de3c159120bae48f88621cd",
+    "install_to":  "Simulation/dist/runtime-autonomous-async-v8"
+}

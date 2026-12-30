@@ -1,0 +1,20 @@
+{
+ "schema": "bastion.observation-study-plan/1",
+ "document": "Simulation/docs/research/observation-study-2026.md",
+ "world": {"spec": "scenarios/specs/designed-world-v3.json", "seeds": [201, 202, 203], "window_s": [0, 7200]},
+ "noise_seeds": [42, 43],
+ "selection_seed": 62,
+ "baseline": {"observers": 50, "arc_share": 1.0, "noise_arcsec": 10},
+ "factors": {
+  "observers": [50, 40, 30, 20, 10],
+  "arc_share": [1.0, 0.8, 0.6, 0.4],
+  "noise_arcsec": [5, 10, 20, 40]
+ },
+ "prediction_horizon_s": 10800,
+ "metrics": {
+  "observers": ["coverage", "orbit_success"],
+  "arc_share": ["pos_err_m", "pos_3h_err_m", "conjunction_distance_err_m"],
+  "noise_arcsec": ["pos_err_m", "vel_err_m_s", "pos_3h_err_m"]
+ },
+ "waiting": {"conjunction_distance_err_m": "needs the conjunction assessment of issue #64 (od/conjunction.py), which is not connected to this study yet; written as null until then"}
+}

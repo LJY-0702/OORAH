@@ -1,0 +1,91 @@
+{
+  "scenario_id": "v1-acceptance-5x50-3h",
+  "seed": 7,
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "duration_s": 10800,
+  "fps": 30,
+  "force_model": "point_mass",
+  "camera_profile": "wide",
+  "target_model": "nasa-landsat7",
+  "observers": {
+    "count": 5,
+    "source": "stargaze-gmat-50-10.json"
+  },
+  "targets": [
+    {
+      "family": "leo_mixed",
+      "count": 28
+    },
+    {
+      "family": "encounter",
+      "count": 10,
+      "encounter_window_s": [
+        60,
+        10740
+      ]
+    },
+    {
+      "family": "high_ellipse",
+      "count": 3,
+      "encounter_window_s": [
+        60,
+        10740
+      ],
+      "range_m": [
+        5000.0,
+        20000.0
+      ]
+    },
+    {
+      "family": "hyperbolic",
+      "count": 3,
+      "encounter_window_s": [
+        60,
+        10740
+      ],
+      "range_m": [
+        450000.0,
+        700000.0
+      ],
+      "size_m": [
+        500.0,
+        1500.0
+      ]
+    },
+    {
+      "family": "comet",
+      "count": 1,
+      "encounter_window_s": [
+        60,
+        10740
+      ],
+      "range_m": [
+        450000.0,
+        700000.0
+      ],
+      "size_m": [
+        500.0,
+        1500.0
+      ]
+    },
+    {
+      "family": "debris_cloud",
+      "count": 5,
+      "breakup_time_s": -60,
+      "dv_sigma_m_s": 2,
+      "encounter_window_s": [
+        60,
+        10740
+      ],
+      "range_m": [
+        1000.0,
+        5000.0
+      ],
+      "size_m": [
+        2.0,
+        5.0
+      ]
+    }
+  ],
+  "notes": "v1 acceptance (T09): 5 observers x 50 targets, all orbit classes, 3 h, point_mass, wide camera. Special-family ranges and sizes follow the T08 visibility settings (inference) so every class covers pixels after D3 scaling."
+}

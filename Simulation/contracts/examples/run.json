@@ -1,0 +1,20 @@
+{
+  "contract": "bastion.run",
+  "schema_version": 1,
+  "run_id": "contract-run",
+  "scenario_id": "contract-example",
+  "status": "validating",
+  "input_scenario_sha256": "0cf2c5ffc3bc816ded5c6c48c742d1a079f7756b9972f6e1d139a480666bbeb4",
+  "seed": 7,
+  "expected_frame_count": 1,
+  "actual_frames_by_observer": {
+    "observer-1": 0
+  },
+  "required_model_ids": [
+    "contract-cube"
+  ],
+  "loaded_model_ids": [],
+  "validation_passed": false,
+  "artifacts": [],
+  "errors": []
+}

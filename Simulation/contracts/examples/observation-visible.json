@@ -1,0 +1,220 @@
+{
+  "contract": "bastion.observation",
+  "schema_version": 1,
+  "scenario_id": "contract-example",
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "frame_index": 0,
+  "timestamp_s": 0,
+  "fps": 30,
+  "observer_id": "observer-1",
+  "inputs": {
+    "rgb_file": "observer-1/rgb/000000.png",
+    "observer_navigation_state": {
+      "position_m": [
+        6999900,
+        0,
+        0
+      ],
+      "velocity_m_s": [
+        0,
+        7499,
+        0
+      ],
+      "quaternion_body_to_world_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "angular_velocity_body_rad_s": [
+        0,
+        0,
+        0
+      ]
+    },
+    "navigation_source": "truth",
+    "camera": {
+      "width": 1024,
+      "height": 1024,
+      "K": [
+        [
+          886.8100134752652,
+          0,
+          512
+        ],
+        [
+          0,
+          886.8100134752652,
+          512
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "T_camera_from_world_m": [
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          -6999900
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "coordinate_frame": "CV_X_right_Y_down_Z_forward",
+      "pixel_convention": "top_left_edges_pixel_centers_half"
+    }
+  },
+  "truth": {
+    "world_frame": "GCRF",
+    "relative_reference": "observer_body_origin_center_of_mass",
+    "observer_world_state": {
+      "position_m": [
+        6999900,
+        0,
+        0
+      ],
+      "velocity_m_s": [
+        0,
+        7499,
+        0
+      ],
+      "quaternion_body_to_world_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "angular_velocity_body_rad_s": [
+        0,
+        0,
+        0
+      ]
+    },
+    "camera": {
+      "width": 1024,
+      "height": 1024,
+      "K": [
+        [
+          886.8100134752652,
+          0,
+          512
+        ],
+        [
+          0,
+          886.8100134752652,
+          512
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "T_camera_from_world_m": [
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          -6999900
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "coordinate_frame": "CV_X_right_Y_down_Z_forward",
+      "pixel_convention": "top_left_edges_pixel_centers_half"
+    },
+    "targets": [
+      {
+        "instance_id": 1001,
+        "exists": true,
+        "world_state": {
+          "position_m": [
+            7000000,
+            0,
+            0
+          ],
+          "velocity_m_s": [
+            0,
+            7500,
+            0
+          ],
+          "quaternion_body_to_world_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "angular_velocity_body_rad_s": [
+            0,
+            0,
+            0
+          ]
+        },
+        "range_m": 100,
+        "relative_position_world_m": [
+          100,
+          0,
+          0
+        ],
+        "relative_velocity_world_m_s": [
+          0,
+          1,
+          0
+        ],
+        "range_rate_m_s": 0,
+        "visible_pixel_count": 324,
+        "visible_bbox_xyxy": [
+          503,
+          503,
+          521,
+          521
+        ],
+        "visibility_reason": "visible",
+        "mask_value": 1
+      }
+    ],
+    "mask_file": "observer-1/mask/000000.png",
+    "orbit_representation": "state_vector_at_epoch_with_gravity_model",
+    "gravity_mu_m3_s2": 398600441800000
+  },
+  "producer": {
+    "name": "M06-contract-fixture",
+    "version": "1",
+    "evidence_kind": "contract_fixture"
+  }
+}

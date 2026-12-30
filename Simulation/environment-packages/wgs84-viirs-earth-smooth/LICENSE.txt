@@ -1,0 +1,9 @@
+NASA GSFC, Blue Marble Next Generation with VIIRS cloud cover, October 14 2015.
+Credit: Jesse Allen (visualizer, SSAI); Amy Moran (animator, Global Science and Technology, Inc.).
+https://svs.gsfc.nasa.gov/30763/
+Original 10800 x 5400 TIFF: https://svs.gsfc.nasa.gov/vis/a030000/a030700/a030763/global_vir_2015287_mosaic_sm.tif
+Original SHA256: e51ba5bad47be7e3f91e26e4e61fd3db6b0be87ab96619e34f6d65776dd7ca92
+BASTION conversion: FFmpeg 6ae491a26c, JPEG q=2, original dimensions. Lossy format conversion; no generated imagery, recolouring or fabricated clouds.
+Original BASTION WGS84 geodetic mesh, a=6378137 m, 1/f=298.257223563. Opaque rough lit surface.
+Clouds are baked historical appearance; no cloud height/weather truth. Pacific seam, multi-orbit cloud motion and sunglint artifacts are in the source.
+NASA media notice: https://www.nasa.gov/nasa-brand-center/images-and-media/ . No NASA endorsement.

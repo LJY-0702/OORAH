@@ -1,0 +1,8 @@
+# Packages needed by `verify_all.py --tier pure` (the CI job).
+# Derived from the third-party modules the pure-tier scripts import; versions match
+# the local python313-embed install. Locally, fastjsonschema comes from
+# .setup-cache/schema-validator instead.
+numpy==2.4.6
+Pillow==12.2.0
+astropy==8.0.1
+fastjsonschema==2.22.2

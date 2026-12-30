@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "width": 512,
+  "height": 512,
+  "timestamp_s": 0,
+  "camera": {"position_m": [0, 0, 0], "rotation_deg": [0, 0, 0], "horizontal_fov_deg": 60},
+  "objects": [
+    {"package": "../model-packages/does-not-exist/package.json", "instance_id": 1, "required": true, "position_m": [8, 0, 0], "rotation_deg": [0, 0, 0]}
+  ]
+}

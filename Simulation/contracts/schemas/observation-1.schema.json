@@ -1,0 +1,517 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "bastion.observation"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "epoch_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "frame_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "observer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "rgb_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observer_navigation_state": {
+          "type": "object",
+          "properties": {
+            "position_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "velocity_m_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "quaternion_body_to_world_xyzw": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "angular_velocity_body_rad_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "position_m",
+            "velocity_m_s",
+            "quaternion_body_to_world_xyzw",
+            "angular_velocity_body_rad_s"
+          ],
+          "additionalProperties": false
+        },
+        "navigation_source": {
+          "enum": [
+            "truth",
+            "simulated_measurement",
+            "measured"
+          ]
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 2048
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 2048
+            },
+            "K": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "T_camera_from_world_m": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "coordinate_frame": {
+              "const": "CV_X_right_Y_down_Z_forward"
+            },
+            "pixel_convention": {
+              "const": "top_left_edges_pixel_centers_half"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "K",
+            "T_camera_from_world_m",
+            "coordinate_frame",
+            "pixel_convention"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "rgb_file",
+        "observer_navigation_state",
+        "navigation_source",
+        "camera"
+      ],
+      "additionalProperties": false
+    },
+    "truth": {
+      "type": "object",
+      "properties": {
+        "world_frame": {
+          "const": "GCRF"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "instance_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "exists": {
+                "type": "boolean"
+              },
+              "world_state": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "position_m": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "velocity_m_s": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "quaternion_body_to_world_xyzw": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      },
+                      "angular_velocity_body_rad_s": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    },
+                    "required": [
+                      "position_m",
+                      "velocity_m_s",
+                      "quaternion_body_to_world_xyzw",
+                      "angular_velocity_body_rad_s"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "range_m": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "relative_position_world_m": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "relative_velocity_world_m_s": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "range_rate_m_s": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "visible_pixel_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "visible_bbox_xyxy": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "visibility_reason": {
+                "enum": [
+                  "visible",
+                  "occluded",
+                  "out_of_view",
+                  "unloaded",
+                  "not_present",
+                  "unknown"
+                ]
+              },
+              "mask_value": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "visibility_reason_basis": {
+                "enum": [
+                  "pixel_mask",
+                  "frustum_bounds",
+                  "frustum_and_mask_inference",
+                  "undetermined"
+                ]
+              }
+            },
+            "required": [
+              "instance_id",
+              "exists",
+              "world_state",
+              "range_m",
+              "relative_position_world_m",
+              "relative_velocity_world_m_s",
+              "range_rate_m_s",
+              "visible_pixel_count",
+              "visible_bbox_xyxy",
+              "visibility_reason",
+              "mask_value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 30000
+        },
+        "mask_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relative_reference": {
+          "const": "observer_body_origin_center_of_mass"
+        },
+        "observer_world_state": {
+          "type": "object",
+          "properties": {
+            "position_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "velocity_m_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "quaternion_body_to_world_xyzw": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "angular_velocity_body_rad_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "position_m",
+            "velocity_m_s",
+            "quaternion_body_to_world_xyzw",
+            "angular_velocity_body_rad_s"
+          ],
+          "additionalProperties": false
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 2048
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 2048
+            },
+            "K": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "T_camera_from_world_m": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "coordinate_frame": {
+              "const": "CV_X_right_Y_down_Z_forward"
+            },
+            "pixel_convention": {
+              "const": "top_left_edges_pixel_centers_half"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "K",
+            "T_camera_from_world_m",
+            "coordinate_frame",
+            "pixel_convention"
+          ],
+          "additionalProperties": false
+        },
+        "orbit_representation": {
+          "const": "state_vector_at_epoch_with_gravity_model"
+        },
+        "gravity_mu_m3_s2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "world_frame",
+        "targets",
+        "mask_file",
+        "relative_reference",
+        "observer_world_state",
+        "camera",
+        "orbit_representation",
+        "gravity_mu_m3_s2"
+      ],
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_kind": {
+          "enum": [
+            "contract_fixture",
+            "simulated",
+            "measured"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "evidence_kind"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "scenario_id",
+    "epoch_utc",
+    "frame_index",
+    "timestamp_s",
+    "fps",
+    "observer_id",
+    "inputs",
+    "truth",
+    "producer"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bastion.invalid/contracts/observation-1.schema.json"
+}

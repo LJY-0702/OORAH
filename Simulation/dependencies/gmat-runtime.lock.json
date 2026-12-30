@@ -1,0 +1,20 @@
+{
+  "version": "R2026a",
+  "source_commit": "08c2a2aae0b5fed077b2e7b4fda992ff54386c60",
+  "url": "https://sourceforge.net/projects/gmat/files/GMAT/GMAT-R2026a/gmat-win-R2026a.zip/download",
+  "filename": "gmat-win-R2026a.zip",
+  "size_bytes": 403517137,
+  "sha256": "f7b00bdeb51e75f5f0a93380a97109f0505e75396f69a43cd5583c21f5fed9fc",
+  "python_abi": "cp313 Windows x64",
+  "local_install": ".setup-cache/gmat/R2026a",
+  "binary_sha256": {
+    "License.txt": "8c82791a589033a8a85f859f10f9d9ed35057dc42663c02532426cb2e402fd4d",
+    "bin/libGmatBase.dll": "7fd79302dcd6fd1fd672de2582f4d35c4a7069de6a6791af76dc106b7919caf2",
+    "bin/libGmatUtil.dll": "3f7cb84bae29be9ddc949eca554f1848a1057171e8d130c1e041b5e8277b811e",
+    "bin/gmatpy/_py313/_gmat_py.pyd": "4437a54afe0848cfd07b1706c865fc1af215b197b4e20316c22cee2da6efa884",
+    "bin/gmatpy/_py313/_navigation_py.pyd": "91932db0e30eb889c0a2b330472d6c387b787c459c14a9e0099a089f8b7b7441",
+    "bin/gmatpy/_py313/_station_py.pyd": "5bec96748f65692c019cb1c35d164810f4310ffe535add4a3e1fd61bdec4ef25"
+  },
+  "license": "Apache-2.0 plus bundled component notices",
+  "download_hash_kind": "locally measured; not upstream signature"
+}

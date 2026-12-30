@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "hipparcos-apparent-stars",
+  "asset": "model.glb",
+  "asset_sha256": "c2767591c263f2ef0ad60eb50e81afdc064b8c9c95540b9d70bd39f3660f1e4d",
+  "mesh_index": 0,
+  "license": "CC-BY-NC-3.0-IGO",
+  "provenance": "ESA 1997 SP-1200 / CDS I/239 via NASA HEASARC",
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "astronomy": {
+    "catalogue": "catalogue.json",
+    "catalogue_sha256": "ccc71097a271987cb09dfd5e62eadd515fe05de846a6cbc60e6b561f8847640e",
+    "kernel": "de440s.bsp",
+    "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "source_sha256": {
+      "hipparcos.fits": "35825e9c14fc972829b3a24df3777aca097359b833f7f1c8713395d93f3d05c9",
+      "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+    },
+    "source_url": "https://heasarc.gsfc.nasa.gov/xamin/query?table=hipparcos&format=FITS&fields=*&resultmax=200000",
+    "source_epoch": "J1991.25 TT",
+    "star_count": 5017,
+    "selection": "V <= 6; finite RA/Dec/PM; positive parallax",
+    "limitations": [
+      "missing radial velocity assumed zero",
+      "multiples/accelerating stars flagged; no guarantee of absolute astrometric precision",
+      "negative/missing parallax entries omitted; sky coverage is incomplete",
+      "static model.glb is reference geometry only; dynamic mode regenerates camera-visible directions per frame"
+    ]
+  }
+}

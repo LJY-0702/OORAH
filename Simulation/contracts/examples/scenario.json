@@ -1,0 +1,108 @@
+{
+  "contract": "bastion.scenario",
+  "schema_version": 1,
+  "scenario_id": "contract-example",
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "seed": 7,
+  "duration_s": 0.03333333333333333,
+  "fps": 30,
+  "world_frame": "GCRF",
+  "model_packages": [
+    {
+      "model_id": "contract-cube",
+      "manifest": "../../model-packages/contract-cube/model.json"
+    }
+  ],
+  "objects": [
+    {
+      "instance_id": 1001,
+      "model_id": "contract-cube",
+      "required": true,
+      "initial_state": {
+        "position_m": [
+          7000000,
+          0,
+          0
+        ],
+        "velocity_m_s": [
+          0,
+          7500,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "observers": [
+    {
+      "observer_id": "observer-1",
+      "initial_state": {
+        "position_m": [
+          6999900,
+          0,
+          0
+        ],
+        "velocity_m_s": [
+          0,
+          7499,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0,
+          0
+        ]
+      },
+      "camera": {
+        "projection": "pinhole",
+        "width": 1024,
+        "height": 1024,
+        "horizontal_fov_deg": 60,
+        "exposure_ev100": 0,
+        "body_from_camera": {
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "quaternion_xyzw": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5
+          ]
+        },
+        "pointing": {
+          "mode": "inertial_fixed"
+        }
+      }
+    }
+  ],
+  "dynamics": {
+    "mode": "two_body_torque_free",
+    "integrator": "RK4",
+    "gravity_mu_m3_s2": 398600441800000,
+    "physics_steps_per_frame": 4,
+    "approximations": [
+      "point_mass_Earth_no_J2",
+      "GCRF_orientation_declared_no_EOP_corrections",
+      "contract_example_not_integrated"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "2.22.2",
+  "filename": "fastjsonschema-2.22.2-py3-none-any.whl",
+  "supported_schema": "Draft 7",
+  "license": "BSD-3-Clause (upstream metadata)",
+  "package": "fastjsonschema",
+  "sha256": "0fb3915616adac85ccfdd737d26be1089845d2019819505b42d39888458f74d4",
+  "url": "https://files.pythonhosted.org/packages/49/82/2755c7c982086f00d4dab85bc120ec35045a9fc2191893a6ce79afe94443/fastjsonschema-2.22.2-py3-none-any.whl"
+}

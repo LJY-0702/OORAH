@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "hyg-starfield",
+  "asset": "model.glb",
+  "asset_sha256": "00c1772c32dacadb541871daa7a8e5670fdd4ac629463997fd06500c5bed5d33",
+  "mesh_index": 0,
+  "license": "CC-BY-SA-4.0",
+  "provenance": "David Nash HYG v4.1 bright-star subset",
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

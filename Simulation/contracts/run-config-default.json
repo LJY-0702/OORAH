@@ -1,0 +1,26 @@
+{
+  "schema": "bastion.run-config/1",
+  "trigger": {
+    "source": "oracle_mask",
+    "min_visible_pixels": 1,
+    "pad_frames": 5,
+    "min_lit_frames": 2
+  },
+  "unclear": {
+    "enabled": false,
+    "min_brightness": null,
+    "min_pixels": null
+  },
+  "storage": {
+    "mode": "m1_subset",
+    "full_event_fraction": 0.02,
+    "min_full_events": 3,
+    "seed": 0,
+    "png_compress_level": 6
+  },
+  "consumer": {
+    "workers": null,
+    "max_in_flight": 32,
+    "checkpoint_interval_s": 60
+  }
+}

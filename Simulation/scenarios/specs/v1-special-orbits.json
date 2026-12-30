@@ -1,0 +1,79 @@
+{
+  "scenario_id": "v1-special-orbits",
+  "seed": 11,
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "duration_s": 600,
+  "fps": 30,
+  "force_model": "point_mass",
+  "camera_profile": "wide",
+  "target_model": "nasa-landsat7",
+  "observers": {
+    "count": 5,
+    "source": "stargaze-gmat-50-10.json"
+  },
+  "targets": [
+    {
+      "family": "hyperbolic",
+      "count": 2,
+      "encounter_window_s": [
+        60,
+        540
+      ],
+      "range_m": [
+        450000.0,
+        700000.0
+      ],
+      "size_m": [
+        500.0,
+        1500.0
+      ]
+    },
+    {
+      "family": "comet",
+      "count": 2,
+      "encounter_window_s": [
+        60,
+        540
+      ],
+      "range_m": [
+        450000.0,
+        700000.0
+      ],
+      "size_m": [
+        500.0,
+        1500.0
+      ]
+    },
+    {
+      "family": "high_ellipse",
+      "count": 2,
+      "encounter_window_s": [
+        60,
+        540
+      ],
+      "range_m": [
+        5000.0,
+        20000.0
+      ]
+    },
+    {
+      "family": "debris_cloud",
+      "count": 6,
+      "breakup_time_s": -60,
+      "dv_sigma_m_s": 2,
+      "encounter_window_s": [
+        60,
+        540
+      ],
+      "range_m": [
+        1000.0,
+        5000.0
+      ],
+      "size_m": [
+        2.0,
+        5.0
+      ]
+    }
+  ],
+  "notes": "T08 acceptance (inference): ranges and sizes chosen so every family covers pixels after D3 scaling. Hyperbolic and comet perigees must be >= 1000 km altitude while observers fly at 550 km, so their encounters are 450-700 km away and the targets are 500-1500 m bodies (comet nuclei are typically km-scale); high-ellipse encounters at 5-20 km; debris 2-5 m at 1-5 km with breakup 60 s before epoch and 2 m/s spread so fragments stay together and cover pixels. Generator defaults: 50-500 km, hyperbolic 1-50 m, comet 50-500 m, debris 0.05-1 m."
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "wgs84-viirs-earth",
+  "asset": "model.glb",
+  "asset_sha256": "069489b0c5bf165dd5ccc1da8ffec32977dfd4024a24d9570532821f83727f0f",
+  "mesh_index": 0,
+  "license": "LicenseRef-NASA-Media",
+  "provenance": "NGA WGS84; NASA GSFC VIIRS October 14 2015 historical cloud-inclusive mosaic; original WGS84 vertex normals restored",
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

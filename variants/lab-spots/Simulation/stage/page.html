@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>太空觀測網｜現場展示</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#080f19;--panel:#101c2a;--line:#344658;--text:#f0f5fa;--muted:#b5c5d5;--accent:#63d6cf;--warn:#ffb76b;font:clamp(18px,1.3vw,30px)/1.4 "Microsoft JhengHei","PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;padding:14px 26px;display:flex;flex-direction:column;gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:1.35rem}h2{font-size:1.2rem}h3{font-size:1.1rem;color:var(--accent)}
+button{font:inherit;color:inherit;background:#182a3a;border:1px solid #607589;border-radius:4px;padding:5px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.active{color:#071b21;background:var(--accent);border-color:var(--accent)}
+.muted{color:var(--muted)}.warning{color:var(--warn)}.accent{color:var(--accent)}.hidden{display:none!important}
+header,nav,.timeline{display:flex;align-items:center;gap:16px}header{justify-content:space-between}
+.stepnote{margin-left:auto;color:var(--muted)}
+#error{background:#5a1f1f;border:2px solid #ff8f8f;border-radius:4px;padding:8px 14px;font-size:1.1rem}
+main{position:relative;flex:1;min-height:0}
+.camera,.globe,.status{position:absolute;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.camera{left:0;top:0;bottom:0;width:66%}.camera canvas,.globe canvas{width:100%;height:100%;display:block}
+.caption{position:absolute;top:10px;left:14px;color:var(--muted);background:#080f19d9;padding:3px 8px;pointer-events:none}
+.globe{right:0;bottom:0;width:33%;height:46%}.legend{position:absolute;bottom:6px;left:12px;color:var(--muted);pointer-events:none;font-size:.85rem}
+.status{right:0;top:0;width:33%;height:52.5%;padding:14px 18px;display:flex;flex-direction:column;gap:14px;font-size:1.15rem}
+.status section+section{border-top:1px solid var(--line);padding-top:12px}.status.backup{border:3px solid var(--warn)}.status.backup h3#phoneTitle{color:var(--warn);font-size:1.9rem}
+progress{width:100%;height:18px;accent-color:var(--accent)}
+.timeline{height:52px}.timewrap{flex:1;position:relative;padding-top:10px}.timewrap input{width:100%;accent-color:var(--accent)}
+#marks{position:absolute;top:0;left:0;width:100%;height:9px;pointer-events:none}#marks i{position:absolute;height:8px;min-width:3px;background:var(--accent)}#clock{min-width:11em}
+.center{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}.center progress{width:70%;height:26px}
+.flow{display:flex;gap:90px;text-align:center}.count{font-size:clamp(56px,6vw,125px);line-height:1.15;color:var(--accent)}.pending{font-size:2rem;line-height:3;color:var(--muted)}
+.results{position:absolute;inset:0;background:var(--bg);display:grid;grid-template-columns:44% 56%}
+.summary{padding-right:28px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.big{font-size:clamp(72px,7.5vw,150px);line-height:1.05;letter-spacing:-.04em}
+.metric{border-top:1px solid var(--line);padding-top:8px}.metric strong{font-size:1.6rem}.metric #precision{font-size:1.25rem}
+.details{padding-left:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:1.2rem;margin-top:8px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:400}
+.streaks{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;gap:8px}.streaks .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.streaks .bar span{margin-left:14px}
+.pair{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair>div{min-height:0;display:flex;flex-direction:column;gap:4px}.pair canvas{flex:1;min-height:0;min-width:0;width:100%;object-fit:contain;object-position:left top;image-rendering:pixelated}
+.good::after{content:"　達標";color:var(--accent)}.bad::after{content:"　未達標";color:var(--warn)}
+</style></head><body>
+<header><h1>太空觀測網</h1><span id="input" class="warning"></span><span id="runId" class="muted"></span></header>
+<nav aria-label="展示階段"><button data-stage="1" class="active">1 即時觀測</button><button data-stage="2">2 地面整合</button><button data-stage="3">3 成果</button><button data-stage="4" id="streakButton" class="hidden">4 光跡</button><span class="stepnote">← → 切換階段　空白鍵 播放／暫停</span></nav>
+<p id="error" class="hidden" role="alert"></p>
+<main>
+<div id="observing"><div class="camera"><canvas id="camera" aria-label="目標在相機中的位置"></canvas><div class="caption">示意畫面，不是渲染影像（星點為裝飾）<br><span id="boxNote" class="warning"></span><br><span id="cameraLabel"></span></div></div>
+<div class="globe"><canvas id="globe" tabindex="0" role="img" aria-label="三維地球，拖曳或用方向鍵旋轉"></canvas><div class="legend">青色：觀測者　大圓：畫面中的觀測者<br><span id="rayNote"></span><br><span id="globeNote"></span></div></div>
+<aside id="status" class="status"><section><h3 id="phoneTitle"></h3><p id="phoneShare" class="muted"></p><p id="phoneState"></p></section><section><h3>筆電</h3><p id="laptopState"></p><progress id="bar1" max="100"></progress></section></aside></div>
+<section id="integration" class="center hidden"><h2>地面整合｜所有觀測者共同建立目錄</h2><div class="flow"><div><p>短軌跡段</p><div id="trackletCount" class="count pending"></div></div><div><p>關聯成軌道（兩段以上）</p><div id="groupCount" class="count pending"></div></div><div><p>找到的合格目標</p><div id="objectCount" class="count pending"></div></div></div><progress id="bar2" max="100"></progress><p><span id="percent"></span>　<span id="step2"></span></p><p id="phone2"></p></section>
+<section id="waiting" class="center hidden"><h2>成績還沒算完</h2><progress id="bar3" max="100"></progress><p><span id="percent3"></span>　<span id="step3"></span></p></section>
+<section id="results" class="results hidden"><div class="summary"><div><h2>軌道合格率</h2><div id="big" class="big accent"></div><p id="orbitGoal"></p></div><div class="metric"><strong id="found"></strong><p id="foundGoal"></p></div><div class="metric"><p id="precision"></p><p id="misses"></p></div><div class="metric"><strong id="median"></strong></div><p id="eligibleNote" class="muted"></p></div>
+<div class="details"><div><h2>各項參數 <span id="limitsNote"></span></h2><table><thead><tr><th>參數</th><th>誤差門檻</th><th>誤差中位數</th><th>合格率</th></tr></thead><tbody id="rows"></tbody></table></div><div class="metric"><p id="source"></p><p id="rehearsal" class="muted"></p></div></div></section>
+<section id="streaks" class="streaks hidden"><div class="bar"><div id="cases" class="bar"></div><span class="muted">疊加方式</span><div id="modes" class="bar"></div><button id="streakPlay">暫停</button></div>
+<div class="pair"><div><h3 id="singleTitle"></h3><p id="singleCount" class="muted"></p><canvas id="singleImage" role="img" aria-label="單幀影像"></canvas></div><div><h3 id="sumTitle" class="warning"></h3><p id="sumCount" class="muted"></p><canvas id="sumImage" role="img" aria-label="疊加影像"></canvas></div></div>
+<p id="streakRow"></p><p><strong id="streakVerdict"></strong>　<span id="streakBow"></span></p><p class="muted"><span id="streakMode"></span>　<span id="streakAssumed" class="warning"></span><br><span id="streakNote"></span></p></section>
+</main>
+<div class="timeline" id="timeline"><button id="play">暫停</button><span id="clock"></span><strong id="speed" class="accent"></strong><div class="timewrap"><div id="marks"></div><input id="time" type="range" step="any" aria-label="世界時間"></div><button id="reset">重播</button><span id="playNote" class="muted"></span></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let K=null,D=null,S=null,ORBITS=null,asking=false,stage=1,t=0,playing=true,sky=0,rotation=.4,tilt=-1.2,last=performance.now(),heard=performance.now();
+const get=path=>fetch(path,{cache:'no-store',signal:AbortSignal.timeout(4000)}).then(r=>{if(!r.ok)throw Error(path+' '+r.status);return r.json()});
+
+// --- numbers: only what /state says, about the run it names ---
+function show(){
+  const r=S.result;
+  for(const [id,text] of Object.entries(S.texts))$(id).textContent=text;
+  for(const id of ['trackletCount','groupCount','objectCount'])$(id).classList.toggle('pending',!/^\d+$/.test(S.texts[id]));
+  for(const id of ['bar1','bar2','bar3'])$(id).value=S.percent;
+  $('step2').textContent=$('step3').textContent=S.texts.laptopState;$('percent3').textContent=S.texts.percent;
+  $('phone2').textContent=S.texts.phoneTitle+'｜'+S.texts.phoneState;$('phone2').className=S.backup?'warning':'muted';
+  $('status').classList.toggle('backup',S.backup);$('source').className=S.backup?'warning':'';
+  $('rows').replaceChildren(...(r?r.rows:[]).map(([name,limit,rate,median,ok])=>{const row=document.createElement('tr');for(const text of [name,limit,median,rate]){const cell=document.createElement('td');cell.textContent=text;row.append(cell)}row.lastChild.className=ok?'good':'bad';return row}));
+  if(r){for(const [id,ok] of Object.entries(r.verdicts))$(id).classList.add(ok?'good':'bad'),$(id).classList.remove(ok?'bad':'good');$('limitsNote').className=r.provisional?'warning':'muted'}
+  panels();
+}
+function trouble(text){$('error').textContent=text||'';$('error').classList.toggle('hidden',!text)}
+function panels(){
+  const r=S&&S.result;
+  document.querySelectorAll('[data-stage]').forEach(b=>b.classList.toggle('active',+b.dataset.stage===stage));
+  $('observing').classList.toggle('hidden',stage!==1);$('integration').classList.toggle('hidden',stage!==2);$('results').classList.toggle('hidden',stage!==3||!r);$('waiting').classList.toggle('hidden',stage!==3||!!r);$('streaks').classList.toggle('hidden',stage!==4);$('timeline').classList.toggle('hidden',stage===4);
+}
+async function poll(){
+  try{
+    const s=await get('/state');heard=performance.now();
+    if(S&&S.run_id!==s.run_id){location.reload();return}
+    S=s;show();trouble(s.error);
+    if(!D){D=await get('/view');begin();get('/streaks').then(beginStreaks)}
+    if(s.catalogue_ready&&!ORBITS&&!asking){asking=true;get('/orbits').then(x=>ORBITS=x).finally(()=>asking=false)}
+  }catch(e){if(performance.now()-heard>3000)trouble('收不到控制程式的資料，畫面已停止更新')}
+  setTimeout(poll,500);
+}
+
+// --- playback of the measurements of one observer ---
+const live=()=>D.spots.filter(s=>t>=s[0][0]&&t<=s.at(-1)[0]);
+const speed=()=>{const now=live();return now.length?Math.min(4,Math.max(.25,...now.map(s=>(s.at(-1)[0]-s[0][0])/12))):600};
+function advance(dt){while(dt>1e-8&&t<D.end){const v=speed();let edge=D.end;for(const s of D.spots)for(const x of [s[0][0],s.at(-1)[0]+1e-3])if(x>t+1e-7)edge=Math.min(edge,x);const part=Math.min(dt,(edge-t)/v);t=Math.min(edge,t+part*v);dt-=part}if(t>=D.end)play(false)}
+function play(on){playing=on;$('play').textContent=on?'暫停':'播放'}
+function begin(){t=D.start;$('time').min=D.start;$('time').max=D.end;for(const s of D.spots){const mark=document.createElement('i'),all=D.end-D.start;mark.style.left=100*(s[0][0]-D.start)/all+'%';mark.style.width=100*(s.at(-1)[0]-s[0][0])/all+'%';$('marks').append(mark)}requestAnimationFrame(tick)}
+function setStage(n){stage=Math.max(1,Math.min(K?4:3,n));panels()}
+$('play').onclick=()=>play(!playing);$('reset').onclick=()=>{t=D.start;play(true)};$('time').oninput=e=>{t=+e.target.value};
+document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>setStage(+b.dataset.stage));
+document.addEventListener('keydown',e=>{if(e.target===$('globe')||e.target===$('time'))return;if(e.key==='ArrowRight')setStage(stage+1);else if(e.key==='ArrowLeft')setStage(stage-1);else if(e.code==='Space')stage===4?playStreaks(!K.playing):play(!playing);else return;e.preventDefault()});
+
+function canvas(id){const c=$(id),rect=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(rect.width*dpr)||c.height!==Math.round(rect.height*dpr)){c.width=Math.round(rect.width*dpr);c.height=Math.round(rect.height*dpr)}const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);return [ctx,rect.width,rect.height]}
+// Decorative star field (seeded, not the real sky). It drifts with `sky`, not world time: at x600 world time moves stars so far per frame that they flash.
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,STARS=Array.from({length:260},()=>[rnd(),rnd(),.15+.75*rnd()**3]);
+function at(s){let k=s.findIndex(p=>p[0]>t);if(k<0)return s.at(-1);if(!k)return s[0];const a=s[k-1],b=s[k],u=(t-a[0])/(b[0]-a[0]);return a.map((x,i)=>x+(b[i]-x)*u)}
+function camera(now){
+  const [c,w,h]=canvas('camera');c.fillStyle='#030810';c.fillRect(0,0,w,h);const scale=Math.min(w/D.width,(h-125)/D.height),W=D.width*scale,H=D.height*scale,x=(w-W)/2,y=(h-H)/2+55;
+  c.strokeStyle='#263a4b';c.strokeRect(x,y,W,H);c.strokeStyle='#152333';
+  for(let i=1;i<4;i++){c.beginPath();c.moveTo(x+i*W/4,y);c.lineTo(x+i*W/4,y+H);c.moveTo(x,y+i*H/4);c.lineTo(x+W,y+i*H/4);c.stroke()}
+  c.save();c.beginPath();c.rect(x,y,W,H);c.clip();for(const [sx,sy,m] of STARS){c.globalAlpha=m;c.fillStyle='#dfe9f3';c.fillRect(x+sx*W,y+((sy+sky*.002)%1)*H,m>.6?2.2:1.4,m>.6?2.2:1.4)}c.globalAlpha=1;
+  const xy=p=>[x+p[1]*scale,y+p[2]*scale];
+  for(const s of now){const p=at(s),[px,py]=xy(p);c.strokeStyle='#63d6cf';c.lineWidth=3;c.beginPath();s.filter(q=>q[0]<=t&&q[0]>=t-1.2).concat([p]).forEach((q,i)=>c[i?'lineTo':'moveTo'](...xy(q)));c.stroke();c.fillStyle='#f0f5fa';c.beginPath();c.arc(px,py,5,0,7);c.fill();c.strokeRect(px-16,py-16,32,32)}
+  c.restore();$('cameraLabel').textContent=`觀測者 ${D.shown+1} 號　${now.length?`${now.length} 個目標入鏡`:'等待下一個目標入鏡'}`;
+}
+function globe(now){
+  const [c,w,h]=canvas('globe'),r=Math.min(w*.3,h*.31),cx=w*.5,cy=h*.38,R=6371;
+  const project=p=>{const a=p[0]*Math.cos(rotation)-p[1]*Math.sin(rotation),b=p[0]*Math.sin(rotation)+p[1]*Math.cos(rotation);return [cx+a/R*r,cy-(b*Math.cos(tilt)-p[2]*Math.sin(tilt))/R*r,b*Math.sin(tilt)+p[2]*Math.cos(tilt)]};
+  const hidden=q=>q[2]<0&&Math.hypot(q[0]-cx,q[1]-cy)<r;
+  c.fillStyle='#152b3b';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();
+  const line=(points,color)=>{c.strokeStyle=color;c.beginPath();let pen=false;for(const p of points){const q=project(p);if(hidden(q)){pen=false;continue}c[pen?'lineTo':'moveTo'](q[0],q[1]);pen=true}c.stroke()};
+  const ring=(n,f)=>Array.from({length:n+1},(_,i)=>f(i*2*Math.PI/n));c.lineWidth=1;
+  for(let k=-2;k<=2;k++){const a=k*Math.PI/6;line(ring(72,b=>[R*Math.cos(a)*Math.cos(b),R*Math.cos(a)*Math.sin(b),R*Math.sin(a)]),'#365467')}
+  for(let k=0;k<6;k++){const b=k*Math.PI/6;line(ring(72,a=>[R*Math.cos(a)*Math.cos(b),R*Math.cos(a)*Math.sin(b),R*Math.sin(a)]),'#365467')}
+  const n=D.observers.length,i=Math.max(0,Math.min(n-2,Math.floor((t-D.start)/D.step))),u=Math.min(1,(t-D.start)/D.step-i),mix=(a,b)=>a.map((v,k)=>v*(1-u)+b[k]*u);
+  const dot=(p,size,color)=>{const q=project(p);if(hidden(q))return;c.fillStyle=color;c.beginPath();c.arc(q[0],q[1],size,0,7);c.fill();return q};
+  c.lineWidth=2;line(D.observers.slice(Math.max(0,i-100),i+1).map(x=>x[D.shown]),'#63d6cf');
+  if(ORBITS)for(const o of ORBITS)dot(mix(o[i],o[i+1]),3,'#ffffff');
+  D.observers[i].forEach((p,k)=>dot(mix(p,D.observers[i+1][k]),D.phone.includes(k)?6:3,'#63d6cf'));
+  const me=mix(D.observers[i][D.shown],D.observers[i+1][D.shown]),q=project(me);c.strokeStyle='#63d6cf';c.beginPath();c.arc(q[0],q[1],11,0,7);c.stroke();
+  for(const s of now){const p=at(s);line([me,me.map((v,k)=>v+2500*p[3+k])],'#ffb76b')}
+}
+let drag=null;const G=$('globe');G.onpointerdown=e=>{drag=[e.clientX,e.clientY];G.setPointerCapture(e.pointerId)};G.onpointermove=e=>{if(drag){rotation+=(e.clientX-drag[0])*.008;tilt+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY]}};G.onpointerup=G.onpointercancel=()=>drag=null;
+G.onkeydown=e=>{const move={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(move){rotation+=move[0];tilt+=move[1];e.preventDefault()}};
+function tick(now){
+  const dt=Math.min((now-last)/1000,.1);last=now;
+  if(stage===1&&playing){sky+=dt*Math.min(4,speed());advance(dt)}
+  const seen=live();$('speed').textContent='×'+(v=>v===600?'600':v.toFixed(v<1?2:1))(speed());$('time').value=t;$('clock').textContent=new Date(Date.parse(D.epoch)+t*1000).toISOString().slice(11,19)+' 世界時間';
+  if(stage===1){camera(seen);globe(seen)}if(stage===4)drawStreaks(dt);requestAnimationFrame(tick);
+}
+// --- streaks: ready-made pictures, one per frame; only corners around the target in the single one, 10 px away from it ---
+const FRAME_S=.25,HOLD_S=2.5;  // slower than the camera, and a pause on the complete sum
+function beginStreaks(x){
+  if(!x)return;
+  K={...x,at:0,mode:0,clock:0,playing:true,pictures:x.cases.map(c=>Object.fromEntries(Object.entries(c.images).map(([kind,list])=>[kind,list.map(p=>{const i=new Image();i.src='data:image/png;base64,'+p;return i})])))};
+  const add=(id,list,pick)=>list.forEach((one,i)=>{const b=document.createElement('button');b.textContent=one.name;b.onclick=()=>pick(i);$(id).append(b)});
+  add('cases',x.cases,i=>{K.at=i;K.clock=0;showStreaks()});add('modes',x.modes,i=>{K.mode=i;showStreaks()});
+  for(const id of ['singleImage','sumImage']){$(id).width=x.width;$(id).height=x.height}
+  $('streakPlay').onclick=()=>playStreaks(!K.playing);$('streakNote').textContent=x.note;$('streakButton').classList.remove('hidden');showStreaks();
+}
+function playStreaks(on){K.playing=on;$('streakPlay').textContent=on?'暫停':'播放'}
+function showStreaks(){
+  const c=K.cases[K.at],mode=K.modes[K.mode];
+  [...$('cases').children].forEach((b,i)=>b.classList.toggle('active',i===K.at));[...$('modes').children].forEach((b,i)=>b.classList.toggle('active',i===K.mode));
+  for(const [id,text] of [['singleTitle',c.single],['sumTitle',c.sum],['streakVerdict',c.verdict[mode.id]],['streakBow',c.bow[mode.id]],['streakMode',mode.text],['streakAssumed',c.assumed]])$(id).textContent=text;
+  K.shown=-1;drawStreaks(0);
+}
+function corners(u,v){
+  const x=$('singleImage').getContext('2d');x.fillStyle='#ffb76b';
+  for(const a of [-1,1])for(const b of [-1,1]){const p=Math.floor(u)+a*10,q=Math.floor(v)+b*10;x.fillRect(a<0?p:p-4,q,5,1);x.fillRect(p,b<0?q:q-4,1,5)}
+}
+function drawStreaks(dt){
+  const c=K.cases[K.at];if(K.playing)K.clock+=dt;if(K.clock>c.frames*FRAME_S+HOLD_S)K.clock=0;
+  const k=Math.min(c.frames-1,Math.floor(K.clock/FRAME_S)),pair=[K.pictures[K.at].single[k],K.pictures[K.at][K.modes[K.mode].id][k]];
+  if(k===K.shown||!pair.every(i=>i.complete))return;
+  ['singleImage','sumImage'].forEach((id,i)=>$(id).getContext('2d').drawImage(pair[i],0,0));corners(...c.target[k]);$('singleCount').textContent=c.progress[k][0];$('sumCount').textContent=c.progress[k][1];$('streakRow').textContent=c.rows[k];K.shown=k;
+}
+poll();
+</script></body></html>

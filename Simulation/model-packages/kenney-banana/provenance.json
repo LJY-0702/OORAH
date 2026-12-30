@@ -1,0 +1,31 @@
+{
+  "source": {
+    "files": [
+      "kenney-food-kit.zip"
+    ],
+    "display_name": "Kenney stylized banana",
+    "url": "https://kenney.nl/media/pages/assets/food-kit/83086fa91c-1719418518/kenney_food-kit.zip",
+    "scale_notice": "Stylized banana scaled to assumed 0.25 m longest dimension, not a scan or measurement",
+    "mass_notice": "0.12 kg synthetic banana mass assumption"
+  },
+  "converter": "Simulation/assets/build_packages.py",
+  "source_sha256": {
+    "kenney-food-kit.zip": "cdad90853682499b94c9fda2f87678b24bfd8f3264e0ed323f6b6a27fd7c6f6f"
+  },
+  "properties": {
+    "scale_factor": 0.39690651116074344,
+    "geometry_center_source_units": [
+      0.0,
+      0.09790019690990448,
+      0.0
+    ],
+    "dimensions_m": [
+      0.25,
+      0.05461433187609617,
+      0.07771445119491996
+    ],
+    "com": "AABB geometric center assumed COM",
+    "inertia": "uniform bounding box estimate",
+    "materials": "opaque; source node transforms baked; NASA textures omitted; unsupported material extensions omitted"
+  }
+}

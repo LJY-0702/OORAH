@@ -1,0 +1,229 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "bastion.model"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body_origin": {
+      "const": "center_of_mass"
+    },
+    "render_scope": {
+      "const": "opaque_static_pbr"
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mesh_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "mesh_index"
+      ],
+      "additionalProperties": false
+    },
+    "body_from_asset": {
+      "type": "object",
+      "properties": {
+        "translation_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "quaternion_xyzw": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "translation_m",
+        "quaternion_xyzw"
+      ],
+      "additionalProperties": false
+    },
+    "dimensions_m": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "mass_kg": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "inertia_kg_m2": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "physical_provenance": {
+      "type": "object",
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "measured",
+                "derived",
+                "estimated",
+                "synthetic_assumption"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "mass": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "measured",
+                "derived",
+                "estimated",
+                "synthetic_assumption"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "inertia": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "measured",
+                "derived",
+                "estimated",
+                "synthetic_assumption"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "dimensions",
+        "mass",
+        "inertia"
+      ],
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "spdx": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notice_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "redistribution_allowed": {
+          "const": true
+        },
+        "dataset_use_allowed": {
+          "const": true
+        }
+      },
+      "required": [
+        "spdx",
+        "source",
+        "notice_file",
+        "redistribution_allowed",
+        "dataset_use_allowed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "model_id",
+    "display_name",
+    "body_origin",
+    "render_scope",
+    "asset",
+    "body_from_asset",
+    "dimensions_m",
+    "mass_kg",
+    "inertia_kg_m2",
+    "physical_provenance",
+    "license"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bastion.invalid/contracts/model-1.schema.json"
+}

@@ -1,0 +1,70 @@
+{
+  "contract": "bastion.model",
+  "schema_version": 1,
+  "model_id": "contract-cube",
+  "display_name": "Original 2m contract cube",
+  "body_origin": "center_of_mass",
+  "render_scope": "opaque_static_pbr",
+  "asset": {
+    "file": "model.glb",
+    "sha256": "a9754522dfa7f117cac208411dd209bb89810bbbd66f5581862953dfed56d7cd",
+    "mesh_index": 0
+  },
+  "body_from_asset": {
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "dimensions_m": [
+    2,
+    2,
+    2
+  ],
+  "mass_kg": 1,
+  "inertia_kg_m2": [
+    [
+      0.6666666666666666,
+      0,
+      0
+    ],
+    [
+      0,
+      0.6666666666666666,
+      0
+    ],
+    [
+      0,
+      0,
+      0.6666666666666666
+    ]
+  ],
+  "physical_provenance": {
+    "dimensions": {
+      "kind": "derived",
+      "source": "Original cube vertices; body axes declared by fixture author"
+    },
+    "mass": {
+      "kind": "synthetic_assumption",
+      "source": "1 kg contract fixture, not measured"
+    },
+    "inertia": {
+      "kind": "estimated",
+      "source": "Uniform cube, I=m*(a^2+b^2)/12; not measured"
+    }
+  },
+  "license": {
+    "spdx": "CC0-1.0",
+    "source": "Original BASTION generated geometry",
+    "notice_file": "LICENSE.txt",
+    "redistribution_allowed": true,
+    "dataset_use_allowed": true
+  }
+}

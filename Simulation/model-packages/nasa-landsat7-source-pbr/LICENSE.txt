@@ -1,0 +1,7 @@
+NASA 3D Resources. Landsat 7 geometry by NASA/Christopher M. Garcia; Bennu geometry by NASA/Michael C. Nolan.
+Repository revision 11ebb4ee043715aefbba6aeec8a61746fad67fa7. NASA repository metadata identifies NASA Open Source Agreement 1.3; full license and metadata retained.
+NASA media guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/ . NASA polygon/media used with source attribution, no NASA endorsement.
+BASTION modifications: default node transforms baked, geometric-center recentering, declared uniform scaling, flat normals, two-sided faces baked to front/back geometry, opaque material approximation. NASA texture maps are omitted to avoid logos. Synthetic render output is by BASTION, not NASA.
+Source GLB/STL URLs and hashes are preserved in provenance.json. Original source is provided alongside transformed geometry; all BASTION conversion code is original.
+
+P3 variant: identical recentered/scaled geometry; original inverse-transpose transformed NORMAL and core PBR/UV restored. This source contains NO texture images. NASA source idealized roughness=0 is not measured satellite BRDF. KHR_materials_specular retained but current loader does not support specularColorFactor. No physical mass/orbit update. Original asset remains in the M2X package.

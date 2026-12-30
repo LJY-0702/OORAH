@@ -1,0 +1,18 @@
+{
+  "profile": "star_tracker_terma",
+  "horizontal_fov_deg": 20,
+  "width": 1024,
+  "height": 1024,
+  "exposure_s": 0.1,
+  "fps": 10,
+  "aperture_m": 0.026,
+  "source": "Terma T1 Star Tracker data sheet (2026-06-03), https://www.terma.com/media/d1ifyxd3/terma_t1_str_data_sheet.pdf : p.2 'Field of View 20 deg circular', 'APS Resolution 1024 x 1024', 'Maximum Update Rate 10 Hz'; p.4 optical head '26 mm aperture'. The circular 20 deg field is modelled as a 20 deg horizontal field on the square detector (inference). Exposure is not in the data sheet: 0.1 s (one update period) is inference, recorded only; v1 renders with exposure_ev100.",
+  "labels": {
+    "horizontal_fov_deg": "source-supported (20 deg circular); mapping to horizontal fov is inference",
+    "width": "source-supported",
+    "height": "source-supported",
+    "fps": "source-supported (maximum update rate)",
+    "exposure_s": "inference",
+    "aperture_m": "source-supported"
+  }
+}

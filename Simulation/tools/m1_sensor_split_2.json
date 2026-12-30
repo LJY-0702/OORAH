@@ -1,0 +1,15 @@
+{
+  "purpose": "V2-13, second round: development and held-out data for M1 on linear 16-bit sensor images, after the review of the first round. Committed before the held-out side existed or was scored. Do not edit after scoring; add a new split instead.",
+  "history": "m1_sensor_split.json: its held-out side was scored on 2026-12-25 for 50 and 100 mm, so it is spent and belongs to development here.",
+  "worlds": "designed worlds; development seeds 1-3, held-out seeds 11-13 made only for this; acceptance seeds 101-103 are refused",
+  "development": {
+    "scenes": [{"seed": 1, "from_frame": 0, "to_frame": 216000}, {"seed": 2, "from_frame": 0, "to_frame": 216000}, {"seed": 3, "from_frame": 0, "to_frame": 216000}],
+    "noise_seed": 17, "event_seed": 5
+  },
+  "held_out": {
+    "scenes": [{"seed": 11, "from_frame": 0, "to_frame": 216000}, {"seed": 12, "from_frame": 0, "to_frame": 216000}, {"seed": 13, "from_frame": 0, "to_frame": 216000}],
+    "noise_seed": 31, "event_seed": 7, "events_per_scene": 80, "frames_per_event": 10, "apertures_m": [0.05, 0.1]
+  },
+  "events": "random events (observer x object), not chosen by brightness; consecutive frames from the middle of each",
+  "rule": "constants of od/m1.py come from the sensor model or from the development side only; the held-out side is scored once, after they are fixed. M2-M5 are never run to choose a constant."
+}

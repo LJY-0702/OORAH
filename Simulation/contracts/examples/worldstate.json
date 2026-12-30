@@ -1,0 +1,83 @@
+{
+  "contract": "bastion.worldstate",
+  "schema_version": 1,
+  "scenario_id": "contract-example",
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "frame_index": 0,
+  "timestamp_s": 0,
+  "fps": 30,
+  "world_frame": "GCRF",
+  "dynamics": {
+    "mode": "two_body_torque_free",
+    "integrator": "RK4",
+    "gravity_mu_m3_s2": 398600441800000,
+    "physics_steps_per_frame": 4,
+    "approximations": [
+      "point_mass_Earth_no_J2",
+      "GCRF_orientation_declared_no_EOP_corrections",
+      "contract_example_not_integrated"
+    ]
+  },
+  "producer": {
+    "name": "M06-contract-fixture",
+    "version": "1",
+    "evidence_kind": "contract_fixture"
+  },
+  "objects": [
+    {
+      "instance_id": 1001,
+      "exists": true,
+      "state": {
+        "position_m": [
+          7000000,
+          0,
+          0
+        ],
+        "velocity_m_s": [
+          0,
+          7500,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "observers": [
+    {
+      "observer_id": "observer-1",
+      "state": {
+        "position_m": [
+          6999900,
+          0,
+          0
+        ],
+        "velocity_m_s": [
+          0,
+          7499,
+          0
+        ],
+        "quaternion_body_to_world_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "angular_velocity_body_rad_s": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dracopy-2.2.0-cp313-cp313-win_amd64.whl",
+  "version": "2.2.0",
+  "url": "https://files.pythonhosted.org/packages/6e/3b/760e99aa7a35deaaf7df66959425cd461ed7de7b734d1bc8193a7e3dcb64/dracopy-2.2.0-cp313-cp313-win_amd64.whl",
+  "sha256": "f48bf90f5651a957db9ffba03057aa224ec9bd815927749d4101737a48b547eb",
+  "source": "https://github.com/seung-lab/DracoPy",
+  "license": "Apache-2.0",
+  "scope": "development-only compressed source geometry conversion; not dataset runtime"
+}

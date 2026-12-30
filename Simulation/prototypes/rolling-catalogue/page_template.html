@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>會自己變準的星表</title>
+<style>
+:root{color-scheme:light;--ink:#191919;--ink2:#555;--line:#ddd;--sure:#257de0;--maybe:#f47230;--page:#f5f5f3;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:20px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+main{max-width:1560px;margin:auto;padding:24px 28px 80px}h1{font-size:44px;margin:0 0 4px;line-height:1.25}h2{font-size:29px;margin:0 0 6px}p{margin:6px 0}.lead{font-size:23px;max-width:62em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-top:20px}.note{color:var(--ink2);font-size:18px}
+#bar{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 24px;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;box-shadow:0 3px 10px #0001}
+button{font:inherit;font-size:22px;padding:6px 18px;border:2px solid #888;background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}#counts button[aria-pressed=true]{background:#191919;color:#fff;border-color:#191919;font-weight:700}
+.sw{display:flex;gap:8px;align-items:center}#time{flex:1 1 200px;height:34px;accent-color:#191919}#clock{font-size:30px;font-weight:700;min-width:7.6em;font-variant-numeric:tabular-nums}
+#tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.tile b{display:block;font-size:42px;line-height:1.15;font-variant-numeric:tabular-nums}.tile span{font-size:19px}
+.key{display:inline-block;width:19px;height:19px;border-radius:4px;vertical-align:-3px;margin-right:7px}.k0{border:2px dashed #aaa}.k1{background:#c9c9c9}.k2{background:var(--maybe)}.k3{background:var(--sure)}
+#grid{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:12px}.o{font:inherit;padding:3px 2px;border-radius:7px;border:2px solid transparent;text-align:center;line-height:1.25;min-width:0;height:62px;overflow:hidden}
+.o small{display:block;font-size:14px}.o b{font-size:19px;white-space:nowrap}.s0{border:2px dashed #bbb;background:#fff;color:#777}.s1{background:#d6d6d6;color:#222}.s2{background:#ffd9c5;border-color:var(--maybe)}.s3{background:#d3e5fb;border-color:var(--sure)}.o[aria-pressed=true]{outline:4px solid #191919}
+svg{width:100%;display:block;overflow:visible}svg text{font:18px "Microsoft JhengHei",sans-serif;fill:var(--ink2)}svg text.big{font-weight:700;fill:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:700}
+#tip{position:fixed;display:none;background:#191919;color:#fff;padding:8px 13px;border-radius:7px;font-size:18px;pointer-events:none;z-index:9;white-space:pre-line}
+ul{margin:6px 0;padding-left:1.3em}@media(max-width:1000px){#tiles{grid-template-columns:repeat(3,1fr)}#grid{grid-template-columns:repeat(7,1fr)}.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>會自己變準的星表</h1>
+<p class="lead">星表就是一份「天上有哪些物體、各在哪裡」的清單。相機每拍到一個物體<b>通過</b>一次，就更新它的軌道。拖動時間、切換相機台數，看清單怎麼長出來、怎麼變準。</p>
+<p class="lead" id="head"></p>
+<div id="bar"><div class="sw" id="counts"><span>相機</span></div><button id="play">▶ 播放</button><input id="time" type="range" min="0" step="1" aria-label="時間"><div id="clock"></div></div>
+<div id="tiles"></div>
+<section class="card"><h2>每一個物體現在的狀況</h2>
+<p><span class="key k0"></span>還沒看到　<span class="key k1"></span>看過，還算不出軌道　<span class="key k2"></span>暫定（用了 3 次通過）　<span class="key k3"></span>確認（用了 4 次以上）</p>
+<p class="note">方格裡的「±」是方法自己估的<b>不確定範圍</b>：它認為真正位置有 95% 的機會在這個距離以內。按一個方格，看它的歷史。</p><div id="grid"></div></section>
+<section class="card"><h2 id="oneTitle"></h2><p id="oneText"></p><div id="one"></div>
+<p class="note">粗線：不確定範圍（橘色是暫定、藍色是確認）。灰色細線：真正的誤差，只有模擬才知道，方法看不到。下方短直線：一次通過。直的刻度每一格差 10 倍。<br>線會跟著繞地球一圈一圈起伏，因為有些位置本來就比較難定準；要看的是整體越來越低。灰線有時會高過粗線：「95%」本來就表示大約 20 次有 1 次會超出。</p></section>
+<div class="two"><section class="card"><h2>清單怎麼長出來</h2><p id="growText" class="note"></p><div id="grow"></div></section>
+<section class="card"><h2>位置誤差在 100 公尺以內的物體</h2><p class="note">四種台數放在一起比。粗線是現在選的台數。</p><div id="compare"></div></section></div>
+<section class="card"><h2>第 24 小時的成績</h2><div id="table"></div><p class="note" id="tableNote"></p></section>
+<section class="card"><h2>兩種更新方法</h2><p>甲：每次通過就把新資料併進現在的軌道。乙：每小時把最近 12 小時的通過（至少最近 8 次）整批重算。兩種用同一份「哪次通過屬於誰」的判斷。</p><div id="methods"></div><p class="note" id="methodsNote"></p></section>
+<div class="two"><section class="card"><h2>算出來的</h2><ul id="computed"></ul></section><section class="card"><h2>假設的，真實情況會比較差</h2><ul id="assumed"></ul></section></div>
+<section class="card"><h2>要不要開始做 v3，可以看這幾點</h2><ul id="decide"></ul></section>
+</main><div id="tip"></div>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),R=D.runs,STEPS=R[0].objects.length&&Math.round(R[0].options.hours*12);
+let run=R.length-1,now=STEPS,pick=0,timer=null;
+const metres=v=>v==null?'–':v<1000?Math.round(v)+' 公尺':(v/1000).toFixed(v<1e4?1:0)+' 公里',short=v=>v<1000?Math.round(v)+' m':v<1e6?(v/1000).toFixed(v<1e4?1:0)+' km':'>999 km',un=q=>10**(q/100),hm=j=>`${Math.floor(j/12)} 小時 ${String(j%12*5).padStart(2,'0')} 分`,pct=v=>v==null?'–':Math.round(v*100)+'%';
+function at(o,j){ // state of object o at step j (5 minutes each)
+ let n=0;for(const p of o.p)if(p<=j*300)n++;
+ if(o.b!=null&&j-1>=o.b){const i=j-1-o.b;let k=0;for(const[x,v]of o.k)if(x<=i)k=v;if(k)return{s:k>=4?3:2,n,k,e:un(o.e[i]),u:un(o.s[i])}}
+ return{s:n?1:0,n}}
+const series=R.map(r=>Array.from({length:STEPS+1},(_,j)=>{const c=[0,0,0,0],e=[];let ok=0,can=0;for(const o of r.objects){const a=at(o,j);c[a.s]++;if(a.n>=3)can++;if(a.s>1){e.push(a.e);if(a.e<=100)ok++}}e.sort((a,b)=>a-b);return{c,ok,can,mid:e.length?e[e.length>>1]:null}}));
+R.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.cameras+' 台';b.dataset.i=i;b.onclick=()=>{run=i;draw()};$('counts').append(b)});
+const grid=$('grid');R[0].objects.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{pick=i;draw()};grid.append(b)});
+$('time').max=STEPS;$('time').oninput=e=>{now=+e.target.value;draw()};
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ 播放'}
+$('play').onclick=()=>{if(timer)return stop();if(now>=STEPS)now=0;$('play').textContent='❚❚ 暫停';timer=setInterval(()=>{if(++now>=STEPS){now=STEPS;stop()}draw()},90)};
+const W=1460,H=380,axisX=(w,h,l)=>{let s='';for(let k=0;k<=24;k+=w>1000?2:4){const x=l+(w-l-60)*k/24;s+=`<line x1="${x}" x2="${x}" y1="${h-34}" y2="${h-28}" stroke="#999"/><text x="${x}" y="${h-8}" text-anchor="middle">${k}${k==24?' 小時':''}</text>`}return s};
+function hover(box,w,l,text){const svg=box.firstElementChild;svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),j=Math.round(((e.clientX-b.left)/b.width*w-l)/(w-l-60)*STEPS);if(j<0||j>STEPS)return svg.onmouseleave();const t=$('tip');t.textContent=hm(j)+'\n'+text(j);t.style.display='block';t.style.left=Math.min(e.clientX+16,innerWidth-330)+'px';t.style.top=e.clientY+16+'px'};svg.onmouseleave=()=>$('tip').style.display='none';svg.onclick=e=>{const b=svg.getBoundingClientRect(),j=Math.round(((e.clientX-b.left)/b.width*w-l)/(w-l-60)*STEPS);now=Math.max(0,Math.min(STEPS,j));draw()}}
+const NAME=['還沒看到','看過，還算不出軌道','暫定','確認'];
+function one(){const o=R[run].objects[pick],l=90,X=j=>l+(W-l-60)*j/STEPS,top=16,bot=H-76,a=at(o,now),lo=0,hi=Math.max(3,...R.map(q=>{const w=q.objects[pick];return w.b==null?0:Math.ceil(Math.min(650,Math.max(...w.s,...w.e))/50)/2})),Y=v=>bot-(Math.min(hi,Math.max(lo,Math.log10(v)))-lo)/(hi-lo)*(bot-top);let s='';
+ for(let k=0;k<=hi;k++)s+=`<line x1="${l}" x2="${W-60}" y1="${Y(10**k)}" y2="${Y(10**k)}" stroke="${k==2?'#777':'#e6e6e6'}" ${k==2?'stroke-dasharray="7 5"':''}/><text x="${l-10}" y="${Y(10**k)+6}" text-anchor="end">${['1 m','10 m','100 m','1 km','10 km','100 km','1000 km'][k]}</text>`;
+ s+=`<text x="${W-56}" y="${Y(100)+6}">目標</text>`;const seg=[];let err='';
+ if(o.b!=null)for(let j=o.b+1;j<=STEPS;j++){const q=at(o,j);if(q.s<2)continue;const last=seg[seg.length-1];if(!last||last.s!=q.s){if(last)last.d+=`L${X(j).toFixed(1)},${Y(q.u).toFixed(1)}`;seg.push({s:q.s,d:`M${X(j).toFixed(1)},${Y(q.u).toFixed(1)}`})}else last.d+=`L${X(j).toFixed(1)},${Y(q.u).toFixed(1)}`;err+=(err?'L':'M')+X(j).toFixed(1)+','+Y(q.e).toFixed(1)}
+ s+=`<path d="${err}" fill="none" stroke="#777" stroke-width="1.6"/>`;for(const g of seg)s+=`<path d="${g.d}" fill="none" stroke="var(${g.s==3?'--sure':'--maybe'})" stroke-width="3.5"/>`;
+ for(const p of o.p)s+=`<line x1="${X(p/300)}" x2="${X(p/300)}" y1="${bot+16}" y2="${bot+32}" stroke="#191919" stroke-width="2"/>`;
+ s+=`<text x="${l-10}" y="${bot+31}" text-anchor="end">通過</text><line x1="${X(now)}" x2="${X(now)}" y1="${top}" y2="${bot+28}" stroke="#191919" stroke-width="2"/>`+axisX(W,H,l);
+ $('one').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;hover($('one'),W,l,j=>{const q=at(o,j);return`${NAME[q.s]}，通過 ${q.n} 次`+(q.s>1?`\n不確定範圍 ${metres(q.u)}\n真正誤差 ${metres(q.e)}`:'')});
+ $('oneTitle').textContent=`物體 ${pick+1}`+(o.b!=null?'：沒看到的時候越來越不確定，再看到一次就變準':'：這個台數下還沒有軌道');$('oneText').textContent=`現在：${NAME[a.s]}，看過 ${a.n} 次`+(a.s>1?`，用了其中 ${a.k} 次；不確定範圍 ${metres(a.u)}，真正誤差 ${metres(a.e)}。`:'。')}
+function charts(){const w=720,h=400,l=60,X=j=>l+(w-l-60)*j/STEPS,N=R[run].objects.length,top=14,bot=h-44,Y=v=>bot-v/N*(bot-top),S=series[run];
+ const grids=()=>{let s='';for(let v=0;v<=N;v+=20)s+=`<line x1="${l}" x2="${w-60}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e6e6"/><text x="${l-8}" y="${Y(v)+6}" text-anchor="end">${v}</text>`;return s},cursor=`<line x1="${X(now)}" x2="${X(now)}" y1="${top}" y2="${bot}" stroke="#191919" stroke-width="2"/>`;
+ let s=grids(),base=new Array(STEPS+1).fill(0);for(const[k,c]of[[3,'var(--sure)'],[2,'var(--maybe)'],[1,'#c9c9c9']]){const up=S.map((q,j)=>base[j]+q.c[k]);s+=`<path d="M${up.map((v,j)=>X(j).toFixed(1)+','+Y(v).toFixed(1)).join('L')}L${base.map((v,j)=>X(j).toFixed(1)+','+Y(v).toFixed(1)).reverse().join('L')}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;base=up}
+ $('grow').innerHTML=`<svg viewBox="0 0 ${w} ${h}">${s+cursor+axisX(w,h,l)}</svg>`;hover($('grow'),w,l,j=>[3,2,1,0].map(k=>`${NAME[k]} ${S[j].c[k]}`).join('\n'));$('growText').innerHTML=`${R[run].cameras} 台相機，共 ${N} 個物體。<span class="key k3"></span>確認 <span class="key k2"></span>暫定 <span class="key k1"></span>看過`;
+ s=grids();const ends=[];R.forEach((r,i)=>{const on=i==run;s+=`<path d="M${series[i].map((q,j)=>X(j).toFixed(1)+','+Y(q.ok).toFixed(1)).join('L')}" fill="none" stroke="${on?'var(--sure)':'#9a9a9a'}" stroke-width="${on?4:2}"/>`;ends.push([Y(series[i][STEPS].ok),i])});ends.sort((a,b)=>b[0]-a[0]);let low=1e9;for(const[y,i]of ends){low=Math.min(y,low-21);s+=`<text x="${w-54}" y="${low+6}" class="${i==run?'big':''}">${R[i].cameras} 台</text>`}
+ $('compare').innerHTML=`<svg viewBox="0 0 ${w} ${h}">${s+cursor+axisX(w,h,l)}</svg>`;hover($('compare'),w,l,j=>R.map((r,i)=>`${r.cameras} 台：${series[i][j].ok} 個`).join('\n'))}
+function draw(){const S=series[run][now],r=R[run];$('time').value=now;$('clock').textContent=hm(now);[...$('counts').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i==run));
+ $('tiles').innerHTML=[...[0,1,2,3].map(k=>[`<span class="key k${k}"></span>${NAME[k]}`,S.c[k]]),['誤差的中位數',S.mid==null?'–':short(S.mid)],['誤差在 100 m 以內',S.ok]].map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join('');
+ r.objects.forEach((o,i)=>{const a=at(o,now),b=grid.children[i];b.className='o s'+a.s;b.setAttribute('aria-pressed',i==pick);b.innerHTML=`<small>物體 ${i+1}</small><b>${a.s>1?'±'+short(a.u):a.s?a.n+' 次':'·'}</b>`});one();charts()}
+const table=(head,rows)=>`<table><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`,share=(a,b)=>b?`${a}／${b}（${Math.round(a/b*100)}%）`:'–';
+{const E=R.map(r=>r.end);
+ $('table').innerHTML=table(['相機',...R.map(r=>r.cameras+' 台')],[['看過的物體',...E.map(e=>e.seen)],['看過 3 次以上，算得出軌道的機會',...E.map(e=>e.eligible)],['其中進了星表',...E.map(e=>share(e.found,e.eligible))],['其中現在誤差 ≤ 100 公尺',...E.map(e=>share(e.good_A,e.eligible))],['其中預測 12 小時後誤差 ≤ 1 公里',...E.map(e=>share(e.ok12A,e.eligible))],['其中預測 24 小時後誤差 ≤ 2.5 公里',...E.map(e=>share(e.ok24A,e.eligible))],['把兩個物體混成一個的軌道',...E.map(e=>e.mixed)],['同一個物體重複登記',...E.map(e=>e.double)],['真正位置落在 95% 範圍內',...E.map(e=>pct(e.inside_A))]]);
+ $('methods').innerHTML=table(['相機',...R.map(r=>r.cameras+' 台')],[['甲：誤差 ≤ 100 公尺',...E.map(e=>share(e.good_A,e.eligible))],['乙：誤差 ≤ 100 公尺',...E.map(e=>share(e.good_B,e.eligible))],['甲：誤差中位數',...E.map(e=>metres(e.median_A))],['乙：誤差中位數',...E.map(e=>metres(e.median_B))],['甲：24 小時全部更新的計算時間',...E.map(e=>e.seconds.A.toFixed(1)+' 秒')],['乙：24 小時全部更新的計算時間',...E.map(e=>e.seconds.B.toFixed(1)+' 秒')],['找新物體（M4）的計算時間',...E.map(e=>Math.round(e.seconds.M4)+' 秒')]])}
+{const last=R[R.length-1],E=last.end,F=R[0].end,li=(i,a)=>$(i).innerHTML=a.filter(Boolean).map(x=>`<li>${x}</li>`).join(''),Q=D.quoted,two=last.hourly.find(h=>h.hour==2),mixed=R.reduce((s,r)=>s+r.end.mixed,0);
+$('head').innerHTML=`<b>一天之後</b>：${last.cameras} 台相機時，${E.eligible} 個看過 3 次以上的物體有 ${E.good_A} 個誤差在 100 公尺以內；只有 ${R[0].cameras} 台時，${F.eligible} 個裡有 ${F.good_A} 個。這是<b>相機沒有系統偏差、沒有大氣阻力</b>的理想情況。`;
+$('tableNote').innerHTML=`共 ${last.objects.length} 個物體。${R.filter(r=>r.cameras<50).map(r=>r.cameras).join('、')} 台是從 50 台裡隨機抽一次，換一組相機結果會不同，台數越少差越多。「預測」是停止觀測後，用最後的軌道往後推。`+(D.batch&&two?`<br>前 2 小時（50 台）：持續更新 ${share(two.good_A,two.eligible)}；和 v2 一樣最後一次算完 ${share(D.batch.good_A,D.batch.eligible)}。`:'');
+$('methodsNote').textContent='計算時間是這台筆電、Python 原型的時間，正式版會不同。M4 的時間兩種方法都要花。';
+li('computed',['誰在什麼時候看到誰：130 個物體、50 台相機、24 小時，每秒檢查一次視野、地球遮擋、日照與亮度','每次通過的方向量測（加上隨機誤差），以及由這些方向算出的軌道','每次通過屬於哪個物體：先和已知軌道比對，對不上的交給現在的 M4 找新物體。方法看不到答案，答案只用來評分','不確定範圍：方法自己算的，再用答案檢查準不準（上表最後一列）',`在 ${last.cameras} 台的一天裡更新 ${E.log.updates} 次；屬於別的物體卻併進去的 ${E.log.wrong} 次；兩條軌道都說得通所以放棄不用的 ${E.log.ambiguous} 次`]);
+li('assumed',['每張影像的方向誤差 10 角秒，每張互相無關；<b>沒有「整次通過一起偏」的誤差</b>','影像裡找光點、把光點連成一次通過（M1、M2）都沒有出錯，也沒有假光點','沒有大氣阻力、日月引力與變軌；世界和方法用同一套力（地球引力加扁率）','相機自己的位置與時間完全正確','物體是為 50 台相機挑過的開發世界（種子 1），比真實的好看到','「暫定」和「確認」只看用了幾次通過，不看準不準',`找新物體的做法依台數不同：${R.map(r=>`${r.cameras} 台${r.options.late&&r.options.late!=r.options.every?`前 2 小時每 ${r.options.every} 小時、之後每 ${r.options.late} 小時`:`每 ${r.options.every} 小時`}找一次，只看最近 ${r.options.pool} 小時沒配對的通過`).join('；')}。這是為了讓筆電跑得完`]);
+const few=R.filter(r=>r.cameras<50),rate=Math.round(E.good_A/E.eligible*100);
+li('decide',[`<b>做得到（有算過）</b>：${last.cameras} 台、理想情況下，一天後 ${rate}% 的物體誤差在 100 公尺以內（門檻 85%${rate>=85?'，過':'，沒過'}）；四種台數合計混了兩個物體的軌道 ${mixed} 條。`,
+`<b>台數少的時候</b>：${few.map(r=>`${r.cameras} 台有 ${r.end.eligible} 個物體看過 3 次以上，${r.end.found} 個進了星表，${r.end.good_A} 個誤差在 100 公尺以內`).join('；')}。差距有兩個原因：看到的次數少；還有這個原型找新物體時只回頭看幾小時（見「假設的」），次數少又隔得開就連不起來。第二個原因是方法的限制，可以改善，所以這些數字<b>不是</b>少台相機的極限。更多天會怎樣，還沒算。`,
+`<b>漏掉的</b>：看過 3 次以上卻沒進星表的，${R.map(r=>`${r.cameras} 台 ${r.missed[0]} 個`).join('、')}。其中有 ${R.reduce((s,r)=>s+r.missed[1],0)} 個曾經在同一次搜尋裡湊到 3 次通過，也就是說，漏掉的原因${R.every(r=>!r.missed[1])?'全部':'大多'}是回頭看的時間不夠長。看得更久時 M4 變得很慢，記憶體也不夠（回頭看 24 小時那次用掉 6 GB 以上，只好停掉），正式版（V3-06）要解決。`,
+`<b>還沒放進這一頁的最大誤差</b>：相機整次通過一起偏。另一個原型（V3-P2，PR 154）算過，50 台、2 小時：偏 15 角秒時軌道合格約 ${pct(Q.common15_2h)}，校正到 3 角秒約 ${pct(Q.common3_2h)}；6 小時分別約 ${pct(Q.common15_6h)} 和 ${pct(Q.common3_6h)}。如果偏差在一次通過當中還會再變 5 角秒而方法不知道，2 小時只剩約 ${pct(Q.drift5_2h)}。那裡的「合格」要求比這一頁嚴，位置、速度等每一項都要過。`,
+'<b>完全沒測</b>：大氣阻力。沒有它，這一頁的預測成績太樂觀，不能當成 v3 會過關的證據。','<b>這一頁能支持的決定</b>：「持續更新」這個做法行得通，可以進入下一步；不能支持「v3 一定會及格」。'].filter(Boolean));}
+{const both=R.map((r,i)=>r.objects.map(o=>o.b));let best=-1;R[0].objects.forEach((_,i)=>{const v=R.reduce((s,r)=>{const o=r.objects[i];return s+(o.b!=null?1e4+(r.cameras<9?Math.max(...o.s)-Math.min(...o.s)+(STEPS-o.b):0):0)},0);if(v>best){best=v;pick=i}})}
+draw();
+</script></body></html>

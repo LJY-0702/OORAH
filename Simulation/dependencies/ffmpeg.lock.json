@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tag": "autobuild-2026-09-30-13-08",
+  "name": "ffmpeg-N-127032-g6ae491a26c-win64-lgpl.zip",
+  "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-N-127032-g6ae491a26c-win64-lgpl.zip",
+  "sha256": "c73ad424c5f9d94dd48815b4d3531e57130cb9f5c3dc8f21f4aa4e1fdb0658e3",
+  "size_bytes": 176142306,
+  "variant": "win64-lgpl-static",
+  "source_repository": "https://github.com/BtbN/FFmpeg-Builds",
+  "selection_reason": "Shared avutil DLL blocked by enforced Code Integrity; use upstream standalone static build without changing policy",
+  "ffmpeg_commit": "6ae491a26c",
+  "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/tree/6ae491a26c",
+  "binary_license": "LGPL-3.0-or-later (reported by ffmpeg -L); source/notice bundle still required for M21 redistribution",
+  "encoder": "h264_mf",
+  "hardware_encoding": false,
+  "ffmpeg_exe_sha256": "ee76bd5b4525289768485bd2db25993046c24127b3a9a332b02d2aca72377f59",
+  "license_sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+}

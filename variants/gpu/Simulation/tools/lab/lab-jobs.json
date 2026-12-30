@@ -1,0 +1,419 @@
+{
+ "schema": "bastion.lab-jobs/1",
+ "first": "smoke",
+ "reserve_gb": 20,
+ "files": {
+  "hipparcos": {
+   "path": "{sim}/.setup-cache/environment-assets/hipparcos.fits",
+   "sha256": "35825e9c14fc972829b3a24df3777aca097359b833f7f1c8713395d93f3d05c9",
+   "release": {"tag": "run-20261224-v1-acceptance-4", "asset": "hipparcos.fits"},
+   "how": "登入 gh 後執行 Ensure-LabEnvironment.ps1，會從私有 Release 下載（63 MB）；雜湊不對時先把舊檔移到別處。網站每次產生的檔案內容都不同，不能從網站下載代替"
+  }
+ },
+ "jobs": [
+  {
+   "name": "smoke",
+   "title": "冒煙：派工、執行、帶回",
+   "issues": [96],
+   "estimate_min": [2, 3], "timeout_min": 20, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_all.py", "--only", "od_chain,designed_world,solar_system,gmat", "--report", "{job}/checks.json"]}
+   ],
+   "passes_when": "四支檢查都通過（純 Python、天文資料、GMAT 各有用到）",
+   "returns": ["checks.json"]
+  },
+  {
+   "name": "progress-ps7",
+   "title": "T27：Windows 上的 PowerShell 7 進度與紅字",
+   "issues": [43],
+   "after": ["smoke"],
+   "estimate_min": [1, 3], "timeout_min": 15, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_progress_output.py", "--report", "{job}/progress-output.json"], "forbid": "NOT tested"}
+   ],
+   "passes_when": "全部通過，而且 menu_console 有測到 pwsh（輸出沒有 NOT tested）",
+   "returns": ["progress-output.json"]
+  },
+  {
+   "name": "worlds-v3",
+   "title": "第 3 版開發世界，種子 1–3",
+   "issues": [37, 71],
+   "after": ["smoke"],
+   "estimate_min": [6, 20], "timeout_min": 60, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/build_designed_world.py", "--seed", "1", "--output", "{job}/world-1"], "output": "{job}/world-1"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-1"]},
+    {"args": ["tools/build_designed_world.py", "--seed", "2", "--output", "{job}/world-2"], "output": "{job}/world-2"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-2"]},
+    {"args": ["tools/build_designed_world.py", "--seed", "3", "--output", "{job}/world-3"], "output": "{job}/world-3"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-3"]}
+   ],
+   "passes_when": "三個世界的條件全部符合。不符合時不可以放寬條件或換種子",
+   "returns": ["world-*/designed-world.json"]
+  },
+  {
+   "name": "image-worlds",
+   "title": "真實世界的影像鏈檢查（縮小：第一個小時）",
+   "issues": [34],
+   "after": ["worlds-v3"], "needs": ["hipparcos"],
+   "estimate_min": [4, 15], "timeout_min": 45, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_image_worlds.py", "--world", "{jobs}/worlds-v3/world-1", "--stars", "{outputs}/stars-v12.npz", "--output", "{job}/chain", "--workers", "{workers}"], "output": "{job}/chain"}
+   ],
+   "passes_when": "所有檢查通過",
+   "returns": ["chain/images-timing.json", "chain/noisy/od/losses.json", "chain/noisy/od/score.json"]
+  },
+  {
+   "name": "scenario-50x500",
+   "title": "50 顆觀測者 × 500 個目標的情境（多世界與續跑驗證用）",
+   "issues": [],
+   "after": ["smoke"],
+   "estimate_min": [1, 3], "timeout_min": 15, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/build_population_campaign.py", "--output", "{job}/campaign"], "output": "{job}/campaign"}
+   ],
+   "passes_when": "情境產生並通過格式檢查。觀測者、目標與相機和既有的 T01 情境相同，只有星點的顯示設定不同",
+   "returns": ["campaign/campaign.json"]
+  },
+  {
+   "name": "benchmark-full",
+   "title": "T26：縮短的跑分對完整掃描",
+   "issues": [44],
+   "after": ["smoke"],
+   "estimate_min": [40, 75], "timeout_min": 150, "disk_gb": 85,
+   "steps": [
+    {"args": ["tools/build_scenario.py", "--spec", "{sim}/scenarios/specs/v1-5x50.json", "--no-check", "--output", "{job}/scenario-5x50"], "output": "{job}/scenario-5x50"},
+    {"args": ["tools/verify_benchmark.py", "--full", "--long-scenario", "{job}/scenario-5x50/scenario.json", "--report", "{job}/verify-benchmark.json"]}
+   ],
+   "passes_when": "matches_full_scan（建議值與完整掃描相同）、wall_time（5 分鐘以內）與其他檢查都通過",
+   "returns": ["verify-benchmark.json"]
+  },
+  {
+   "name": "multi-world-full",
+   "title": "T07：多世界完整版",
+   "issues": [],
+   "after": ["scenario-50x500"],
+   "estimate_min": [15, 45], "timeout_min": 120, "disk_gb": 20,
+   "steps": [
+    {"args": ["tools/verify_multi_world.py", "--full", "--scenario-a", "{jobs}/scenario-50x500/campaign/world-01.json", "--report", "{job}/verify-multi-world.json"]}
+   ],
+   "passes_when": "四項檢查都通過",
+   "returns": ["verify-multi-world.json"]
+  },
+  {
+   "name": "resume-full",
+   "title": "T06：中斷後續跑",
+   "issues": [],
+   "after": ["scenario-50x500"],
+   "estimate_min": [10, 30], "timeout_min": 90, "disk_gb": 20,
+   "steps": [
+    {"args": ["tools/verify_resume.py", "--scenario", "{jobs}/scenario-50x500/campaign/world-01.json", "--report", "{job}/verify-resume.json"]}
+   ],
+   "passes_when": "六項檢查都通過",
+   "returns": ["verify-resume.json"]
+  },
+  {
+   "name": "geometry-v1",
+   "title": "對 v1 驗收的影像補做幾何驗證",
+   "issues": [67],
+   "after": ["smoke"],
+   "estimate_min": [2, 20], "timeout_min": 60, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/verify_image_geometry.py", "--run", "{acceptance_run}", "--output", "{job}/report"], "output": "{job}/report"}
+   ],
+   "passes_when": "exit 0，而且 geometry-report.md 各項的結論是通過；「沒有測到」的項目不算通過，要看原因",
+   "returns": ["report/geometry-report.md", "report/geometry-report.json"]
+  },
+  {
+   "name": "star-removal",
+   "title": "V2-17：兩種去除星星的做法，整個世界、每秒 1 張",
+   "issues": [69],
+   "after": ["image-worlds"], "needs": ["hipparcos"],
+   "estimate_min": [30, 180], "timeout_min": 420, "disk_gb": 4,
+   "steps": [
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/exact-both", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "both", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/exact-m1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "m1", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/wrong-both", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "both", "--catalogue-error", "0.2", "0.02", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/wrong-m1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--every", "10", "--star-removal", "m1", "--catalogue-error", "0.2", "0.02", "--images-only", "--workers", "{workers}"]}
+   ],
+   "passes_when": "四次都跑完。這是比較，沒有及格線；結論由讀結果的人寫",
+   "returns": ["*/images-timing.json", "*/noisy/od/losses.json", "*/noisy/od/score.json"]
+  },
+  {
+   "name": "image-chain",
+   "title": "V2-05：影像到目錄，三個開發世界、每一幀",
+   "issues": [34],
+   "after": ["image-worlds"], "needs": ["hipparcos"],
+   "estimate_min": [400, 480], "timeout_min": 720, "disk_gb": 4,
+   "steps": [
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/world-1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-2", "--output", "{job}/world-2", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--workers", "{workers}"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-3", "--output", "{job}/world-3", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--workers", "{workers}"]}
+   ],
+   "passes_when": "三次都跑完，再看每個 score.json 有沒有達到 07 第 3 節；沒達到時看 losses.json 損失在哪一段，並用乾淨影像再跑那個世界（07 以乾淨影像驗收；含雜訊較嚴，所以先看）",
+   "return_limit_mb": 15, "returns": ["*/images-timing.json", "world-1/noisy/detections.npz", "*/noisy/od/losses.json", "*/noisy/od/score.json"]
+  },
+  {
+   "name": "image-chain-all",
+   "title": "V2-05：不靠真值挑影像，一個世界的每一張（360 萬張）",
+   "issues": [34],
+   "after": ["image-chain"], "needs": ["hipparcos"],
+   "estimate_min": [1300, 2100], "timeout_min": 3000, "disk_gb": 4,
+   "steps": [
+    {"args": ["tools/run_image_chain.py", "--world", "{jobs}/worlds-v3/world-1", "--output", "{job}/world-1", "--stars", "{outputs}/stars-v12.npz", "--noise", "noisy", "--coverage", "all", "--block", "1000", "--workers", "{workers}"]}
+   ],
+   "passes_when": "跑完，而且找到率、配對率與軌道合格率和 image-chain 的世界 1 相近；差距要說明",
+   "returns": ["*/images-timing.json", "*/noisy/od/losses.json", "*/noisy/od/score.json"]
+  },
+  {
+   "name": "study-b",
+   "title": "研究 B：觀測條件",
+   "issues": [62],
+   "after": ["smoke"],
+   "estimate_min": [60, 220], "timeout_min": 360, "disk_gb": 1,
+   "steps": [
+    {"args": ["tools/build_designed_world.py", "--seed", "201", "--output", "{job}/world-201"], "output": "{job}/world-201"},
+    {"args": ["tools/build_designed_world.py", "--seed", "202", "--output", "{job}/world-202"], "output": "{job}/world-202"},
+    {"args": ["tools/build_designed_world.py", "--seed", "203", "--output", "{job}/world-203"], "output": "{job}/world-203"},
+    {"args": ["tools/run_observation_study.py", "--worlds", "{job}/world-201", "{job}/world-202", "{job}/world-203", "--output", "{job}/study", "--workers", "{workers}"]}
+   ],
+   "passes_when": "跑完並產生 study.json。這是比較，沒有及格線；結論由讀結果的人寫",
+   "returns": ["world-*/designed-world.json", "study/study.json", "study/report.md", "study/timing.json", "study/curves/*.svg"]
+  },
+  {
+   "name": "mixed-cameras",
+   "title": "v2 之後，V2-15：三種相機各自、兩兩混合與三種混合，開發世界 1–3（理想量測，雜訊種子 42、43）",
+   "issues": [61],
+   "after": ["worlds-v3"],
+   "hold": "v2 之後（使用者 2026-12-27 決定）。在那之前不可以跑",
+   "estimate_min": [100, 420], "timeout_min": 600, "disk_gb": 10,
+   "steps": [
+    {"args": ["tools/verify_mixed_cameras.py"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker", "--duration", "7200", "--output", "{job}/world-1/old"], "output": "{job}/world-1/old"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/old/measurements/ideal", "--scenario", "{job}/world-1/old/scenario.json", "--trajectory", "{job}/world-1/old/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/old/od-42"], "output": "{job}/world-1/old/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/old/od-42", "--truth", "{job}/world-1/old/measurements/ideal", "--scenario", "{job}/world-1/old/scenario.json", "--trajectory", "{job}/world-1/old/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/old/measurements/ideal", "--scenario", "{job}/world-1/old/scenario.json", "--trajectory", "{job}/world-1/old/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/old/od-43"], "output": "{job}/world-1/old/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/old/od-43", "--truth", "{job}/world-1/old/measurements/ideal", "--scenario", "{job}/world-1/old/scenario.json", "--trajectory", "{job}/world-1/old/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker_new", "--duration", "7200", "--output", "{job}/world-1/new"], "output": "{job}/world-1/new"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/new/measurements/ideal", "--scenario", "{job}/world-1/new/scenario.json", "--trajectory", "{job}/world-1/new/native/trajectory.bin", "--noise-arcsec", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/new/od-42"], "output": "{job}/world-1/new/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/new/od-42", "--truth", "{job}/world-1/new/measurements/ideal", "--scenario", "{job}/world-1/new/scenario.json", "--trajectory", "{job}/world-1/new/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/new/measurements/ideal", "--scenario", "{job}/world-1/new/scenario.json", "--trajectory", "{job}/world-1/new/native/trajectory.bin", "--noise-arcsec", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/new/od-43"], "output": "{job}/world-1/new/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/new/od-43", "--truth", "{job}/world-1/new/measurements/ideal", "--scenario", "{job}/world-1/new/scenario.json", "--trajectory", "{job}/world-1/new/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "wide", "--duration", "7200", "--output", "{job}/world-1/wide"], "output": "{job}/world-1/wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/wide/measurements/ideal", "--scenario", "{job}/world-1/wide/scenario.json", "--trajectory", "{job}/world-1/wide/native/trajectory.bin", "--noise-arcsec", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/wide/od-42"], "output": "{job}/world-1/wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/wide/od-42", "--truth", "{job}/world-1/wide/measurements/ideal", "--scenario", "{job}/world-1/wide/scenario.json", "--trajectory", "{job}/world-1/wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/wide/measurements/ideal", "--scenario", "{job}/world-1/wide/scenario.json", "--trajectory", "{job}/world-1/wide/native/trajectory.bin", "--noise-arcsec", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/wide/od-43"], "output": "{job}/world-1/wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/wide/od-43", "--truth", "{job}/world-1/wide/measurements/ideal", "--scenario", "{job}/world-1/wide/scenario.json", "--trajectory", "{job}/world-1/wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker", "star_tracker_new", "wide", "--duration", "7200", "--output", "{job}/world-1/mixed"], "output": "{job}/world-1/mixed"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/mixed/measurements/ideal", "--scenario", "{job}/world-1/mixed/scenario.json", "--trajectory", "{job}/world-1/mixed/native/trajectory.bin", "--noise-arcsec", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/mixed/od-42"], "output": "{job}/world-1/mixed/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/mixed/od-42", "--truth", "{job}/world-1/mixed/measurements/ideal", "--scenario", "{job}/world-1/mixed/scenario.json", "--trajectory", "{job}/world-1/mixed/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/mixed/measurements/ideal", "--scenario", "{job}/world-1/mixed/scenario.json", "--trajectory", "{job}/world-1/mixed/native/trajectory.bin", "--noise-arcsec", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/mixed/od-43"], "output": "{job}/world-1/mixed/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/mixed/od-43", "--truth", "{job}/world-1/mixed/measurements/ideal", "--scenario", "{job}/world-1/mixed/scenario.json", "--trajectory", "{job}/world-1/mixed/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker", "--duration", "7200", "--output", "{job}/world-2/old"], "output": "{job}/world-2/old"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/old/measurements/ideal", "--scenario", "{job}/world-2/old/scenario.json", "--trajectory", "{job}/world-2/old/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/old/od-42"], "output": "{job}/world-2/old/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/old/od-42", "--truth", "{job}/world-2/old/measurements/ideal", "--scenario", "{job}/world-2/old/scenario.json", "--trajectory", "{job}/world-2/old/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/old/measurements/ideal", "--scenario", "{job}/world-2/old/scenario.json", "--trajectory", "{job}/world-2/old/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/old/od-43"], "output": "{job}/world-2/old/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/old/od-43", "--truth", "{job}/world-2/old/measurements/ideal", "--scenario", "{job}/world-2/old/scenario.json", "--trajectory", "{job}/world-2/old/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker_new", "--duration", "7200", "--output", "{job}/world-2/new"], "output": "{job}/world-2/new"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/new/measurements/ideal", "--scenario", "{job}/world-2/new/scenario.json", "--trajectory", "{job}/world-2/new/native/trajectory.bin", "--noise-arcsec", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/new/od-42"], "output": "{job}/world-2/new/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/new/od-42", "--truth", "{job}/world-2/new/measurements/ideal", "--scenario", "{job}/world-2/new/scenario.json", "--trajectory", "{job}/world-2/new/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/new/measurements/ideal", "--scenario", "{job}/world-2/new/scenario.json", "--trajectory", "{job}/world-2/new/native/trajectory.bin", "--noise-arcsec", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/new/od-43"], "output": "{job}/world-2/new/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/new/od-43", "--truth", "{job}/world-2/new/measurements/ideal", "--scenario", "{job}/world-2/new/scenario.json", "--trajectory", "{job}/world-2/new/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "wide", "--duration", "7200", "--output", "{job}/world-2/wide"], "output": "{job}/world-2/wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/wide/measurements/ideal", "--scenario", "{job}/world-2/wide/scenario.json", "--trajectory", "{job}/world-2/wide/native/trajectory.bin", "--noise-arcsec", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/wide/od-42"], "output": "{job}/world-2/wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/wide/od-42", "--truth", "{job}/world-2/wide/measurements/ideal", "--scenario", "{job}/world-2/wide/scenario.json", "--trajectory", "{job}/world-2/wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/wide/measurements/ideal", "--scenario", "{job}/world-2/wide/scenario.json", "--trajectory", "{job}/world-2/wide/native/trajectory.bin", "--noise-arcsec", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/wide/od-43"], "output": "{job}/world-2/wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/wide/od-43", "--truth", "{job}/world-2/wide/measurements/ideal", "--scenario", "{job}/world-2/wide/scenario.json", "--trajectory", "{job}/world-2/wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker", "star_tracker_new", "wide", "--duration", "7200", "--output", "{job}/world-2/mixed"], "output": "{job}/world-2/mixed"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/mixed/measurements/ideal", "--scenario", "{job}/world-2/mixed/scenario.json", "--trajectory", "{job}/world-2/mixed/native/trajectory.bin", "--noise-arcsec", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/mixed/od-42"], "output": "{job}/world-2/mixed/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/mixed/od-42", "--truth", "{job}/world-2/mixed/measurements/ideal", "--scenario", "{job}/world-2/mixed/scenario.json", "--trajectory", "{job}/world-2/mixed/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/mixed/measurements/ideal", "--scenario", "{job}/world-2/mixed/scenario.json", "--trajectory", "{job}/world-2/mixed/native/trajectory.bin", "--noise-arcsec", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/mixed/od-43"], "output": "{job}/world-2/mixed/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/mixed/od-43", "--truth", "{job}/world-2/mixed/measurements/ideal", "--scenario", "{job}/world-2/mixed/scenario.json", "--trajectory", "{job}/world-2/mixed/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker", "--duration", "7200", "--output", "{job}/world-3/old"], "output": "{job}/world-3/old"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/old/measurements/ideal", "--scenario", "{job}/world-3/old/scenario.json", "--trajectory", "{job}/world-3/old/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/old/od-42"], "output": "{job}/world-3/old/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/old/od-42", "--truth", "{job}/world-3/old/measurements/ideal", "--scenario", "{job}/world-3/old/scenario.json", "--trajectory", "{job}/world-3/old/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/old/measurements/ideal", "--scenario", "{job}/world-3/old/scenario.json", "--trajectory", "{job}/world-3/old/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/old/od-43"], "output": "{job}/world-3/old/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/old/od-43", "--truth", "{job}/world-3/old/measurements/ideal", "--scenario", "{job}/world-3/old/scenario.json", "--trajectory", "{job}/world-3/old/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker_new", "--duration", "7200", "--output", "{job}/world-3/new"], "output": "{job}/world-3/new"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/new/measurements/ideal", "--scenario", "{job}/world-3/new/scenario.json", "--trajectory", "{job}/world-3/new/native/trajectory.bin", "--noise-arcsec", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/new/od-42"], "output": "{job}/world-3/new/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/new/od-42", "--truth", "{job}/world-3/new/measurements/ideal", "--scenario", "{job}/world-3/new/scenario.json", "--trajectory", "{job}/world-3/new/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/new/measurements/ideal", "--scenario", "{job}/world-3/new/scenario.json", "--trajectory", "{job}/world-3/new/native/trajectory.bin", "--noise-arcsec", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/new/od-43"], "output": "{job}/world-3/new/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/new/od-43", "--truth", "{job}/world-3/new/measurements/ideal", "--scenario", "{job}/world-3/new/scenario.json", "--trajectory", "{job}/world-3/new/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "wide", "--duration", "7200", "--output", "{job}/world-3/wide"], "output": "{job}/world-3/wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/wide/measurements/ideal", "--scenario", "{job}/world-3/wide/scenario.json", "--trajectory", "{job}/world-3/wide/native/trajectory.bin", "--noise-arcsec", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/wide/od-42"], "output": "{job}/world-3/wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/wide/od-42", "--truth", "{job}/world-3/wide/measurements/ideal", "--scenario", "{job}/world-3/wide/scenario.json", "--trajectory", "{job}/world-3/wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/wide/measurements/ideal", "--scenario", "{job}/world-3/wide/scenario.json", "--trajectory", "{job}/world-3/wide/native/trajectory.bin", "--noise-arcsec", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/wide/od-43"], "output": "{job}/world-3/wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/wide/od-43", "--truth", "{job}/world-3/wide/measurements/ideal", "--scenario", "{job}/world-3/wide/scenario.json", "--trajectory", "{job}/world-3/wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker", "star_tracker_new", "wide", "--duration", "7200", "--output", "{job}/world-3/mixed"], "output": "{job}/world-3/mixed"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/mixed/measurements/ideal", "--scenario", "{job}/world-3/mixed/scenario.json", "--trajectory", "{job}/world-3/mixed/native/trajectory.bin", "--noise-arcsec", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/mixed/od-42"], "output": "{job}/world-3/mixed/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/mixed/od-42", "--truth", "{job}/world-3/mixed/measurements/ideal", "--scenario", "{job}/world-3/mixed/scenario.json", "--trajectory", "{job}/world-3/mixed/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/mixed/measurements/ideal", "--scenario", "{job}/world-3/mixed/scenario.json", "--trajectory", "{job}/world-3/mixed/native/trajectory.bin", "--noise-arcsec", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "22", "10", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/mixed/od-43"], "output": "{job}/world-3/mixed/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/mixed/od-43", "--truth", "{job}/world-3/mixed/measurements/ideal", "--scenario", "{job}/world-3/mixed/scenario.json", "--trajectory", "{job}/world-3/mixed/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker", "star_tracker_new", "--duration", "7200", "--output", "{job}/world-1/old_new"], "output": "{job}/world-1/old_new"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/old_new/measurements/ideal", "--scenario", "{job}/world-1/old_new/scenario.json", "--trajectory", "{job}/world-1/old_new/native/trajectory.bin", "--noise-arcsec", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/old_new/od-42"], "output": "{job}/world-1/old_new/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/old_new/od-42", "--truth", "{job}/world-1/old_new/measurements/ideal", "--scenario", "{job}/world-1/old_new/scenario.json", "--trajectory", "{job}/world-1/old_new/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/old_new/measurements/ideal", "--scenario", "{job}/world-1/old_new/scenario.json", "--trajectory", "{job}/world-1/old_new/native/trajectory.bin", "--noise-arcsec", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/old_new/od-43"], "output": "{job}/world-1/old_new/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/old_new/od-43", "--truth", "{job}/world-1/old_new/measurements/ideal", "--scenario", "{job}/world-1/old_new/scenario.json", "--trajectory", "{job}/world-1/old_new/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker", "wide", "--duration", "7200", "--output", "{job}/world-1/old_wide"], "output": "{job}/world-1/old_wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/old_wide/measurements/ideal", "--scenario", "{job}/world-1/old_wide/scenario.json", "--trajectory", "{job}/world-1/old_wide/native/trajectory.bin", "--noise-arcsec", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/old_wide/od-42"], "output": "{job}/world-1/old_wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/old_wide/od-42", "--truth", "{job}/world-1/old_wide/measurements/ideal", "--scenario", "{job}/world-1/old_wide/scenario.json", "--trajectory", "{job}/world-1/old_wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/old_wide/measurements/ideal", "--scenario", "{job}/world-1/old_wide/scenario.json", "--trajectory", "{job}/world-1/old_wide/native/trajectory.bin", "--noise-arcsec", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/old_wide/od-43"], "output": "{job}/world-1/old_wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/old_wide/od-43", "--truth", "{job}/world-1/old_wide/measurements/ideal", "--scenario", "{job}/world-1/old_wide/scenario.json", "--trajectory", "{job}/world-1/old_wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker_new", "wide", "--duration", "7200", "--output", "{job}/world-1/new_wide"], "output": "{job}/world-1/new_wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/new_wide/measurements/ideal", "--scenario", "{job}/world-1/new_wide/scenario.json", "--trajectory", "{job}/world-1/new_wide/native/trajectory.bin", "--noise-arcsec", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/new_wide/od-42"], "output": "{job}/world-1/new_wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/new_wide/od-42", "--truth", "{job}/world-1/new_wide/measurements/ideal", "--scenario", "{job}/world-1/new_wide/scenario.json", "--trajectory", "{job}/world-1/new_wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/new_wide/measurements/ideal", "--scenario", "{job}/world-1/new_wide/scenario.json", "--trajectory", "{job}/world-1/new_wide/native/trajectory.bin", "--noise-arcsec", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/new_wide/od-43"], "output": "{job}/world-1/new_wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/new_wide/od-43", "--truth", "{job}/world-1/new_wide/measurements/ideal", "--scenario", "{job}/world-1/new_wide/scenario.json", "--trajectory", "{job}/world-1/new_wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker", "star_tracker_new", "--duration", "7200", "--output", "{job}/world-2/old_new"], "output": "{job}/world-2/old_new"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/old_new/measurements/ideal", "--scenario", "{job}/world-2/old_new/scenario.json", "--trajectory", "{job}/world-2/old_new/native/trajectory.bin", "--noise-arcsec", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/old_new/od-42"], "output": "{job}/world-2/old_new/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/old_new/od-42", "--truth", "{job}/world-2/old_new/measurements/ideal", "--scenario", "{job}/world-2/old_new/scenario.json", "--trajectory", "{job}/world-2/old_new/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/old_new/measurements/ideal", "--scenario", "{job}/world-2/old_new/scenario.json", "--trajectory", "{job}/world-2/old_new/native/trajectory.bin", "--noise-arcsec", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/old_new/od-43"], "output": "{job}/world-2/old_new/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/old_new/od-43", "--truth", "{job}/world-2/old_new/measurements/ideal", "--scenario", "{job}/world-2/old_new/scenario.json", "--trajectory", "{job}/world-2/old_new/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker", "wide", "--duration", "7200", "--output", "{job}/world-2/old_wide"], "output": "{job}/world-2/old_wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/old_wide/measurements/ideal", "--scenario", "{job}/world-2/old_wide/scenario.json", "--trajectory", "{job}/world-2/old_wide/native/trajectory.bin", "--noise-arcsec", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/old_wide/od-42"], "output": "{job}/world-2/old_wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/old_wide/od-42", "--truth", "{job}/world-2/old_wide/measurements/ideal", "--scenario", "{job}/world-2/old_wide/scenario.json", "--trajectory", "{job}/world-2/old_wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/old_wide/measurements/ideal", "--scenario", "{job}/world-2/old_wide/scenario.json", "--trajectory", "{job}/world-2/old_wide/native/trajectory.bin", "--noise-arcsec", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/old_wide/od-43"], "output": "{job}/world-2/old_wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/old_wide/od-43", "--truth", "{job}/world-2/old_wide/measurements/ideal", "--scenario", "{job}/world-2/old_wide/scenario.json", "--trajectory", "{job}/world-2/old_wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker_new", "wide", "--duration", "7200", "--output", "{job}/world-2/new_wide"], "output": "{job}/world-2/new_wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/new_wide/measurements/ideal", "--scenario", "{job}/world-2/new_wide/scenario.json", "--trajectory", "{job}/world-2/new_wide/native/trajectory.bin", "--noise-arcsec", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/new_wide/od-42"], "output": "{job}/world-2/new_wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/new_wide/od-42", "--truth", "{job}/world-2/new_wide/measurements/ideal", "--scenario", "{job}/world-2/new_wide/scenario.json", "--trajectory", "{job}/world-2/new_wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/new_wide/measurements/ideal", "--scenario", "{job}/world-2/new_wide/scenario.json", "--trajectory", "{job}/world-2/new_wide/native/trajectory.bin", "--noise-arcsec", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/new_wide/od-43"], "output": "{job}/world-2/new_wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/new_wide/od-43", "--truth", "{job}/world-2/new_wide/measurements/ideal", "--scenario", "{job}/world-2/new_wide/scenario.json", "--trajectory", "{job}/world-2/new_wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker", "star_tracker_new", "--duration", "7200", "--output", "{job}/world-3/old_new"], "output": "{job}/world-3/old_new"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/old_new/measurements/ideal", "--scenario", "{job}/world-3/old_new/scenario.json", "--trajectory", "{job}/world-3/old_new/native/trajectory.bin", "--noise-arcsec", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/old_new/od-42"], "output": "{job}/world-3/old_new/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/old_new/od-42", "--truth", "{job}/world-3/old_new/measurements/ideal", "--scenario", "{job}/world-3/old_new/scenario.json", "--trajectory", "{job}/world-3/old_new/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/old_new/measurements/ideal", "--scenario", "{job}/world-3/old_new/scenario.json", "--trajectory", "{job}/world-3/old_new/native/trajectory.bin", "--noise-arcsec", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "10", "2", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/old_new/od-43"], "output": "{job}/world-3/old_new/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/old_new/od-43", "--truth", "{job}/world-3/old_new/measurements/ideal", "--scenario", "{job}/world-3/old_new/scenario.json", "--trajectory", "{job}/world-3/old_new/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker", "wide", "--duration", "7200", "--output", "{job}/world-3/old_wide"], "output": "{job}/world-3/old_wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/old_wide/measurements/ideal", "--scenario", "{job}/world-3/old_wide/scenario.json", "--trajectory", "{job}/world-3/old_wide/native/trajectory.bin", "--noise-arcsec", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/old_wide/od-42"], "output": "{job}/world-3/old_wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/old_wide/od-42", "--truth", "{job}/world-3/old_wide/measurements/ideal", "--scenario", "{job}/world-3/old_wide/scenario.json", "--trajectory", "{job}/world-3/old_wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/old_wide/measurements/ideal", "--scenario", "{job}/world-3/old_wide/scenario.json", "--trajectory", "{job}/world-3/old_wide/native/trajectory.bin", "--noise-arcsec", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "10", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/old_wide/od-43"], "output": "{job}/world-3/old_wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/old_wide/od-43", "--truth", "{job}/world-3/old_wide/measurements/ideal", "--scenario", "{job}/world-3/old_wide/scenario.json", "--trajectory", "{job}/world-3/old_wide/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker_new", "wide", "--duration", "7200", "--output", "{job}/world-3/new_wide"], "output": "{job}/world-3/new_wide"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/new_wide/measurements/ideal", "--scenario", "{job}/world-3/new_wide/scenario.json", "--trajectory", "{job}/world-3/new_wide/native/trajectory.bin", "--noise-arcsec", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/new_wide/od-42"], "output": "{job}/world-3/new_wide/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/new_wide/od-42", "--truth", "{job}/world-3/new_wide/measurements/ideal", "--scenario", "{job}/world-3/new_wide/scenario.json", "--trajectory", "{job}/world-3/new_wide/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/new_wide/measurements/ideal", "--scenario", "{job}/world-3/new_wide/scenario.json", "--trajectory", "{job}/world-3/new_wide/native/trajectory.bin", "--noise-arcsec", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "2", "22", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/new_wide/od-43"], "output": "{job}/world-3/new_wide/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/new_wide/od-43", "--truth", "{job}/world-3/new_wide/measurements/ideal", "--scenario", "{job}/world-3/new_wide/scenario.json", "--trajectory", "{job}/world-3/new_wide/native/trajectory.bin"]}
+   ],
+   "passes_when": "全部跑完。再看四個混合組（mixed 與 old_new、old_wide、new_wide）的每個 score.json：pairs.across_camera_kinds.precision ≥ 95%（漏配數一起列出）、found_rate 是 100%；orbit_pass 與 parameter_pass 照 07 第 3 節的門檻逐一列出，沒達標照實寫。「混合不比只用一種差」沒有評分規則，只能並列各組的 not_found 與 objects，不下通過結論。不改常數與門檻",
+   "returns": ["world-*/*/od-*/score.json", "world-*/*/od-*/timing.json"]
+  },
+  {
+   "name": "mixed-cameras-terma",
+   "title": "v2 之後，V2-15：沒調過的相機 Terma T1，只跑一次（常數定案後才派）",
+   "issues": [61],
+   "after": ["mixed-cameras"],
+   "hold": "v2 之後（使用者 2026-12-27 決定）。在那之前不可以跑；這台相機只能跑一次",
+   "estimate_min": [15, 120], "timeout_min": 300, "disk_gb": 3,
+   "steps": [
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-1", "--cameras", "star_tracker_terma", "--duration", "7200", "--output", "{job}/world-1/terma"], "output": "{job}/world-1/terma"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/terma/measurements/ideal", "--scenario", "{job}/world-1/terma/scenario.json", "--trajectory", "{job}/world-1/terma/native/trajectory.bin", "--noise-arcsec", "14", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/terma/od-42"], "output": "{job}/world-1/terma/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/terma/od-42", "--truth", "{job}/world-1/terma/measurements/ideal", "--scenario", "{job}/world-1/terma/scenario.json", "--trajectory", "{job}/world-1/terma/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-1/terma/measurements/ideal", "--scenario", "{job}/world-1/terma/scenario.json", "--trajectory", "{job}/world-1/terma/native/trajectory.bin", "--noise-arcsec", "14", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-1/terma/od-43"], "output": "{job}/world-1/terma/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-1/terma/od-43", "--truth", "{job}/world-1/terma/measurements/ideal", "--scenario", "{job}/world-1/terma/scenario.json", "--trajectory", "{job}/world-1/terma/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-2", "--cameras", "star_tracker_terma", "--duration", "7200", "--output", "{job}/world-2/terma"], "output": "{job}/world-2/terma"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/terma/measurements/ideal", "--scenario", "{job}/world-2/terma/scenario.json", "--trajectory", "{job}/world-2/terma/native/trajectory.bin", "--noise-arcsec", "14", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/terma/od-42"], "output": "{job}/world-2/terma/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/terma/od-42", "--truth", "{job}/world-2/terma/measurements/ideal", "--scenario", "{job}/world-2/terma/scenario.json", "--trajectory", "{job}/world-2/terma/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-2/terma/measurements/ideal", "--scenario", "{job}/world-2/terma/scenario.json", "--trajectory", "{job}/world-2/terma/native/trajectory.bin", "--noise-arcsec", "14", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-2/terma/od-43"], "output": "{job}/world-2/terma/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-2/terma/od-43", "--truth", "{job}/world-2/terma/measurements/ideal", "--scenario", "{job}/world-2/terma/scenario.json", "--trajectory", "{job}/world-2/terma/native/trajectory.bin"]},
+    {"args": ["tools/change_cameras.py", "--world", "{jobs}/worlds-v3/world-3", "--cameras", "star_tracker_terma", "--duration", "7200", "--output", "{job}/world-3/terma"], "output": "{job}/world-3/terma"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/terma/measurements/ideal", "--scenario", "{job}/world-3/terma/scenario.json", "--trajectory", "{job}/world-3/terma/native/trajectory.bin", "--noise-arcsec", "14", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/terma/od-42"], "output": "{job}/world-3/terma/od-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/terma/od-42", "--truth", "{job}/world-3/terma/measurements/ideal", "--scenario", "{job}/world-3/terma/scenario.json", "--trajectory", "{job}/world-3/terma/native/trajectory.bin"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-3/terma/measurements/ideal", "--scenario", "{job}/world-3/terma/scenario.json", "--trajectory", "{job}/world-3/terma/native/trajectory.bin", "--noise-arcsec", "14", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/world-3/terma/od-43"], "output": "{job}/world-3/terma/od-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/world-3/terma/od-43", "--truth", "{job}/world-3/terma/measurements/ideal", "--scenario", "{job}/world-3/terma/scenario.json", "--trajectory", "{job}/world-3/terma/native/trajectory.bin"]}
+   ],
+   "passes_when": "只跑一次：看過成績後不重跑、不用 -Restart，也不再改常數。跑之前要確認 mixed-cameras 的成績已看過、常數已定案（執行程式只檢查 mixed-cameras 跑完）。跑完即可，逐一列出各項成績；這台相機的設定檔沒有極限星等，合格物體不看亮度",
+   "returns": ["world-*/*/od-*/score.json", "world-*/*/od-*/timing.json"]
+  },
+  {
+   "name": "acceptance-worlds",
+   "title": "最終驗收世界，種子 101–103：理想量測、乾淨影像、M1–M5、評分",
+   "issues": [30, 34, 37],
+   "after": ["image-chain"], "needs": ["hipparcos"],
+   "release": {"record": "tools/lab/releases/acceptance-worlds.json", "seeds": [101, 102, 103], "conditions": {"dev-worlds": "image-chain 在三個開發世界都達到 07 第 3 節的門檻", "phone": "S24+ 手機測試四項（含拔線）都通過，session.json 算 #36 的驗收", "m4-limit": "M4 搜尋上限 5000 km 的修正已合併"}, "checks": {"dev-worlds": "methods", "phone": "phone-session"}, "result": "table/acceptance.json"},
+   "estimate_min": [440, 500], "timeout_min": 720, "disk_gb": 5,
+   "steps": [
+    {"args": ["tools/build_designed_world.py", "--seed", "101", "--output", "{job}/world-101", "--workers", "{workers}", "--release", "{release}"], "output": "{job}/world-101"},
+    {"args": ["tools/build_designed_world.py", "--seed", "102", "--output", "{job}/world-102", "--workers", "{workers}", "--release", "{release}"], "output": "{job}/world-102"},
+    {"args": ["tools/build_designed_world.py", "--seed", "103", "--output", "{job}/world-103", "--workers", "{workers}", "--release", "{release}"], "output": "{job}/world-103"},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-101"]},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-102"]},
+    {"args": ["tools/verify_designed_world.py", "--world", "{job}/world-103"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/world-101", "--output", "{job}/images-101", "--stars", "{outputs}/stars-v12.npz", "--noise", "clean", "--release", "{release}", "--workers", "{workers}", "--images-only"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/world-102", "--output", "{job}/images-102", "--stars", "{outputs}/stars-v12.npz", "--noise", "clean", "--release", "{release}", "--workers", "{workers}", "--images-only"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/world-103", "--output", "{job}/images-103", "--stars", "{outputs}/stars-v12.npz", "--noise", "clean", "--release", "{release}", "--workers", "{workers}", "--images-only"]},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/world-101", "--output", "{job}/images-101", "--stars", "{outputs}/stars-v12.npz", "--noise", "clean", "--release", "{release}", "--workers", "{workers}"], "output": "{job}/images-101/clean/od"},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/world-102", "--output", "{job}/images-102", "--stars", "{outputs}/stars-v12.npz", "--noise", "clean", "--release", "{release}", "--workers", "{workers}"], "output": "{job}/images-102/clean/od"},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/world-103", "--output", "{job}/images-103", "--stars", "{outputs}/stars-v12.npz", "--noise", "clean", "--release", "{release}", "--workers", "{workers}"], "output": "{job}/images-103/clean/od"},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-101/measurements/ideal", "--scenario", "{job}/world-101/scenario.json", "--trajectory", "{job}/world-101/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/ideal-101-42", "--release", "{release}"], "output": "{job}/ideal-101-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/ideal-101-42", "--truth", "{job}/world-101/measurements/ideal", "--scenario", "{job}/world-101/scenario.json", "--trajectory", "{job}/world-101/native/trajectory.bin", "--release", "{release}"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-101/measurements/ideal", "--scenario", "{job}/world-101/scenario.json", "--trajectory", "{job}/world-101/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/ideal-101-43", "--release", "{release}"], "output": "{job}/ideal-101-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/ideal-101-43", "--truth", "{job}/world-101/measurements/ideal", "--scenario", "{job}/world-101/scenario.json", "--trajectory", "{job}/world-101/native/trajectory.bin", "--release", "{release}"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-102/measurements/ideal", "--scenario", "{job}/world-102/scenario.json", "--trajectory", "{job}/world-102/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/ideal-102-42", "--release", "{release}"], "output": "{job}/ideal-102-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/ideal-102-42", "--truth", "{job}/world-102/measurements/ideal", "--scenario", "{job}/world-102/scenario.json", "--trajectory", "{job}/world-102/native/trajectory.bin", "--release", "{release}"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-102/measurements/ideal", "--scenario", "{job}/world-102/scenario.json", "--trajectory", "{job}/world-102/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/ideal-102-43", "--release", "{release}"], "output": "{job}/ideal-102-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/ideal-102-43", "--truth", "{job}/world-102/measurements/ideal", "--scenario", "{job}/world-102/scenario.json", "--trajectory", "{job}/world-102/native/trajectory.bin", "--release", "{release}"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-103/measurements/ideal", "--scenario", "{job}/world-103/scenario.json", "--trajectory", "{job}/world-103/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "42", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/ideal-103-42", "--release", "{release}"], "output": "{job}/ideal-103-42"},
+    {"args": ["tools/score_od.py", "--run", "{job}/ideal-103-42", "--truth", "{job}/world-103/measurements/ideal", "--scenario", "{job}/world-103/scenario.json", "--trajectory", "{job}/world-103/native/trajectory.bin", "--release", "{release}"]},
+    {"args": ["tools/run_od.py", "--measurements", "{job}/world-103/measurements/ideal", "--scenario", "{job}/world-103/scenario.json", "--trajectory", "{job}/world-103/native/trajectory.bin", "--noise-arcsec", "10", "--seed", "43", "--to-hour", "2", "--workers", "{workers}", "--output", "{job}/ideal-103-43", "--release", "{release}"], "output": "{job}/ideal-103-43"},
+    {"args": ["tools/score_od.py", "--run", "{job}/ideal-103-43", "--truth", "{job}/world-103/measurements/ideal", "--scenario", "{job}/world-103/scenario.json", "--trajectory", "{job}/world-103/native/trajectory.bin", "--release", "{release}"]},
+    {"args": ["tools/acceptance_table.py", "--job", "{job}", "--seeds", "101", "102", "103", "--output", "{job}/table"], "output": "{job}/table"}
+   ],
+   "passes_when": "跑完只表示表格完整。看 table/acceptance.md：乾淨影像的每個世界、每一列都達標才算通過；理想量測加 10″ 的六次（08 第 4 節）只是診斷，不影響是否通過。沒達標照實寫，不可以換種子、改門檻或重跑到通過為止",
+   "returns": ["world-*/designed-world.json", "images-*/images-timing.json", "images-*/clean/od/losses.json", "images-*/clean/od/score.json", "ideal-*/score.json", "table/*"]
+  },
+  {
+   "name": "show-world",
+   "title": "展示世界，種子 301–303：台上用 301（不符合條件才用 302、303），影像、手機影像、展示檔案",
+   "issues": [37, 39],
+   "after": ["acceptance-worlds"], "needs": ["hipparcos"],
+   "release": {"record": "tools/lab/releases/show-world.json", "seeds": [301, 302, 303], "conditions": {"dev-worlds": "image-chain 在三個開發世界都達到 07 第 3 節的門檻", "phone": "S24+ 手機測試四項（含拔線）都通過，session.json 算 #36 的驗收", "m4-limit": "M4 搜尋上限 5000 km 的修正已合併"}, "checks": {"dev-worlds": "methods", "phone": "phone-session"}, "result_of": "acceptance-worlds", "choices": {"noise": ["clean", "noisy"], "every": ["1", "2", "5", "10"]}, "result": "rehearsal/rehearsal.json"},
+   "estimate_min": [45, 220], "timeout_min": 330, "disk_gb": 8,
+   "steps": [
+    {"args": ["tools/build_show_world.py", "--seeds", "301", "302", "303", "--output", "{job}/worlds", "--workers", "{workers}", "--release", "{release}"], "output": "{job}/worlds"},
+    {"args": ["tools/run_image_chain.py", "--world", "{job}/worlds/world", "--output", "{job}/images", "--stars", "{outputs}/stars-v12.npz", "--noise", "{choice_noise}", "--every", "{choice_every}", "--images-only", "--release", "{release}", "--workers", "{workers}"]},
+    {"args": ["tools/prepare_show.py", "--world", "{job}/worlds/world", "--chain", "{job}/images", "--noise", "{choice_noise}", "--stars", "{outputs}/stars-v12.npz", "--output", "{job}/show", "--release", "{release}"], "output": "{job}/show"},
+    {"args": ["tools/build_streak_view.py", "--world", "{job}/worlds/world", "--stars", "{outputs}/stars-v12.npz", "--output", "{job}/streaks", "--release", "{release}"], "output": "{job}/streaks"},
+    {"args": ["tools/rehearse_stage.py", "--world", "{job}/worlds/world", "--detections", "{job}/images/{choice_noise}/detections.npz", "--output", "{job}/rehearsal", "--runs", "2", "--lost-run", "2", "--port", "8790", "--workers", "{workers}", "--", "--phone-deadline", "1500", "--streaks", "{job}/streaks", "--release", "{release}"], "output": "{job}/rehearsal"}
+   ],
+   "passes_when": "台上的世界符合條件，合格物體至少 50 個（301 不符合才依序用 302、303，看 worlds/world/designed-world.json；不看成績挑選），影像與展示檔案齊全，而且用模擬手機走完兩次（第 2 次中途失去手機）",
+   "return_limit_mb": 15, "returns": ["worlds/*/designed-world.json", "images/chain.json", "images/images-timing.json", "images/*/detections.npz", "show/*", "streaks/streaks.json", "rehearsal/rehearsal.json"]
+  },
+  {
+   "name": "geometry-reference",
+   "title": "用 Unreal 高解析度參考檢查感測器影像的小光點",
+   "issues": [67],
+   "after": ["smoke"],
+   "wait": "v2 之後再做（v2 不用 Unreal）。先要有一個 Unreal 感測器影像的 run；目前實驗室只有 v1 影像。做法在 03 第 2 節「影像幾何驗證」"
+  },
+  {
+   "name": "acceptance-3h",
+   "title": "T28、T29：同一情境重跑 3 小時驗收",
+   "issues": [45, 46],
+   "after": ["smoke"],
+   "wait": "v2 之後再做（v2 不用 Unreal）。T28 與 T29 的程式還沒做；做完後用選單選項 3，上次實測 4 小時 12 分、輸出 1.7 GB"
+  },
+  {
+   "name": "show-render",
+   "title": "用 Unreal 渲染展示世界（不屬於 v2，不是 V2-08 的驗收）",
+   "issues": [],
+   "after": ["acceptance-worlds", "acceptance-3h"],
+   "wait": "v2 之後再做：使用者決定 v2 不用 Unreal，V2-08 不等這一項。要做時先有最終驗收世界、T28、T29，並由使用者啟動"
+  },
+  {
+   "name": "gpu-compare",
+   "title": "驗收世界 101–103 用顯示卡重算，和 CPU 的答案比較（乾淨影像到評分）",
+   "issues": [49],
+   "after": ["smoke"],
+   "release": {"record": "tools/lab/releases/gpu-compare.json", "seeds": [101, 102, 103], "conditions": {"user": "使用者同意在 acceptance-worlds 與 show-world 都結束之後，用 101–103 比較顯示卡與 CPU；驗收的結論只看 CPU", "dev-worlds": "同一個版本在三個開發世界用顯示卡跑完，07 第 3 節達標，顯示卡的檢查全部通過"}, "checks": {"dev-worlds": "methods"}, "result": "world-103/compare.json"},
+   "estimate_min": [15, 40], "timeout_min": 120, "disk_gb": 3,
+   "steps": [
+    {"args": ["tools/compare_gpu_world.py", "--world", "outputs/lab-jobs/acceptance-worlds/world-101", "--cpu", "outputs/lab-jobs/acceptance-worlds/images-101", "--stars", "outputs/stars-v12.npz", "--output", "{job}/world-101", "--release", "{release}"]},
+    {"args": ["tools/compare_gpu_world.py", "--world", "outputs/lab-jobs/acceptance-worlds/world-102", "--cpu", "outputs/lab-jobs/acceptance-worlds/images-102", "--stars", "outputs/stars-v12.npz", "--output", "{job}/world-102", "--release", "{release}"]},
+    {"args": ["tools/compare_gpu_world.py", "--world", "outputs/lab-jobs/acceptance-worlds/world-103", "--cpu", "outputs/lab-jobs/acceptance-worlds/images-103", "--stars", "outputs/stars-v12.npz", "--output", "{job}/world-103", "--release", "{release}"]}
+   ],
+   "passes_when": "跑完只表示比較完整。看每個 world-*/compare.md：沒有雜訊時光點、軌道與 07 的每一列都要寫「相同」。不同就照實記錄，不影響 CPU 的驗收結論，也不可以拿這三個世界去改程式",
+   "returns": ["world-*/compare.md", "world-*/compare.json"]
+  }
+ ]
+}

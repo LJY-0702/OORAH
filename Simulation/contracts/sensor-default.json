@@ -1,0 +1,19 @@
+{
+  "schema": "bastion.sensor/1",
+  "aperture_m": null,
+  "exposure_s": null,
+  "zero_flux_photons_s_m2": 8.46e9,
+  "efficiency": 0.5,
+  "blur_sigma_px": 0.7,
+  "read_noise_e": 5.0,
+  "sky_mag_arcsec2": 22.5,
+  "noise": true,
+  "noise_seed": 0,
+  "bit_depth": 16,
+  "electrons_per_count": 1.0,
+  "pedestal_counts": 100,
+  "hand_over_px": [2.0, 4.0],
+  "star_limit_mag": null,
+  "min_target_electrons": 0.0,
+  "mesh_calibration": "mesh-calibration.json"
+}

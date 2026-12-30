@@ -1,0 +1,14 @@
+{
+  "schema": "bastion.stage-config/1",
+  "status": "provisional: the user fixes the values after the S24+ measurements (07 section 3)",
+  "phone_tolerance": {
+    "time_s": 1e-06,
+    "direction_arcsec": 0.001,
+    "sigma_relative": 1e-06,
+    "observer_position_m": 0.01,
+    "observer_velocity_m_s": 1e-05,
+    "candidate_chi2": 0.001,
+    "candidate_best_chi2": 10,
+    "candidate_sigma_ratio": 2
+  }
+}

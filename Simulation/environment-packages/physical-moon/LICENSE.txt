@@ -1,0 +1,5 @@
+Original BASTION sphere geometry; NASA Moon Fact Sheet reference values.
+https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+Mean radius 1737.4 km; mean geometric albedo 0.12 is a nominal material display choice, not a calibrated BRDF.
+JPL DE440s supplies geocentric position; no lunar terrain, texture, libration or ROLO implementation is included.
+No NASA endorsement.

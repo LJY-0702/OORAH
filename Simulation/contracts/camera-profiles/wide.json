@@ -1,0 +1,18 @@
+{
+  "profile": "wide",
+  "horizontal_fov_deg": 30,
+  "width": 1024,
+  "height": 1024,
+  "exposure_s": 0.0333,
+  "fps": 30,
+  "aperture_m": 0.05,
+  "source": "Field of view, resolution and fps: the existing BASTION wide camera (Simulation/scenarios/stargaze-gmat-50-10.json), project-validated. exposure_s (one frame period) and aperture_m: inference, recorded only; v1 renders with exposure_ev100.",
+  "labels": {
+    "horizontal_fov_deg": "project-validated",
+    "width": "project-validated",
+    "height": "project-validated",
+    "fps": "project-validated",
+    "exposure_s": "inference",
+    "aperture_m": "inference"
+  }
+}

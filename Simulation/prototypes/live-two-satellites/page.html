@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多顆衛星，一份星表</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#05070a}
+body{color:#eef2f7;font:20px/1.35 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;padding:10px;background:#0d1117;transform-origin:0 0;display:flex;flex-direction:column;gap:8px}
+.card{background:#161b22;border:2px solid #30363d;border-radius:10px;min-width:0;overflow:hidden}
+h2{font-size:24px;margin:0;line-height:34px;white-space:nowrap}
+.sub{color:#9aa7b4;font-size:17px;font-weight:400}
+header{height:56px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+h1{font-size:30px;margin:0}
+#mode{font-size:19px;font-weight:700;padding:3px 14px;border-radius:8px;background:#1a7f37}#mode.rec{background:#8b2a24}
+#sim{font-size:18px;font-weight:700;padding:3px 10px;border:2px solid #ffd33d;border-radius:8px;color:#ffd33d}#clockbox{font-size:19px;color:#9aa7b4}#clock{font-size:32px;font-weight:700;color:#eef2f7;font-variant-numeric:tabular-nums;margin-left:6px}
+#controls{margin-left:auto;display:flex;align-items:center;gap:6px}
+button{font:inherit;font-size:18px;background:#21262d;color:#eef2f7;border:2px solid #484f58;border-radius:8px;padding:3px 12px;cursor:pointer}button[aria-pressed=true]{background:#eef2f7;color:#0d1117}
+#controls input{width:96px}
+#kept{height:52px;display:flex;align-items:center;gap:16px;padding:0 14px}
+#kept b{font-size:22px;white-space:nowrap}#fleet{font-size:20px;font-weight:700;white-space:nowrap;color:#ffd33d}
+#line{position:relative;flex:1;height:34px;background:#21262d;border-radius:6px;overflow:hidden}
+#line div{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:18px;font-weight:700}
+#before{left:0;background:#4b3a6b}#live{background:#1a7f37}#livename{font-size:18px;font-weight:700;white-space:nowrap;color:#56d364}
+#steps{height:116px;display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:stretch}
+#steps .step{background:#161b22;border:3px solid #30363d;border-radius:10px;padding:4px 14px;white-space:nowrap;overflow:hidden;transition:background .25s,border-color .25s}
+#steps .arrow{align-self:center;text-align:center;font-size:30px;color:#6e7681}
+#steps small{display:block;color:#9aa7b4;font-size:19px}#steps b{display:block;font-size:31px;line-height:1.4}#steps span{display:block;font-size:18px;color:#c3ccd6}
+#steps .step.idle b{color:#6e7681}
+#steps .step.see{border-color:#ffd33d;background:#3a2f08}
+#steps .step.known{border-color:#56d364;background:#0f3319}
+#steps .step.new{border-color:#3fd0ff;background:#0b2d3d}
+#steps .step.bad{border-color:#ff5d55;background:#4a1210}
+#mid{height:524px;display:grid;grid-template-columns:624px 1fr 624px;gap:8px;position:relative}
+#mid .card{padding:2px 10px}
+.cam canvas{display:block;margin:0 auto;background:#000;border-radius:6px}
+.cam h2{display:flex;gap:12px;align-items:center}
+.where{font-size:18px;font-weight:700;padding:0 10px;border-radius:6px;background:#30363d;line-height:28px}.where.phone{background:#7d4e00}
+.seen{margin-left:auto;color:#ffd33d;font-size:24px}
+.cam.phone{border-color:#ff9f1c;border-width:4px}.cam.on{border-color:#ffd33d;box-shadow:inset 0 0 0 3px #ffd33d}
+#small{display:grid;gap:6px;align-content:center;justify-content:center;min-width:0}
+.mini{border:3px solid #30363d;border-radius:8px;background:#161b22;overflow:hidden}.mini div{font-size:16px;font-weight:700;line-height:22px;padding:0 6px;white-space:nowrap;display:flex;justify-content:space-between;gap:6px}.mini div span{color:#ffd33d}.mini canvas{display:block;background:#000}
+.mini.on{border-color:#ffd33d;box-shadow:0 0 12px 2px #ffd33d}.mini.on div{background:#5a4a08}
+.cap{font-size:16px;color:#9aa7b4;line-height:28px;white-space:nowrap}
+#globe{width:100%;height:450px;display:block;background:#000;border-radius:6px}
+#stage.many #low{grid-template-columns:860px 1fr 340px}#stage.many #tiles{grid-template-columns:repeat(5,1fr)}#stage.many #globe{height:232px}#stage.many #globecard .cap{display:none}#stage.many #count{font-size:15px}
+#banner{display:none;position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:3;padding:8px 24px;font-size:26px;font-weight:700;background:#9e6a03;border-radius:10px;white-space:nowrap;box-shadow:0 4px 16px #000a}
+#low{flex:1;display:grid;grid-template-columns:1040px 1fr;gap:8px;min-height:0}
+#low .card{padding:4px 10px}
+#tiles{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:114px;gap:6px;margin-top:2px}
+.tile{border:2px solid #30363d;border-radius:8px;padding:1px 8px;white-space:nowrap;overflow:hidden;background:#0d1117}
+.tile .top{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
+.tile .r{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.tile .d{font-size:15px;color:#9aa7b4;line-height:20px}.tile.bad .d.why{color:#ff8a84;font-weight:700}
+.tag{font-size:15px;padding:0 6px;border-radius:5px;color:#0d1117;background:#ffa657}.tag.sure{background:#56d364}.tag.fresh{background:#3fd0ff}.tag.bad{background:#ff5d55;color:#fff}
+.tile.hot{border-color:#ffd33d;box-shadow:0 0 0 2px #ffd33d}.tile.bad{border-color:#ff5d55;background:#3a100e}
+#acc{width:100%;height:232px;display:block}
+#final{display:none;position:absolute;inset:70px 40px 30px 40px;z-index:6;background:#161b22;border:4px solid #56d364;border-radius:16px;padding:18px 30px;box-shadow:0 10px 60px #000;flex-direction:column;gap:10px}#final.open{display:flex}
+#final h2{font-size:40px;line-height:50px}#final .sum{font-size:27px;font-weight:700}#finallist small{font-size:15px}#finallist{flex:0 1 auto;min-height:120px;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 24px;align-content:start}
+#final h3{font-size:24px;margin:6px 0 0}#finalacc{display:block;width:100%;flex:none;height:330px}#finallist div{font-size:19px;border-bottom:1px solid #30363d;white-space:nowrap;display:flex;justify-content:space-between;gap:10px}#finallist .bad{color:#ff8a84;font-weight:700}#final button{align-self:flex-end}
+#detail{display:none;position:absolute;inset:70px 40px 40px 40px;z-index:5;background:#161b22;border:3px solid #9aa7b4;border-radius:14px;padding:16px 24px;box-shadow:0 10px 50px #000}
+#detail.open{display:block}
+#pairs{width:100%;height:470px;display:block;background:#000;border-radius:6px}
+#cols{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:10px}
+#log{font-size:19px;margin:0;padding:0;list-style:none;height:300px;overflow:hidden}#log li.born{color:#56d364;font-weight:700}#log li.update{color:#79c0ff}#log li.bad{color:#ff8a84;font-weight:700}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:2px 6px;border-bottom:1px solid #30363d;text-align:right;font-size:18px}td:first-child{text-align:left}
+.note{color:#9aa7b4;font-size:17px;margin:6px 0}
+</style></head><body>
+<div id="stage">
+<header><h1>多顆衛星，一份星表</h1><span id="mode">現場計算</span><span id="sim">畫面是模擬的，不是實拍</span>
+<span id="clockbox">模擬時間<span id="clock">—</span></span><span id="controls"></span></header>
+
+<div id="kept" class="card"><span id="fleet"></span><b id="keptfor">星表還沒開始</b><div id="line"><div id="before"></div><div id="live"></div></div><span id="livename"></span></div>
+
+<div id="steps">
+<div class="step idle"><small>① 看到</small><b>等目標出現</b><span></span></div><div class="arrow">➜</div>
+<div class="step idle"><small>② 認得嗎？</small><b>—</b><span></span></div><div class="arrow">➜</div>
+<div class="step idle"><small>③ 軌道</small><b>—</b><span></span></div><div class="arrow">➜</div>
+<div class="step idle"><small>④ 範圍變小了嗎？</small><b>—</b><span></span></div></div>
+
+<div id="mid">
+<section class="card" id="globecard"><h2>衛星和星表裡的軌道</h2><canvas id="globe"></canvas><div class="cap"><b style="color:#56d364">綠</b>：確認（看過 4 次以上）　<b style="color:#ffa657">橘</b>：暫定　白方塊：衛星</div></section>
+<div id="small"></div>
+<div id="banner"></div></div>
+
+<div id="low">
+<section class="card"><h2>共用星表 <span class="sub" id="count"></span></h2><div id="tiles"></div></section>
+<section class="card"><h2>整份星表有多準 <span class="sub" id="accnote"></span></h2><canvas id="acc"></canvas></section></div>
+
+<div id="final"><h2 id="finaltitle"></h2><div class="sum" id="finalsum"></div><div id="finallist"></div><h3>整份星表有多準（整段） <span class="sub" id="finalaccnote"></span></h3><canvas id="finalacc"></canvas><button onclick="this.parentNode.classList.remove('open')">關閉，看最後的畫面</button></div>
+<div id="detail"><h2>詳細資料 <span class="sub">（按「詳細資料」或 Esc 關閉）</span></h2>
+<p class="note">哪幾次通過是同一個物體：一個點是一次通過（顏色＝哪一顆衛星看到的，空心＝事先準備的），同一條線是同一個物體，紅線＝配錯過（評分才知道）。最下面是還沒配上的。</p>
+<canvas id="pairs" width="1792" height="470"></canvas>
+<div id="cols"><div><h2>剛剛發生的事</h2><ul id="log"></ul></div><div><h2>每一步花多少時間 <span class="sub">中位數／最慢的 5%</span></h2><table id="times"></table><p class="note" id="behind"></p><p class="note" id="speed"></p>
+<p class="note">畫面是模擬器畫的；相機自己的位置和姿態假設完全準。只準備了有目標的畫面時，其他時間直接跳過（用模擬的正確位置決定跳到哪）；完整準備的畫面每一張都算。</p></div></div></div>
+</div>
+<script>
+"use strict";
+const RECORDING = /*RECORDING*/null;
+const $ = id => document.getElementById(id), R = 6378.137, SAT = k => k<10 ? "甲乙丙丁戊己庚辛壬癸"[k] : String(k+1);
+const onPhone = p => /手機|S24|phone/i.test(p||"");
+/* what the data says, nothing added: runs_on[k], and devices[k] (phone model) if the engine sends it */
+const placeName = k => {const p=S.runs[k]||"—", d=S.devices[k]; return d?`${p}（${d}）`:p};
+const satColour = k => ["#3fd0ff","#d2a8ff"][k] || `hsl(${(k*67)%360} 80% 68%)`;
+const fmtM = m => m==null ? "—" : m>=1000 ? (m/1000).toFixed(m>=10000?0:1)+" 公里" : Math.round(m)+" 公尺";
+const fmtT = s => {s=Math.max(0,Math.floor(s));return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s/60)%60).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const fmtH = s => fmtT(s).slice(0,5);
+const fmtD = s => `${Math.floor(s/3600)} 小時 ${String(Math.floor(s/60)%60).padStart(2,"0")} 分`;
+
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080); $("stage").style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener("resize",fit); fit();
+
+let S;
+function fresh(){return {t:0, meta:null, prep:0, prepared:null, table:null, sats:null, axis:null, places:[], acc:[], log:[], times:null,
+  wrong:null, bad:{}, live:{}, devices:[], start:0, hidden:0, hot:null, result:null, resultAt:0, watching:null, cams:[], runs:[], big:[0,1], saw:{}, end:null, finished:null, behind:null}}
+S = fresh();
+
+/* orbits known only from the prepared ideal measurements / orbits that used pictures */
+const median = v => {if(!v.length) return null; v=v.slice().sort((a,b)=>a-b); const m=v.length>>1; return v.length%2?v[m]:(v[m-1]+v[m])/2};
+function split(t){const g=ideal=>{const o=t.orbits.filter(x=>!!x.prepared===ideal), err=o.map(x=>x.error).filter(x=>x!=null); return {n:o.length, good:err.filter(x=>x<=100).length, error:median(err), r95:median(o.map(x=>x.r95))}};
+  const p=g(true), l=g(false); return {t:t.acc.t, pn:p.n, pgood:p.good, perror:p.error, ln:l.n, lgood:l.good, lerror:l.error, lr95:l.r95}}
+/* the two large panels: a satellite that sees a target now takes the panel whose satellite saw one longest ago */
+function follow(e){
+  const seeing=e.cameras.map((c,k)=>k).filter(k=>e.cameras[k]&&e.cameras[k].tracks.length); seeing.forEach(k=>S.saw[k]=e.t);
+  for(const k of seeing){ if(S.big.includes(k)) continue;
+    const free=[0,1].filter(i=>!seeing.includes(S.big[i])); if(!free.length) break;
+    free.sort((a,b)=>(S.saw[S.big[a]]??-1)-(S.saw[S.big[b]]??-1)); S.big[free[0]]=k }
+}
+/* ---------- events -> state (the same event format as server.py sends) ---------- */
+/* the steps the row may show: a pass joined late (to an orbit made after it was seen) does not replace what is on it, unless it was a wrong join */
+function rowSteps(steps,bad){return steps.filter(x=>!x.step.late||bad.includes(x))}
+function apply(e){
+  /* span: [first, last] second of the prepared pictures (absent in older recordings) */
+  if(e.type==="start"){S=fresh(); S.meta=e; S.prepared=e.prepared&&(e.prepared.passes>0||e.prepared.orbits>0)&&e.prepared.until>0?e.prepared:null; S.prep=S.prepared?S.prepared.until:0; S.devices=e.devices||[]; S.t=e.kept?e.kept.live_from:Math.max(S.prep,e.span?e.span[0]:0); S.runs=e.runs_on||[]; S.start=e.span?e.span[0]:0; S.end=e.span?e.span[1]:null; return}
+  if(e.type==="end") S.finished=e;
+  const steps=(e.said||[]).filter(x=>x.step);
+  if(e.table||e.type==="end") for(const key of ["live_updates","live_wrong","live_new"]) S.live[key]=e[key]??e.table?.[key]??null;
+  let badNow=steps.filter(x=>x.step.wrong===true); badNow.forEach(x=>S.bad[x.step.id]=(S.bad[x.step.id]||0)+1);
+  const flagged=steps.some(x=>"wrong" in x.step);
+  if(e.table){
+    const a=e.table.acc; if(a && (!S.acc.length || a.t>=S.acc[S.acc.length-1].t)) S.acc.push(split(e.table));
+    if(!S.table || e.table.version>S.table.version){
+      /* the score's count of wrong pairings went up: the update reported with this table is the wrong one (only if that is unambiguous) */
+      const w=e.table.log.wrong||0;
+      if(!flagged && S.wrong!=null && w>S.wrong){const up=steps.filter(x=>x.step.result==="update"); if(up.length===w-S.wrong){badNow=up; up.forEach(x=>S.bad[x.step.id]=(S.bad[x.step.id]||0)+1)} else S.hidden+=w-S.wrong}
+      S.wrong=w; S.table=e.table}
+  }
+  for(const x of e.said||[]) S.log.push({t:x.t, text:x.text+(badNow.includes(x)?"　✗ 配錯了（評分才知道）":""), kind:badNow.includes(x)?"bad":x.kind});
+  if(S.log.length>40) S.log=S.log.slice(-40);
+  if(e.times) S.times=e.times;
+  const row=rowSteps(steps,badNow);
+  if(row.length){const x=badNow[0]||row[row.length-1]; S.result={t:x.t, p:x.step, bad:badNow.includes(x)}; S.resultAt=performance.now(); S.watching=null; S.hot=x.step.id||null}
+  if(e.type==="skip"){S.t=e.t1; S.watching=null}
+  else if(e.t!=null) S.t=e.t;
+  if(e.type==="tick"){
+    follow(e);
+    if(S.runs.length<e.cameras.length) S.runs=e.cameras.map((c,k)=>S.runs[k]||"電腦"); S.sats=e.satellites; S.axis=e.axis; S.places=e.places; S.cams=e.cameras; S.behind=e.behind; S.speed=e.speed;
+    const seeing=e.cameras.map((c,k)=>k).filter(k=>e.cameras[k]&&e.cameras[k].tracks.length);
+    /* a new result stays on screen for a while even if a camera already sees the next target */
+    if(seeing.length && !row.length && performance.now()-S.resultAt>(RECORDING?0:6000)){S.watching={k:seeing, seconds:Math.max(...seeing.map(k=>Math.max(...e.cameras[k].tracks.map(t=>t.seconds)))), ids:seeing.flatMap(k=>(e.cameras[k].expected||[]).map(x=>x[0]))}; S.hot=null}
+  }
+}
+
+/* ---------- drawing ---------- */
+function banner(text){const b=$("banner"); b.style.display=text?"block":"none"; b.textContent=text||""}
+let shownResult=null, timers=[];
+function step(i,cls,big,small){const el=document.querySelectorAll("#steps .step")[i]; el.className="step "+cls; el.querySelector("b").textContent=big; el.querySelector("span").textContent=small||""}
+function drawSteps(animate){
+  const w=S.watching, r=S.result;
+  if(w){shownResult=null; timers.forEach(clearTimeout); step(0,"see",`衛星${w.k.map(k=>SAT(k)).join("、")} 看到移動的點`,`在星星之間移動，已連續看 ${w.seconds} 秒`);
+    step(1,"idle","看完這次再比對",w.ids.length?`星表預測：物體 ${w.ids.join("、")} 會在這裡`:"星表沒有預測這裡有物體"); step(2,"idle","—"); step(3,"idle","—"); return}
+  if(!r){step(0,"idle","等目標出現","相機一直拍，只有星星"); [1,2,3].forEach(i=>step(i,"idle","—")); return}
+  if(r===shownResult) return; shownResult=r; timers.forEach(clearTimeout);
+  const p=r.p, cells=[];
+  if(p.result==="born"){cells.push(["see",`湊齊 ${p.passes} 次了`,"之前不認得、先放著的"],["new",`是同一個新物體 ${p.id}`,`${p.passes} 次看到的方向合得起來`],["new","第一次算出軌道",`加進星表（找了 ${p.search.toFixed(1)} 秒）`],["new",`±${fmtM(p.after)}`,"位置不確定範圍；之後再看到會修正"])}
+  else{cells.push(["see",`衛星${SAT(p.camera)} 看到一次通過`,`看了 ${p.seconds} 秒（${fmtT(r.t)}）`]);
+    if(r.bad) cells.push(["bad",`✗ 配錯了！當成 ${p.id}`,"程式以為認得；事後用正確答案評分才知道"],["bad","軌道被錯的資料改到",`物體 ${p.id} 標成紅色`],["bad",`±${fmtM(p.before)} → ±${fmtM(p.after)}`,"程式自己估的，這次不能相信"]);
+    else if(p.result==="update"){const better=p.after<p.before*0.995; cells.push(["known",`認得：物體 ${p.id}`,`它的第 ${p.passes} 次通過`],["known","更新它的軌道","用這次看到的方向修正"],["known",`±${fmtM(p.before)} → ±${fmtM(p.after)}`,better?"程式估的範圍變小了":"程式估的範圍沒有變小"])}
+    else if(p.result==="ambiguous") cells.push(["new","像兩個物體，分不出來",""],["idle","都不更新","寧可不用"],["idle","—",""]);
+    else cells.push(["new","不認得，是新的？",`先放著（目前 ${p.waiting} 次在等）`],["idle","還算不出軌道","同一個物體看到 3 次才算"],["idle","還不知道",""])}
+  cells.forEach(([cls,big,small],i)=>{if(!animate||!i){step(i,cls,big,small);return} step(i,"idle","…"); timers.push(setTimeout(()=>step(i,cls,big,small),350*i))})
+}
+function drawKept(){
+  const m=S.meta, s0=S.start, s1=S.end, last=RECORDING?RECORDING.events[RECORDING.events.length-1].t:null;
+  const t0=S.prepared?0:s0, end=s1!=null?s1:(last?last+(last-t0)*0.25:Math.max(t0+6*3600,S.t*1.25)), pc=v=>(Math.max(0,Math.min(v,end)-t0)/(end-t0)*100)+"%", wpc=(a,b)=>(Math.max(0,b-a)/(end-t0)*100)+"%";
+  $("clock").textContent=m?fmtT(S.t):"—";
+  $("keptfor").textContent=!m?"星表還沒開始":s1!=null?`準備好的畫面 ${fmtH(s0)}–${fmtH(s1)}：跑到 ${fmtH(S.t)}（${Math.floor(Math.max(0,Math.min(1,(S.t-s0)/(s1-s0)))*100)}%）`:`跑到 ${fmtH(S.t)}（畫面準備到幾點：資料裡沒有）`;
+  const b=$("before"), l=$("live"), from=m&&m.kept?Math.max(t0,m.kept.live_from):Math.max(t0,S.prep);
+  $("livename").innerHTML=!m?"":(S.prepared?`<span style="color:#b794f6">紫 ${fmtH(t0)}–${fmtH(S.prep)}：事先算好（理想量測）</span>　`:"")+`綠：${fmtH(from)} 起看影像邊算`;
+  const share=(S.prep-t0)/(end-t0); b.style.display=S.prepared?"flex":"none"; b.style.width=wpc(t0,S.prep); l.style.left=pc(from); l.style.width=wpc(from,S.t);
+  b.textContent=S.prepared&&share*$("line").clientWidth>190?`${S.prepared.orbits} 個物體`:""; l.textContent=""
+}
+function drawFleet(){const n=S.runs.length, c={}; S.runs.forEach(p=>c[p]=(c[p]||0)+1); $("fleet").textContent=n?`觀測衛星 ${n} 顆：`+Object.entries(c).map(([p,v])=>`${p} ${v}`).join("、"):""}
+function showFinal(){
+  const e=S.finished, t=S.table; if(!e||!t){$("final").classList.remove("open"); return}
+  const done=e.pictures_ended!=null?e.pictures_ended:S.end&&e.t>=S.end-1;
+  $("finaltitle").textContent=done?"準備好的畫面跑完了：最後的星表":`${e.stopped?"停下來了":"跑完了"}（模擬到 ${fmtT(e.t)}${S.end?"，畫面還沒跑完":""}）：目前的星表`;
+  const a=split(t), has=!!S.prepared, before=has?S.prepared.passes:0, known=key=>S.live[key]??"未知";
+  const live=`看影像算的部分：看過 ${t.passes-before} 次通過・更新 ${known("live_updates")} 次（其中配錯 ${known("live_wrong")} 次，評分）・新增 ${known("live_new")} 個物體`;
+  $("finalsum").innerHTML=(has?`<div style="color:#b794f6">事先準備（理想量測，不是影像）：${before} 次通過、${S.prepared.orbits} 個物體</div>`:"")+`<div style="color:#56d364">${live}</div>`
+    +`<div>${t.orbits.length} 個物體有軌道：看過影像的 ${a.ln} 個（${a.lgood} 個實際誤差在 100 公尺內）${has?`、只靠事先量測的 ${a.pn} 個（${a.pgood} 個在 100 公尺內）`:""}</div>`;
+  const kind=o=>o.prepared?["只靠事先","#b794f6"]:o.chain.some(x=>x[2])?["事先＋影像","#79c0ff"]:["影像","#56d364"];
+  $("finallist").innerHTML=t.orbits.map(o=>{const [name,colour]=kind(o); return `<div class="${S.bad[o.id]?'bad':''}"><span>${S.bad[o.id]?'✗ ':''}物體 ${o.id}（${o.passes} 次）${has?` <small style="color:${colour}">${name}</small>`:""}</span><span>±${fmtM(o.r95)}・差 ${fmtM(o.error)}</span></div>`}).join("");
+  $("final").classList.add("open"); drawAcc($("finalacc"),$("finalaccnote"))
+}
+/* display only: subtract the background, raise the brightness, make every dot a little larger */
+const raw=document.createElement("canvas"), rg=raw.getContext("2d",{willReadFrequently:true});
+function brighten(im){
+  const W=im.width, H=im.height; raw.width=W; raw.height=H; rg.drawImage(im,0,0);
+  const d=rg.getImageData(0,0,W,H), px=d.data, n=W*H, hist=new Uint32Array(256); for(let i=0;i<n;i++) hist[px[4*i]]++;
+  let bg=0, c=0; while((c+=hist[bg])<n/2) bg++;
+  const lut=new Uint8Array(256); for(let v=bg+4;v<256;v++) lut[v]=Math.min(255,Math.round(255*Math.pow((v-bg-3)/60,0.4)));
+  const a=new Uint8Array(n), b=new Uint8Array(n); for(let i=0;i<n;i++) a[i]=lut[px[4*i]];
+  for(let y=0;y<H;y++) for(let x=0,i=y*W;x<W;x++,i++) b[i]=Math.max(a[i], x?a[i-1]*0.9:0, x<W-1?a[i+1]*0.9:0);
+  for(let y=0,i=0;y<H;y++) for(let x=0;x<W;x++,i++){const v=Math.max(b[i], y?b[i-W]*0.9:0, y<H-1?b[i+W]*0.9:0); px[4*i]=px[4*i+1]=px[4*i+2]=v}
+  rg.putImageData(d,0,0); return raw
+}
+function label(g,text,x,y,color){g.font="bold 24px 'Microsoft JhengHei',sans-serif"; const w=g.measureText(text).width; x=Math.max(4,Math.min(x,g.canvas.width-w-6)); y=Math.max(26,Math.min(y,g.canvas.height-8)); g.lineWidth=5; g.strokeStyle="#000"; g.strokeText(text,x,y); g.fillStyle=color; g.fillText(text,x,y)}
+let laid="", views=[], drawn=[];
+/* which satellites are large: those on the phone; with none on the phone, the first two (their label still says where they compute) */
+function layout(){
+  const runs=S.runs.length?S.runs:["—","—"], key=runs.join("|")+"|"+S.devices.join("|")+"|"+S.big.join(","); if(key===laid) return; laid=key;
+  const n=runs.length, phones=runs.map((p,k)=>onPhone(p)?k:-1).filter(k=>k>=0), big=n<=2?runs.map((p,k)=>k):phones.length?phones.slice(0,2):S.big.slice();
+  const many=n>2, mid=$("mid"), small=$("small"), globe=$("globecard");
+  document.querySelectorAll("#mid .cam, .mini").forEach(x=>x.remove()); views=[]; drawn=[];
+  $("stage").classList.toggle("many",many); small.style.display=many?"grid":"none";
+  const rest=runs.map((p,k)=>k).filter(k=>!big.includes(k)), H=524;
+  const fit_=W=>{let best={w:0,cols:1}; for(let cols=1;cols<=rest.length;cols++){const rows=Math.ceil(rest.length/cols), w=Math.floor(Math.min((W-6*(cols-1))/cols-6, ((H-6*(rows-1))/rows-28)*4/3)); if(w>best.w) best={w,cols}} return best};
+  const best=many?fit_(1900-big.length*(big.length>1?592:640)):null, gridW=many?best.cols*(best.w+6)+6*(best.cols-1):0;
+  const cw=!many?600:Math.min(596, Math.floor((1900-gridW-8*big.length)/big.length)-24), ch=Math.round(cw*3/4);
+  big.forEach((k,i)=>{const phone=onPhone(runs[k]), c=document.createElement("section"); c.className="card cam"+(phone?" phone":"");
+    c.innerHTML=`<h2>衛星${SAT(k)}<span class="where${phone?' phone':''}">在${placeName(k)}上計算${phone&&!S.devices[k]&&!/模擬/.test(runs[k])?'（型號、是否模擬：資料沒寫）':''}</span><span class="seen"></span></h2><canvas width="${cw}" height="${ch}"></canvas><div class="cap"></div>`;
+    mid.insertBefore(c,many?small:i?null:small); views[k]={card:c, cv:c.querySelector("canvas"), seen:c.querySelector(".seen"), cap:c.querySelector(".cap"), big:true}});
+  if(many){$("low").appendChild(globe); mid.style.gridTemplateColumns=big.map(()=>"minmax(0,1fr)").join(" ")+` ${gridW}px`;
+    small.style.gridTemplateColumns=`repeat(${best.cols},${best.w+6}px)`;
+    rest.forEach(k=>{const c=document.createElement("div"); c.className="mini"; c.innerHTML=`<div>衛星${SAT(k)}・${runs[k]}<span></span></div><canvas width="${best.w}" height="${Math.round(best.w*3/4)}"></canvas>`;
+      small.appendChild(c); views[k]={card:c, cv:c.querySelector("canvas"), seen:c.querySelector("span"), cap:null, big:false}})
+  }else{ mid.insertBefore(globe,views[1]?views[1].card:small); mid.style.gridTemplateColumns="624px 1fr 624px" }
+}
+function drawCamera(k){
+  const v=views[k]; if(!v) return; const c=S.cams[k], cv=v.cv, g=cv.getContext("2d");
+  const seeing=!!(c&&c.tracks.length); v.card.classList.toggle("on",seeing); v.seen.textContent=seeing?(v.big?"看到目標！":"看到！"):"";
+  if(v.cap) v.cap.textContent=c?`模擬畫面；亮度和星點放大只為了投影（計算用原圖）${c.stars?`　扣掉 ${c.stars} 顆恆星`:""}`:"";
+  const why=!c?"等影像":c.image?"":seeing?"看到目標（這顆不傳畫面）":c.stars?"（這顆不傳畫面）":"這一刻沒有畫面";
+  if(why){drawn[k]=null; g.clearRect(0,0,cv.width,cv.height); g.fillStyle="#9aa7b4"; g.font=(v.big?26:15)+"px 'Microsoft JhengHei',sans-serif"; g.textAlign="center"; g.fillText(why,cv.width/2,cv.height/2); g.textAlign="left"; return}
+  if(drawn[k]===c) return; drawn[k]=c;
+  const im=new Image(); im.onload=()=>{ if(drawn[k]!==c) return;
+    const s=cv.width/(S.meta?S.meta.size[0]:1280), z=v.big?1:0.45; g.clearRect(0,0,cv.width,cv.height); g.globalAlpha=seeing?1:0.7; g.drawImage(brighten(im),0,0,cv.width,cv.height); g.globalAlpha=1;
+    if(v.big){g.lineWidth=1.5; g.strokeStyle="#ffd33d"; for(const [x,y] of c.spots){g.beginPath(); g.arc(x*s,y*s,9,0,7); g.stroke()}}
+    for(const t of c.tracks){ if(!t.line.length) continue; const [x,y]=t.line[t.line.length-1].map(q=>q*s);
+      g.strokeStyle="#3fd0ff"; g.lineWidth=5*z+1; g.lineCap="round"; g.beginPath(); t.line.forEach(([a,b],i)=>i?g.lineTo(a*s,b*s):g.moveTo(a*s,b*s)); g.stroke();
+      g.strokeStyle="#ffd33d"; g.lineWidth=4*z+1; g.beginPath(); g.arc(x,y,24*z+2,0,7); g.stroke(); if(v.big) label(g,`目標（移動 ${t.seconds} 秒）`,x+30,y+34,"#ffd33d")}
+    g.strokeStyle="#56d364"; g.lineWidth=3*z+1; for(const [id,a,b] of c.expected||[]){const x=a*s,y=b*s,d=34*z+3; g.beginPath(); g.moveTo(x,y-d); g.lineTo(x+d,y); g.lineTo(x,y+d); g.lineTo(x-d,y); g.closePath(); g.stroke(); if(v.big) label(g,`星表預測：物體 ${id}`,x+30,y-28,"#56d364")}
+  };
+  im.src="data:image/jpeg;base64,"+c.image
+}
+const az=0.6, el=0.5;
+function view(p){const [x,y,z]=p, a=x*Math.cos(az)-y*Math.sin(az), b=x*Math.sin(az)+y*Math.cos(az); return [a, z*Math.cos(el)-b*Math.sin(el), b*Math.cos(el)+z*Math.sin(el)]}  // x right, y up, depth (+ = away)
+function line(g,pts,P,alpha,back){let prev=null; for(const p of pts){const q=P(p); if(prev){g.globalAlpha=(q[2]||prev[2])?back:alpha; g.beginPath(); g.moveTo(prev[0],prev[1]); g.lineTo(q[0],q[1]); g.stroke()} prev=q} g.globalAlpha=1}
+function drawGlobe(){
+  const cv=$("globe"); cv.width=cv.clientWidth; cv.height=cv.clientHeight; const g=cv.getContext("2d"), cx=cv.width/2, cy=cv.height/2, s=Math.min(cv.width,cv.height)/2/(R*1.3);
+  g.clearRect(0,0,cv.width,cv.height);
+  const P=p=>{const v=view(p); return [cx+v[0]*s, cy-v[1]*s, v[2]>0 && Math.hypot(v[0],v[1])<R]};
+  g.fillStyle="#12385f"; g.beginPath(); g.arc(cx,cy,R*s,0,7); g.fill();
+  g.strokeStyle="#2f6ca3"; g.lineWidth=1;
+  for(const lat of [-60,-30,0,30,60]) line(g,[...Array(73)].map((_,i)=>{const o=i*Math.PI/36,l=lat*Math.PI/180;return [R*Math.cos(l)*Math.cos(o),R*Math.cos(l)*Math.sin(o),R*Math.sin(l)]}),P,1,0);
+  for(let o=0;o<180;o+=30) line(g,[...Array(73)].map((_,i)=>{const a=i*Math.PI/36,l=o*Math.PI/180;return [R*Math.cos(a)*Math.cos(l),R*Math.cos(a)*Math.sin(l),R*Math.sin(a)]}),P,1,0);
+  const orbits=S.table?S.table.orbits:[], colour=o=>S.bad[o.id]?"#ff5d55":o.sure?"#56d364":"#ffa657";
+  const hot=orbits.findIndex(o=>o.id===S.hot);
+  orbits.forEach((o,i)=>{g.strokeStyle=colour(o); g.lineWidth=i===hot?5:1.5; line(g,o.ring,P,i===hot?1:hot<0?0.8:0.4,i===hot?0.35:0.12)});
+  orbits.forEach((o,i)=>{const [x,y,h]=P(S.places[i]||o.at); if(h) return; g.fillStyle=colour(o); g.beginPath(); g.arc(x,y,i===hot?10:5,0,7); g.fill(); if(i===hot) label(g,`物體 ${o.id}`,x+12,y-10,colour(o)); else {g.font="bold 18px sans-serif"; g.fillText(o.id,x+7,y-5)}});
+  (S.sats||[]).forEach((p,k)=>{const [x,y,h]=P(p); g.globalAlpha=h?0.4:1; const a=S.axis[k], q=P([p[0]+a[0]*2200,p[1]+a[1]*2200,p[2]+a[2]*2200]); g.strokeStyle="#fff"; g.fillStyle="#fff"; if(S.sats.length>2){g.fillRect(x-4,y-4,8,8); g.font="bold 15px 'Microsoft JhengHei',sans-serif"; g.fillText(SAT(k),x+5,y+13)} else {g.lineWidth=2.5; g.setLineDash([7,5]); g.beginPath(); g.moveTo(x,y); g.lineTo(q[0],q[1]); g.stroke(); g.setLineDash([]); g.fillRect(x-9,y-9,18,18); label(g,"衛星"+SAT(k),x+13,y+8,"#fff")} g.globalAlpha=1});
+}
+function drawTiles(){
+  const t=S.table, rows=t?t.orbits:[], now=S.t;
+  const last=o=>o.chain.length?o.chain[o.chain.length-1][0]:0;
+  const max=$("stage").classList.contains("many")?10:12, show=rows.length>max?rows.slice().sort((a,b)=>(b.id===S.hot)-(a.id===S.hot)||!!S.bad[b.id]-!!S.bad[a.id]||last(b)-last(a)).slice(0,max).sort((a,b)=>a.id-b.id):rows;
+  $("tiles").innerHTML = show.map(o=>{const bad=S.bad[o.id], tag=bad?'<span class="tag bad">✗配錯</span>':o.born>S.prep&&now-o.born<600?'<span class="tag fresh">新</span>':`<span class="tag ${o.sure?'sure':''}">${o.sure?'確認':'暫定'}</span>`;
+    return `<div class="tile${bad?' bad':''}${o.id===S.hot?' hot':''}"><div class="top"><span>物體 ${o.id}</span>${tag}</div><div class="r">±${fmtM(o.r95)}</div><div class="d${bad?' why':''}">看過 ${o.passes} 次${bad?'・配錯':o.prepared?'・事先':''}</div><div class="d">誤差 ${fmtM(o.error)}（評分）</div></div>`}).join("")
+    || '<div class="tile" style="grid-column:1/-1"><div class="d">還沒有軌道：同一個物體要看到 3 次通過</div></div>';
+  const wrong=S.wrong||0;
+  $("count").textContent = t ? `${rows.length} 個物體${rows.length>max?`（列最近 ${max} 個）`:""}・看過 ${t.passes} 次通過，${t.waiting.length} 次還沒配上・更新 ${t.log.updates} 次${wrong?`，其中配錯 ${wrong} 次（評分）`:""}${wrong?"（可能漏標）":""}` : ""
+}
+function drawAcc(cv=$("acc"), note=$("accnote")){
+  cv.width=cv.clientWidth; cv.height=cv.id==="acc"?232:330; const H=cv.height, g=cv.getContext("2d"), acc=S.acc; note.textContent=""; if(!acc.length) return;
+  const last=acc[acc.length-1], begin=acc[0].t, end=Math.max(S.end||begin+3600,last.t), has=!!S.prepared;
+  note.textContent=has?`看過影像的 ${last.ln} 個（${last.lgood} 個在 100 公尺內）・只靠事先量測的 ${last.pn} 個`:`現在 ${last.ln} 個有軌道，${last.lgood} 個實際誤差在 100 公尺內`;
+  const panel=(x0,w,series,lo,hi,stepv,lab,log)=>{const left=x0+(log?92:52), X=t=>left+(t-begin)/(end-begin)*(x0+w-left), Y=v=>H-24-(v-lo)/(hi-lo)*(H-108);
+    g.lineWidth=1; g.strokeStyle="#30363d"; g.fillStyle="#9aa7b4"; g.font="17px 'Microsoft JhengHei',sans-serif";
+    for(let k=lo;k<=hi+1e-9;k+=stepv){g.beginPath(); g.moveTo(left,Y(k)); g.lineTo(x0+w,Y(k)); g.stroke(); g.fillText(lab(k),x0,Y(k)+6)}
+    const every=[1800,3600,7200,14400,43200,86400].find(q=>q/(end-begin)*(x0+w-left)>=70)||86400; for(let v=Math.ceil(begin/every)*every;v<=end;v+=every) g.fillText(fmtH(v),Math.min(X(v)-22,x0+w-46),H-4);
+    series.forEach(([key,color,name,dash],i)=>{g.strokeStyle=color; g.fillStyle=color; g.lineWidth=4; g.setLineDash(dash||[]); g.beginPath(); let pen=false;
+      for(const a of acc){let v=a[key]; if(v==null){pen=false;continue} if(log) v=Math.min(hi,Math.max(lo,Math.log10(v))); pen?g.lineTo(X(a.t),Y(v)):g.moveTo(X(a.t),Y(v)); pen=true} g.stroke(); g.setLineDash([]);
+      /* a single point has no line: draw it */
+      const l=acc[acc.length-1][key]; if(l!=null){g.beginPath(); g.arc(X(acc[acc.length-1].t),Y(log?Math.min(hi,Math.max(lo,Math.log10(l))):l),4,0,7); g.fill()}
+      g.font="bold 17px 'Microsoft JhengHei',sans-serif"; g.fillText(name,x0+4,16+i*21)})};
+  const top=Math.ceil((Math.max(...acc.map(a=>Math.max(a.ln,a.pn)))+1)/4)*4, w1=Math.round(cv.width*0.45), P="#b794f6";
+  panel(0,w1,[["ln","#79c0ff","看過影像的物體（個）"],["lgood","#56d364","　其中誤差 100 公尺內（評分）"]].concat(has?[["pn",P,"只靠事先量測的（個）",[8,5]]]:[]),0,top,top/4,k=>k,false);
+  panel(w1+22,cv.width-w1-22,[["lr95","#ffa657","看過影像：自己估的 95% 範圍"],["lerror","#eef2f7","看過影像：實際誤差（評分）"]].concat(has?[["perror",P,"只靠事先：實際誤差（評分）",[8,5]]]:[]),0,3,1,k=>fmtM(10**k)+(k===3?"↑":""),true)
+}
+function drawPairs(){
+  if(!$("detail").classList.contains("open")) return;
+  const cv=$("pairs"), g=cv.getContext("2d"), t=S.table; g.clearRect(0,0,cv.width,cv.height); if(!t) return;
+  const now=S.t, span=Math.max(3600,Math.min(now,6*3600)), t0=now-span, X=v=>210+(v-t0)/span*(cv.width-235);
+  const rows=t.orbits.slice(-14), h=(cv.height-30)/(rows.length+1);
+  g.font="18px sans-serif"; g.strokeStyle="#30363d"; g.fillStyle="#9aa7b4";
+  for(let v=Math.ceil(t0/1800)*1800; v<=now; v+=1800){g.beginPath(); g.moveTo(X(v),0); g.lineTo(X(v),cv.height-24); g.stroke(); g.fillText(fmtH(v),X(v)-22,cv.height-6)}
+  const dot=(v,c,y,r,p)=>{if(v<t0) return; const col=satColour(c); g.fillStyle=p?"#000":col; g.beginPath(); g.arc(X(v),y,r,0,7); g.fill(); if(p){g.strokeStyle=col; g.lineWidth=3; g.stroke()}};
+  rows.forEach((o,i)=>{const y=h*(i+.5), c=S.bad[o.id]?"#ff5d55":o.sure?"#56d364":"#ffa657"; g.fillStyle=c; g.font="bold 19px sans-serif"; g.fillText(`物體 ${o.id}（${o.passes} 次）${S.bad[o.id]?" ✗":""}`,8,y+7);
+    const seen=o.chain.filter(x=>x[0]>=t0); if(seen.length){g.strokeStyle=c; g.lineWidth=4; g.beginPath(); g.moveTo(o.chain[0][0]<t0?210:X(seen[0][0]),y); g.lineTo(X(seen[seen.length-1][0]),y); g.stroke()} seen.forEach(x=>dot(x[0],x[1],y,8,x[2]))});
+  const y=h*(rows.length+.5); g.fillStyle="#9aa7b4"; g.font="bold 19px sans-serif"; g.fillText(`還沒配上（${t.waiting.length}）`,8,y+7); t.waiting.forEach(w=>dot(w.t,w.camera,y,6,w.prepared))
+}
+const fmtV=m=>m>=1000?(m/1000).toFixed(1)+" 秒":m.toFixed(m<10?1:0)+" 毫秒";
+function drawDetail(){
+  $("log").innerHTML=S.log.slice(-10).reverse().map(s=>`<li class="${s.kind}">${fmtT(s.t)}　${s.text}</li>`).join("");
+  const t=S.times||{}, names=[["render","畫出影像（真衛星不需要）"],["m1","M1 找光點"],["m2","M2 連成短軌跡"],["m3","M3 初步軌道"],["update","比對與更新星表"],["m4","找新物體（背景）"],["encode","壓成網頁圖（展示用）"]];
+  $("times").innerHTML=names.filter(n=>t[n[0]]).map(([k,n])=>`<tr><td>${n}</td><td>${fmtV(t[k][0])}／${fmtV(t[k][1])}</td></tr>`).join("");
+  $("behind").textContent=S.behind==null?"":`這一張的計算落後 ${S.behind.toFixed(1)} 秒`; drawPairs()
+}
+function render(animate){
+  layout(); drawFleet(); $("speed").textContent=S.speed==null?"":S.speed?`跑的時候設定：真實時間的 ${S.speed} 倍`:"全速";
+  drawKept(); drawSteps(animate); views.forEach((v,k)=>drawCamera(k)); drawGlobe(); drawTiles(); drawAcc(); drawDetail()
+}
+
+/* ---------- controls ---------- */
+function button(text,fn){const b=document.createElement("button");b.textContent=text;b.onclick=()=>{fn(b); b.blur()};$("controls").appendChild(b);return b}
+const toggleDetail=()=>{$("detail").classList.toggle("open"); drawDetail()};
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("detail").classList.remove("open")}});
+
+if(RECORDING){
+  const ev=RECORDING.events;
+  $("mode").textContent=RECORDING.test?"版面測試：畫面和數字都是假的":`錄影，不是現場（${RECORDING.recorded.slice(5,10)}${RECORDING.machine?` 在${RECORDING.machine}上`:""}算的）`; $("mode").className="rec";
+  /* start at the first sighting; waits of the computer are shortened, every result is held long enough to read */
+  const first=Math.max(0,ev.findIndex(e=>e.type==="tick"&&e.cameras.some(c=>c.tracks.length)));
+  const sees=e=>e&&e.type==="tick"&&e.cameras.some(c=>c.tracks.length);
+  const stay=n=>{const e=ev[n]; if((e.said||[]).some(x=>x.step)) return 6000; if(e.type==="wait") return ev[n-1].type==="wait"?0:1200; if(e.type==="skip") return 1500; if(e.type==="catalogue") return 100; return 900};
+  let i=0, playing=true, rate=1, due=0;
+  const note=e=>{ if(e.type==="wait") banner(`電腦正在找新物體（手上 ${e.pool} 次不認得的通過），時間暫停等它`);
+    else if(e.type==="skip"&&e.skipped>0) banner(`⏩ 跳過 ${Math.round(e.skipped/60)||1} 分鐘：所有相機都沒有目標`);
+    else banner(""); if(e.type!=="end") $("final").classList.remove("open")};
+  const seek=n=>{S=fresh(); shownResult=null; for(let k=0;k<=n;k++) apply(ev[k]); note(ev[n]);
+    /* the last thing that happened decides what the steps show */
+    if(sees(ev[n]) && !(ev[n].said||[]).some(x=>x.step)){S.resultAt=-1e9; apply(Object.assign({},ev[n],{said:[],table:null}))}
+    i=n+1; bar.value=n; due=performance.now()+stay(n)/rate; render(false); if(ev[n].type==="end") showFinal()};
+  const play=button("❚❚ 暫停",b=>{playing=!playing; b.textContent=playing?"❚❚ 暫停":"▶ 播放"; due=performance.now()+600});
+  const pause=()=>{if(playing) play.onclick()};
+  const nextSight=()=>{for(let n=i;n<ev.length;n++) if(sees(ev[n])&&!sees(ev[n-1])&&ev[n-1].type!=="tick"){seek(n);return} seek(ev.length-1)};
+  button("下一次看到 ⏭",()=>nextSight()); button("從頭",()=>seek(first));
+  const rates=[0.5,1,2,4].map(r=>button(r+"×",b=>{rate=r; rates.forEach(x=>x.setAttribute("aria-pressed",x===b))})); rates[1].setAttribute("aria-pressed",true);
+  const bar=document.createElement("input"); bar.type="range"; bar.min=first; bar.max=ev.length-1; $("controls").appendChild(bar);
+  bar.oninput=()=>seek(+bar.value);
+  button("詳細資料",toggleDetail);
+  addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault(); play.onclick()} else if(e.key==="ArrowRight") nextSight()});
+  const loop=now=>{ if(playing && i<ev.length && now>=due){const e=ev[i]; apply(e); note(e); render(true); if(e.type==="end") showFinal(); bar.value=i; due=now+stay(i)/rate; i++} requestAnimationFrame(loop)};
+  /* #at=<event number> or #end: open paused at that moment (to prepare a talk) */
+  const h=location.hash, at=h==="#end"?ev.length-1:h.startsWith("#at=")?+h.slice(4):null;
+  if(at==null) seek(first); else {seek(Math.min(ev.length-1,Math.max(0,at))); pause()}
+  requestAnimationFrame(loop)
+}else{
+  let n=0, paused=false, heldUntil=0;
+  const cmd=q=>fetch("/cmd?"+q);
+  button("❚❚ 暫停／▶ 繼續",()=>{paused=!paused;cmd("pause="+(paused?1:0))});
+  [[1,"即時"],[5,"5×"],[10,"10×"],[30,"30×"],[0,"全速"]].forEach(([v,name])=>button(name,()=>cmd("speed="+v)));
+  button("詳細資料",toggleDetail);
+  button("■ 停止",b=>{if(confirm("停止計算？停了要重新開始才會繼續。")){cmd("stop=1"); b.textContent="停止中…"}});
+  const take=e=>{apply(e);
+    if(e.type==="skip"&&e.skipped>0){banner(`⏩ 跳過 ${Math.round(e.skipped/60)||1} 分鐘：所有相機都沒有目標`); heldUntil=performance.now()+3000}
+    else if(e.type==="wait") banner(`電腦正在找新物體（手上 ${e.pool} 次不認得的通過），時間暫停等它 ${e.waited.toFixed(0)} 秒`);
+    else if(e.type==="end") banner("");
+    else if(e.type==="tick"&&performance.now()>heldUntil) banner("")};
+  render(false);
+  const poll=async()=>{try{const r=await (await fetch("/poll?n="+n)).json(); n=r.n; if(r.events.length){r.events.forEach(take); render(true); if(r.events.some(e=>e.type==="end")) showFinal()}}catch(e){banner("和本機程式斷線了")} setTimeout(poll,150)};
+  poll()
+}
+</script></body></html>

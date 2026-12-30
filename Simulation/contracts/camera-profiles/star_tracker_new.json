@@ -1,0 +1,52 @@
+{
+  "profile": "star_tracker_new",
+  "horizontal_fov_deg": 4.193,
+  "width": 1624,
+  "height": 1240,
+  "exposure_s": 0.02,
+  "fps": 10,
+  "aperture_m": 0.06,
+  "limiting_mag": 9,
+  "pixel_um": 4.5,
+  "central_sampling_arcsec": 9.3,
+  "frame_stack": {
+    "frames": 5,
+    "period_s": 0.02,
+    "note": "Five separate 20 ms frames are aligned for camera motion and added (od/stack.py). This is not one 100 ms exposure. Recorded runs in sensor mode refuse this profile, because they store one frame per measurement; the streak tools take the single frames."
+  },
+  "sensor": {
+    "efficiency": 3.2,
+    "blur_sigma_px": 0.7,
+    "read_noise_e": 60.0,
+    "bit_depth": 12,
+    "electrons_per_count": 3.2
+  },
+  "source": "Newer star tracker of Roa Vicens et al., Stargaze: SpaceX's Space Situational Awareness System, AMOS 2026 (article/Stargaze.pdf), section 2.1.1 and table 1: 4 deg horizontal, 9.3 arcsec per pixel, 2 megapixel global-shutter sensor with 4.5 um pixels, effective 60 mm (aperture area 2718 mm2), 20 ms per frame, batches of five frames, limiting magnitude above 9 for stars. For comparison only.",
+  "notes": [
+    "Field and sampling: on a flat pinhole image 4 deg at 9.3 arcsec needs 1549 px. Chosen: 1624 x 1240 px, a common 2 megapixel format with 4.5 um pixels, at exactly 9.3 arcsec, which is 4.19 deg. Both published numbers then hold after rounding.",
+    "fps is the rate of finished measurements and assumed equal to the older unit; the rate of the single frames is unpublished.",
+    "limiting_mag applies to stars after stacking; it is worse for moving targets.",
+    "frame_stack.period_s: the rate of the single frames is unpublished. Back to back, five frames of 20 ms fill one 10 Hz update exactly; there is no room for a longer period at that rate.",
+    "read_noise_e is a fitted effective value, not the read noise of the sensor. With it M1 finds half of the stars in the sum of five frames at V 9.0, the published limit (the paper says more than 9, so this is the cautious end). A sensor with a few electrons of noise would reach about V 11 in a single frame of this model; what limits the real camera is not published. Chosen from the limiting magnitude only.",
+    "efficiency, blur, bit depth and gain are those assumed for the older camera; none is published."
+  ],
+  "labels": {
+    "horizontal_fov_deg": "source-supported (4 deg); the digits after the point are an assumption, see notes",
+    "width": "assumption (2 megapixel is source-supported)",
+    "height": "assumption (2 megapixel is source-supported)",
+    "exposure_s": "source-supported (one frame)",
+    "fps": "assumption",
+    "aperture_m": "source-supported (effective)",
+    "limiting_mag": "source-supported (more than 9, stars)",
+    "pixel_um": "source-supported",
+    "central_sampling_arcsec": "source-supported",
+    "frame_stack": "source-supported (five frames, aligned and added); period_s is an assumption",
+    "efficiency": "assumption, same as star_tracker",
+    "blur_sigma_px": "assumption, same as star_tracker",
+    "read_noise_e": "fitted effective value (inference): stands for everything that limits the published magnitude",
+    "bit_depth": "assumption",
+    "electrons_per_count": "assumption",
+    "readout": "source-supported (global shutter)",
+    "distortion": "unpublished; assumed zero"
+  }
+}

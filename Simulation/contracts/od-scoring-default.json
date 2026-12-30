@@ -1,0 +1,22 @@
+{
+  "schema": "bastion.od-scoring/1",
+  "status": "final: fixed by the user on 2026-12-25 (07 section 3)",
+  "min_sightings": 3,
+  "limits": {
+    "pos_err_m": 100,
+    "vel_err_m_s": 0.1,
+    "sma_err_m": 100,
+    "ecc_err": 1e-5,
+    "inc_err_deg": 0.001,
+    "raan_err_deg": 0.001,
+    "arg_lat_err_deg": 0.001,
+    "pos_3h_err_m": 1000
+  },
+  "targets": {
+    "eligible": 50,
+    "found_rate": 1.0,
+    "pair_precision": 0.95,
+    "orbit_pass": 0.85,
+    "parameter_pass": 0.85
+  }
+}

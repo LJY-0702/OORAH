@@ -1,0 +1,15 @@
+{
+  "scenario_id": "scale-50x30000",
+  "seed": 3,
+  "epoch_utc": "2026-10-12T00:00:00Z",
+  "duration_s": 60,
+  "fps": 30,
+  "force_model": "point_mass",
+  "camera_profile": "wide",
+  "target_model": "nasa-landsat7",
+  "observers": {"count": 50, "source": "stargaze-gmat-50-10.json"},
+  "targets": [
+    {"family": "leo_mixed",  "count": 24000},
+    {"family": "encounter",  "count": 6000, "encounter_window_s": [5, 55]}
+  ]
+}
