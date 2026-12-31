@@ -1,0 +1,57 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "cases": [
+    {
+      "case": "negative_intensity",
+      "exit_code": 2,
+      "native": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 1,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "invalid_scenario",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p3-invalid-light-inputs/negative_intensity/queue/000000.json#/render_profile/earthshine_lights",
+            "message": "Invalid light rotation or intensity"
+          }
+        ]
+      }
+    },
+    {
+      "case": "too_many_samples",
+      "exit_code": 2,
+      "native": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 1,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "invalid_scenario",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p3-invalid-light-inputs/too_many_samples/queue/000000.json#/render_profile/earthshine_lights",
+            "message": "Expected at most 64 finite-disk light samples"
+          }
+        ]
+      }
+    },
+    {
+      "case": "invalid_toe",
+      "exit_code": 2,
+      "native": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 1,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "invalid_scenario",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p3-invalid-light-inputs/invalid_toe/queue/000000.json#/render_profile",
+            "message": "Invalid finite exposure/light/radius value"
+          }
+        ]
+      }
+    }
+  ]
+}

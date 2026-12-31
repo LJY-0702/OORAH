@@ -1,0 +1,658 @@
+{
+ "conditions": [
+  {
+   "camera": "star_tracker",
+   "focal_px": 4209.439656356247,
+   "pixel_arcsec": 49.000537621589814,
+   "exposure_s": 0.01,
+   "period_s": 0.1,
+   "spot_width_px": 1.7830409608778712,
+   "elongated_px": 1.7830409608778712,
+   "line_px": 3.5660819217557425,
+   "rate_deg_s": {
+    "elongated": 2.427,
+    "line": 4.854
+   },
+   "ranges_km": [
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    4000
+   ],
+   "rows": [
+    {
+     "exposure": "one frame",
+     "seconds": 0.01,
+     "range_km": {
+      "1": {
+       "elongated": 23.6,
+       "line": 11.8
+      },
+      "5": {
+       "elongated": 118.0,
+       "line": 59.0
+      },
+      "10": {
+       "elongated": 236.1,
+       "line": 118.0
+      },
+      "15": {
+       "elongated": 354.1,
+       "line": 177.1
+      }
+     },
+     "length_px": {
+      "1": [
+       0.842,
+       0.421,
+       0.21,
+       0.084,
+       0.042,
+       0.021,
+       0.011
+      ],
+      "5": [
+       4.209,
+       2.105,
+       1.052,
+       0.421,
+       0.21,
+       0.105,
+       0.053
+      ],
+      "10": [
+       8.419,
+       4.209,
+       2.105,
+       0.842,
+       0.421,
+       0.21,
+       0.105
+      ],
+      "15": [
+       12.628,
+       6.314,
+       3.157,
+       1.263,
+       0.631,
+       0.316,
+       0.158
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "camera": "star_tracker_new",
+   "focal_px": 22181.448866326748,
+   "pixel_arcsec": 9.29897805549678,
+   "exposure_s": 0.02,
+   "period_s": 0.1,
+   "spot_width_px": 1.7830409608778712,
+   "elongated_px": 1.7830409608778712,
+   "line_px": 3.5660819217557425,
+   "rate_deg_s": {
+    "elongated": 0.23,
+    "line": 0.461
+   },
+   "ranges_km": [
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    4000
+   ],
+   "rows": [
+    {
+     "exposure": "one frame",
+     "seconds": 0.02,
+     "range_km": {
+      "1": {
+       "elongated": 248.8,
+       "line": 124.4
+      },
+      "5": {
+       "elongated": 1244.0,
+       "line": 622.0
+      },
+      "10": {
+       "elongated": 2488.0,
+       "line": 1244.0
+      },
+      "15": {
+       "elongated": 3732.1,
+       "line": 1866.0
+      }
+     },
+     "length_px": {
+      "1": [
+       8.873,
+       4.436,
+       2.218,
+       0.887,
+       0.444,
+       0.222,
+       0.111
+      ],
+      "5": [
+       44.363,
+       22.181,
+       11.091,
+       4.436,
+       2.218,
+       1.109,
+       0.555
+      ],
+      "10": [
+       88.726,
+       44.363,
+       22.181,
+       8.873,
+       4.436,
+       2.218,
+       1.109
+      ],
+      "15": [
+       133.089,
+       66.544,
+       33.272,
+       13.309,
+       6.654,
+       3.327,
+       1.664
+      ]
+     }
+    },
+    {
+     "exposure": "sum of 5 frames",
+     "seconds": 0.1,
+     "range_km": {
+      "1": {
+       "elongated": 1244.0,
+       "line": 622.0
+      },
+      "5": {
+       "elongated": 6220.1,
+       "line": 3110.1
+      },
+      "10": {
+       "elongated": 12440.2,
+       "line": 6220.1
+      },
+      "15": {
+       "elongated": 18660.4,
+       "line": 9330.2
+      }
+     },
+     "length_px": {
+      "1": [
+       44.363,
+       22.181,
+       11.091,
+       4.436,
+       2.218,
+       1.109,
+       0.555
+      ],
+      "5": [
+       221.814,
+       110.907,
+       55.454,
+       22.181,
+       11.091,
+       5.545,
+       2.773
+      ],
+      "10": [
+       443.629,
+       221.814,
+       110.907,
+       44.363,
+       22.181,
+       11.091,
+       5.545
+      ],
+      "15": [
+       665.443,
+       332.722,
+       166.361,
+       66.544,
+       33.272,
+       16.636,
+       8.318
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "worlds": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "sightings": 855399
+ },
+ "occurrence": {
+  "star_tracker": {
+   "one frame, against the turning camera": {
+    "sightings": 855315,
+    "median_px": 0.124,
+    "p95_px": 0.384,
+    "max_px": 12.91,
+    "point_pct": 99.98,
+    "elongated_pct": 0.02,
+    "line_pct": 0.0,
+    "point_found_pct": 99.93,
+    "elongated_found_pct": 0.02,
+    "line_found_pct": 0.0,
+    "at_least_1_px_pct": 0.28,
+    "at_least_2_px_pct": 0.02,
+    "in_field": false
+   },
+   "one frame, against the stars": {
+    "sightings": 855315,
+    "median_px": 0.116,
+    "p95_px": 0.379,
+    "max_px": 12.91,
+    "point_pct": 99.98,
+    "elongated_pct": 0.02,
+    "line_pct": 0.0,
+    "point_found_pct": 99.93,
+    "elongated_found_pct": 0.02,
+    "line_found_pct": 0.0,
+    "at_least_1_px_pct": 0.27,
+    "at_least_2_px_pct": 0.02,
+    "in_field": false
+   },
+   "planner: at least 1 px per seed": {
+    "1": 0.36,
+    "2": 0.38,
+    "3": 0.1
+   },
+   "one frame every period, added up": {
+    "period_s": 0.1,
+    "step_median_px": 1.15,
+    "gap_visible_pct": 22.84,
+    "pieces_with_length_pct": 0.02,
+    "smooth_line_pct": 77.16
+   }
+  },
+  "star_tracker_new": {
+   "one frame, against the turning camera": {
+    "sightings": 855315,
+    "median_px": 1.305,
+    "p95_px": 4.046,
+    "max_px": 136.08,
+    "point_pct": 67.69,
+    "elongated_pct": 25.15,
+    "line_pct": 7.16,
+    "point_found_pct": 67.69,
+    "elongated_found_pct": 25.15,
+    "line_found_pct": 7.13,
+    "at_least_1_px_pct": 64.77,
+    "at_least_2_px_pct": 26.1,
+    "in_field": false
+   },
+   "one frame, against the stars": {
+    "sightings": 855315,
+    "median_px": 1.225,
+    "p95_px": 3.995,
+    "max_px": 136.09,
+    "point_pct": 69.17,
+    "elongated_pct": 23.89,
+    "line_pct": 6.94,
+    "point_found_pct": 69.17,
+    "elongated_found_pct": 23.89,
+    "line_found_pct": 6.91,
+    "at_least_1_px_pct": 59.23,
+    "at_least_2_px_pct": 25.13,
+    "in_field": false
+   },
+   "one frame, in the field of this camera": {
+    "sightings": 47627,
+    "median_px": 1.338,
+    "p95_px": 4.521,
+    "max_px": 121.72,
+    "point_pct": 64.21,
+    "elongated_pct": 27.37,
+    "line_pct": 8.42,
+    "point_found_pct": 64.21,
+    "elongated_found_pct": 27.37,
+    "line_found_pct": 8.4,
+    "at_least_1_px_pct": 63.25,
+    "at_least_2_px_pct": 29.03,
+    "in_field": true
+   },
+   "sum of 5 frames": {
+    "sightings": 855315,
+    "median_px": 6.069,
+    "p95_px": 19.775,
+    "max_px": 666.56,
+    "point_pct": 10.38,
+    "elongated_pct": 18.23,
+    "line_pct": 71.39,
+    "point_found_pct": 10.38,
+    "elongated_found_pct": 18.23,
+    "line_found_pct": 70.82,
+    "at_least_1_px_pct": 95.72,
+    "at_least_2_px_pct": 87.18,
+    "in_field": false
+   },
+   "planner: at least 1 px per seed": {
+    "1": 56.96,
+    "2": 58.27,
+    "3": 62.18
+   },
+   "one frame every period, added up": {
+    "period_s": 0.1,
+    "step_median_px": 6.07,
+    "gap_visible_pct": 84.72,
+    "pieces_with_length_pct": 30.83,
+    "smooth_line_pct": 15.28
+   }
+  }
+ },
+ "curvature": {
+  "star_tracker": {
+   "passes": 1465,
+   "median_seconds": 45.3,
+   "visible_from_px": 1.78,
+   "windows": [
+    {
+     "seconds": 1,
+     "frame": "turning camera",
+     "passes": 1464,
+     "median_px": 0.005,
+     "p95_px": 0.021,
+     "median_path_px": 17.4,
+     "bow_share_of_path_pct": [
+      0.027,
+      0.047
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 1,
+     "frame": "fixed to the stars",
+     "passes": 1464,
+     "median_px": 0.0,
+     "p95_px": 0.0,
+     "median_path_px": 16.7,
+     "bow_share_of_path_pct": [
+      0.002,
+      0.005
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 5,
+     "frame": "turning camera",
+     "passes": 1401,
+     "median_px": 0.124,
+     "p95_px": 0.474,
+     "median_path_px": 85.2,
+     "bow_share_of_path_pct": [
+      0.132,
+      0.233
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 5,
+     "frame": "fixed to the stars",
+     "passes": 1401,
+     "median_px": 0.007,
+     "p95_px": 0.011,
+     "median_path_px": 82.6,
+     "bow_share_of_path_pct": [
+      0.008,
+      0.026
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 10,
+     "frame": "turning camera",
+     "passes": 1340,
+     "median_px": 0.486,
+     "p95_px": 1.732,
+     "median_path_px": 168.4,
+     "bow_share_of_path_pct": [
+      0.262,
+      0.464
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 4.7
+    },
+    {
+     "seconds": 10,
+     "frame": "fixed to the stars",
+     "passes": 1340,
+     "median_px": 0.026,
+     "p95_px": 0.043,
+     "median_path_px": 163.8,
+     "bow_share_of_path_pct": [
+      0.016,
+      0.052
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 30,
+     "frame": "turning camera",
+     "passes": 996,
+     "median_px": 3.764,
+     "p95_px": 9.584,
+     "median_path_px": 460.0,
+     "bow_share_of_path_pct": [
+      0.769,
+      1.384
+     ],
+     "bow_above_2_pct_of_path_pct": 1.7,
+     "visible_pct": 77.4
+    },
+    {
+     "seconds": 30,
+     "frame": "fixed to the stars",
+     "passes": 996,
+     "median_px": 0.242,
+     "p95_px": 0.378,
+     "median_path_px": 445.6,
+     "bow_share_of_path_pct": [
+      0.055,
+      0.173
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": "whole pass",
+     "frame": "turning camera",
+     "passes": 1465,
+     "median_px": 11.133,
+     "p95_px": 40.752,
+     "median_path_px": 1062.5,
+     "bow_share_of_path_pct": [
+      1.111,
+      3.397
+     ],
+     "bow_above_2_pct_of_path_pct": 19.0,
+     "visible_pct": 83.4
+    },
+    {
+     "seconds": "whole pass",
+     "frame": "fixed to the stars",
+     "passes": 1465,
+     "median_px": 0.53,
+     "p95_px": 5.092,
+     "median_path_px": 1001.8,
+     "bow_share_of_path_pct": [
+      0.064,
+      0.585
+     ],
+     "bow_above_2_pct_of_path_pct": 0.8,
+     "visible_pct": 20.6
+    }
+   ]
+  },
+  "star_tracker_new": {
+   "passes": 314,
+   "median_seconds": 10.9,
+   "visible_from_px": 1.78,
+   "windows": [
+    {
+     "seconds": 1,
+     "frame": "turning camera",
+     "passes": 314,
+     "median_px": 0.03,
+     "p95_px": 0.11,
+     "median_path_px": 105.8,
+     "bow_share_of_path_pct": [
+      0.026,
+      0.044
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 1,
+     "frame": "fixed to the stars",
+     "passes": 314,
+     "median_px": 0.001,
+     "p95_px": 0.002,
+     "median_path_px": 102.6,
+     "bow_share_of_path_pct": [
+      0.001,
+      0.005
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 5,
+     "frame": "turning camera",
+     "passes": 261,
+     "median_px": 0.674,
+     "p95_px": 1.887,
+     "median_path_px": 498.4,
+     "bow_share_of_path_pct": [
+      0.129,
+      0.207
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 8.0
+    },
+    {
+     "seconds": 5,
+     "frame": "fixed to the stars",
+     "passes": 261,
+     "median_px": 0.038,
+     "p95_px": 0.054,
+     "median_path_px": 485.3,
+     "bow_share_of_path_pct": [
+      0.008,
+      0.025
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 10,
+     "frame": "turning camera",
+     "passes": 176,
+     "median_px": 2.005,
+     "p95_px": 4.473,
+     "median_path_px": 775.7,
+     "bow_share_of_path_pct": [
+      0.25,
+      0.402
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 56.2
+    },
+    {
+     "seconds": 10,
+     "frame": "fixed to the stars",
+     "passes": 176,
+     "median_px": 0.159,
+     "p95_px": 0.218,
+     "median_path_px": 760.2,
+     "bow_share_of_path_pct": [
+      0.022,
+      0.058
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": 30,
+     "frame": "turning camera",
+     "passes": 28,
+     "median_px": 3.642,
+     "p95_px": 12.126,
+     "median_path_px": 985.7,
+     "bow_share_of_path_pct": [
+      0.385,
+      0.881
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 75.0
+    },
+    {
+     "seconds": 30,
+     "frame": "fixed to the stars",
+     "passes": 28,
+     "median_px": 1.075,
+     "p95_px": 1.715,
+     "median_path_px": 840.6,
+     "bow_share_of_path_pct": [
+      0.124,
+      0.229
+     ],
+     "bow_above_2_pct_of_path_pct": 0.0,
+     "visible_pct": 0.0
+    },
+    {
+     "seconds": "whole pass",
+     "frame": "turning camera",
+     "passes": 314,
+     "median_px": 3.814,
+     "p95_px": 12.928,
+     "median_path_px": 1574.5,
+     "bow_share_of_path_pct": [
+      0.27,
+      0.844
+     ],
+     "bow_above_2_pct_of_path_pct": 0.3,
+     "visible_pct": 74.2
+    },
+    {
+     "seconds": "whole pass",
+     "frame": "fixed to the stars",
+     "passes": 314,
+     "median_px": 0.171,
+     "p95_px": 1.758,
+     "median_path_px": 1510.6,
+     "bow_share_of_path_pct": [
+      0.014,
+      0.166
+     ],
+     "bow_above_2_pct_of_path_pct": 0.3,
+     "visible_pct": 5.1
+    }
+   ]
+  }
+ }
+}

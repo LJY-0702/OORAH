@@ -1,0 +1,87 @@
+name: Phone app
+
+# Builds the APK (artifact `bastion-phone-protocol-<N>`) and tries it on an Android emulator. Not one of the required checks: it does not run at all
+# when neither the app, the C++ core nor the laptop's half of the link changed.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['Simulation/phone/**', 'Simulation/od/cpp/**', '.github/workflows/phone-app.yml', 'Simulation/stage/phone.py', 'Simulation/stage/phone_data.py',
+            'Simulation/tools/make_phone_images.py', 'Simulation/tools/run_phone_test.py']      # the laptop's half of the link
+  # the APK of main is the one to install; artifacts end after 90 days, then start this by hand
+  push:
+    branches: [main]
+    paths: ['Simulation/phone/**', 'Simulation/od/cpp/**', '.github/workflows/phone-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  phone-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ANDROID_AVD_HOME: /home/runner/.android/avd      # else avdmanager and the emulator look in different places
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the APK
+        id: apk
+        env:
+          PHONE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash Simulation/phone/build_apk.sh "$RUNNER_TEMP/apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: ${{ runner.temp }}/apk/${{ steps.apk.outputs.name }}.apk
+          if-no-files-found: error
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install verification packages
+        run: python -m pip install -r Simulation/requirements-ci.txt
+      - name: Start an emulator
+        timeout-minutes: 8
+        # Uses only what the licences already accepted in the runner image cover: sdkmanager gets no input, so it cannot accept another one.
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          bin="$ANDROID_HOME/cmdline-tools/latest/bin"; image='system-images;android-34;default;x86_64'
+          "$bin/sdkmanager" --install emulator platform-tools "$image" < /dev/null | tail -3
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$bin/avdmanager" create avd -n phone -k "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb="$ANDROID_HOME/platform-tools/adb"
+          timeout 300 "$adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' ||
+            { tail -40 "$RUNNER_TEMP/emulator.log"; "$adb" devices; exit 1; }
+      - name: Install and test the app
+        timeout-minutes: 10
+        run: |
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$adb" install "$RUNNER_TEMP/apk/${{ steps.apk.outputs.name }}.apk"
+          "$adb" shell am start -W -n org.bastion.phone/.MainActivity
+          sleep 3
+          python -B Simulation/tools/run_phone_test.py --adb "$adb" --minutes 1 --unplug "sleep 1; $adb kill-server" --output "$RUNNER_TEMP/test"
+          # above: protocol 3 with images; here: protocol 2 with spots
+          python -B Simulation/tools/run_phone_test.py --adb "$adb" --spots --tests same --output "$RUNNER_TEMP/test-spots"
+          # in the background and back again
+          "$adb" shell input keyevent KEYCODE_HOME && sleep 10 && "$adb" shell am start -W -n org.bastion.phone/.MainActivity
+          python -B Simulation/tools/run_phone_test.py --adb "$adb" --tests same --output "$RUNNER_TEMP/test-after-home"
+      - name: What the app said
+        if: always()
+        timeout-minutes: 1
+        run: |
+          adb="timeout 15 $ANDROID_HOME/platform-tools/adb"
+          cat "$RUNNER_TEMP/test/result.json" || true
+          tail -5 "$RUNNER_TEMP/test/temperature.csv" || true
+          $adb exec-out screencap -p > "$RUNNER_TEMP/screen.png" || true
+          $adb logcat -d -s AndroidRuntime:E DEBUG:F | tail -40 || true
+          tail -5 "$RUNNER_TEMP/emulator.log" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-screen
+          path: |
+            ${{ runner.temp }}/screen.png
+            ${{ runner.temp }}/test/result.json
+            ${{ runner.temp }}/test/temperature.csv

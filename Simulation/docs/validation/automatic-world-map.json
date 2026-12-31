@@ -1,0 +1,9 @@
+{
+  "evidence_kind": "project-validated",
+  "passed": true,
+  "source_samples": 1002,
+  "preserved_samples": 1002,
+  "chunks": 17,
+  "llm_required": false,
+  "scope": "chunked map artifact/data checks; repeated-state fixture, no browser visual validation"
+}

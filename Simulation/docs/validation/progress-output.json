@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "platform": "win32",
+  "checks": {
+    "format": {
+      "status": "PASS",
+      "detail": "渲染 25.0% [#####---------------] 已用 0:00:10 剩餘約 0:00:30"
+    },
+    "redirected": {
+      "status": "PASS",
+      "detail": "100 updates -> {'第一階段': 11, '第二階段': 11} lines, error whole"
+    },
+    "only_menu_child": {
+      "status": "PASS",
+      "detail": "direct child: 24 marked lines; grandchild: 0"
+    },
+    "one_function": {
+      "status": "PASS",
+      "detail": "13 samples of progress found, 7 of results left alone; 21 tools use provenance.progress; still to convert: none"
+    },
+    "bug_report": {
+      "status": "PASS",
+      "detail": "10 progress lines left out, messages kept, in cp950 and UTF-8"
+    },
+    "python_console": {
+      "status": "PASS",
+      "detail": "rows per stage: {'tool.py': {'第一階段': 1, '第二階段': 1}, 'two_bars.py': {'第一階段': 1, '第二階段': 1}}, window 120 columns"
+    },
+    "menu_console": {
+      "status": "PASS",
+      "detail": "powershell 5.1.26100.7462, pwsh 7.7.1: 1 row and 1 log line per stage, exit codes 0/3/1 kept, red only on failure"
+    },
+    "menu_git": {
+      "status": "PASS",
+      "detail": "switch and push: 0 red; push refused, fetch fails, switch fails: 1 red message each"
+    },
+    "setup": {
+      "status": "PASS",
+      "detail": "install, update: 0 red; clone, setup-git, winget, login, fetch, switch fail: 1 red message each; gh auth login has the console"
+    }
+  }
+}

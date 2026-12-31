@@ -1,0 +1,9 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "last completed native captures; produced-to-captured includes astronomy, scene serialization and renderer; inter-capture gap includes GMAT, scheduling and event persistence",
+  "samples": 298,
+  "produced_to_captured_mean_s": 0.32212507550331865,
+  "produced_to_captured_median_s": 0.2940693000018655,
+  "between_capture_mean_s": 0.1921999228956834,
+  "between_capture_median_s": 0.15784960000019055
+}

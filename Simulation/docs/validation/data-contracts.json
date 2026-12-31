@@ -1,0 +1,184 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "scope": "contract structure and numerical consistency, not dynamics/rendering accuracy",
+  "valid_documents": [
+    {
+      "file": "Simulation\\contracts\\examples\\observation-occluded.json",
+      "contract": "bastion.observation"
+    },
+    {
+      "file": "Simulation\\contracts\\examples\\observation-visible.json",
+      "contract": "bastion.observation"
+    },
+    {
+      "file": "Simulation\\contracts\\examples\\run.json",
+      "contract": "bastion.run"
+    },
+    {
+      "file": "Simulation\\contracts\\examples\\scenario.json",
+      "contract": "bastion.scenario"
+    },
+    {
+      "file": "Simulation\\contracts\\examples\\worldstate.json",
+      "contract": "bastion.worldstate"
+    },
+    {
+      "file": "Simulation\\model-packages\\contract-cube\\model.json",
+      "contract": "bastion.model"
+    }
+  ],
+  "rejected_cases": [
+    {
+      "case": "negative_mass",
+      "error": {
+        "code": "contract_invalid",
+        "location": "negative_mass#/mass_kg",
+        "cause": "data.mass_kg must be bigger than 0",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "nonpositive_inertia",
+      "error": {
+        "code": "contract_invalid",
+        "location": "nonpositive_inertia#/inertia_kg_m2",
+        "cause": "Inertia must be positive definite",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "nonunit_quaternion",
+      "error": {
+        "code": "contract_invalid",
+        "location": "nonunit_quaternion#/objects/0/state/quaternion_body_to_world_xyzw",
+        "cause": "Expected unit Hamilton xyzw quaternion; no automatic normalization",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "nonfinite_velocity",
+      "error": {
+        "code": "contract_invalid",
+        "location": "nonfinite_velocity#/objects/0/state/velocity_m_s/0",
+        "cause": "Expected finite number",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "duplicate_instance",
+      "error": {
+        "code": "contract_invalid",
+        "location": "duplicate_instance#/objects",
+        "cause": "Duplicate instance_id",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "wrong_frame_time",
+      "error": {
+        "code": "contract_invalid",
+        "location": "wrong_frame_time#/timestamp_s",
+        "cause": "Timestamp must equal frame_index/FPS",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "wrong_relative_velocity",
+      "error": {
+        "code": "contract_invalid",
+        "location": "wrong_relative_velocity#/truth/targets/0",
+        "cause": "Distance/relative velocity/range rate disagree with world truth",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "invisible_box",
+      "error": {
+        "code": "contract_invalid",
+        "location": "invisible_box#/truth/targets/0",
+        "cause": "Invisible targets require null visible box; visible targets require a box",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "false_completed",
+      "error": {
+        "code": "contract_invalid",
+        "location": "false_completed#/status",
+        "cause": "Completed requires validation, all required models, all expected frames and no errors",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "legacy_not_physical",
+      "error": {
+        "code": "contract_invalid",
+        "location": "legacy_not_physical#/contract",
+        "cause": "Expected named physical contract; legacy proof inputs need an explicit migration",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "case": "initial_state_mismatch",
+      "error": {
+        "code": "contract_invalid",
+        "location": "sequence#line=1",
+        "cause": "Initial object state differs from scenario",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    }
+  ],
+  "worldstate_count": 1,
+  "occluded_truth_preserved": true,
+  "schema_sha256": {
+    "model-1.schema.json": "e64834af9f47f6770b213c28276efafb9ceaefbfb3cb35b5ffdf6bb3df0820b8",
+    "observation-1.schema.json": "8c9d7a89de22b5040a21e589a0254ceb7d5209ea0f8e9e0f09601c1f60300d00",
+    "run-1.schema.json": "dbfbc292bfd191139d1d5c093204a571fb9ce9e81c4885d39f1ca8b63c94b553",
+    "scenario-1.schema.json": "5719060f3647bf0f610667097e0a1d7ed022e27373937599d3b7c281324f4e7a",
+    "worldstate-1.schema.json": "86572e358f04993b6f8991b42b6e2ee4ca01f125ac3488a1430874f5d96247f3"
+  },
+  "model_migration": {
+    "source": "{repo}\\Simulation\\model-packages\\proof-cube\\package.json",
+    "source_format": "legacy.proof.model/1",
+    "target_contract": "bastion.model/1",
+    "retained_fields": [
+      "id \u2192 model_id",
+      "asset \u2192 asset.file",
+      "mesh_index",
+      "dimensions_m when present",
+      "license/provenance"
+    ],
+    "required_explicit_inputs": [
+      "asset SHA-256",
+      "center-of-mass body frame and body_from_asset transform",
+      "mass and its provenance",
+      "symmetric positive-definite inertia and provenance",
+      "full license notice and dataset/redistribution permissions"
+    ],
+    "automatic_conversion": false,
+    "reason": "Missing mass, inertia and frame definitions cannot be inferred as measured truth"
+  },
+  "scene_migration": {
+    "source": "{repo}\\Simulation\\scenarios\\proof-occlusion.json",
+    "source_format": "legacy.proof.scene/1",
+    "target_contract": "bastion.scenario/1",
+    "retained_fields": [
+      "model references",
+      "stable instance IDs and required flags",
+      "camera dimensions/FOV",
+      "supplied local poses"
+    ],
+    "required_explicit_inputs": [
+      "UTC epoch, FPS, duration, seed and scenario_id",
+      "GCRF origin/basis transform for local positions",
+      "world velocities and body angular velocities",
+      "Hamilton xyzw body-to-world orientation conversion",
+      "observer world state, body-to-camera mount, pointing and exposure",
+      "dynamics mode, gravity parameter and approximation record",
+      "expected model_id and full model package"
+    ],
+    "automatic_conversion": false,
+    "reason": "A local Euler-pose calibration scene is not a GCRF physical scenario"
+  }
+}

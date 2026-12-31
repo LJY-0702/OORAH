@@ -1,0 +1,31 @@
+任務：實作 T11（目標大小與反照率、相機設定檔），可改檔。只能改或新增下列檔：
+- Simulation/contracts/schemas/scenario-1.schema.json（改）
+- Simulation/tools/build_scenario.py（改）
+- Simulation/adapter/scenario_summary.py（新增）
+- Simulation/tools/run_ideal_measurements.py（改：只在 manifest 加兩個欄位）
+- Simulation/tools/run_autonomous_world.py（改：只在 summary 加兩個欄位）
+不可碰其他檔。規格：05_v1執行計畫.md 的 T11 一節。驗收測試已寫好，請讀並讓它通過：Simulation/tools/verify_camera_profiles.py。相機設定檔已經存在（不要改）：Simulation/contracts/camera-profiles/wide.json、star_tracker.json，欄位 profile, horizontal_fov_deg, width, height, exposure_s, fps, aperture_m, source, labels。
+
+1. schema（scenario-1）：objects 每項加選填 size_m（number，exclusiveMinimum 0，maximum 100000）與 albedo（number，0 到 1）。observers 的 camera 加選填 profile（enum wide、star_tracker）、exposure_s（number，exclusiveMinimum 0）、aperture_m（number，exclusiveMinimum 0）。additionalProperties 維持 false，其他欄位不動。舊情境必須仍然通過。
+2. build_scenario.py：
+   a. 讀設定檔：camera_profile = spec.get(camera_profile, wide)；檔案 = Simulation/contracts/camera-profiles/<camera_profile>.json，不存在就 ValueError。
+   b. fps：目前程式要求 spec 的 fps 等於來源情境的 fps，這條要**改成**：fps = spec.get(fps, 設定檔 fps)，fps 不等於設定檔 fps 就丟 ValueError（訊息寫出兩個值）。來源情境的 fps 不再限制。
+   c. 觀測者：複製來源觀測者後，每個 camera 的 width、height、horizontal_fov_deg 改成設定檔的值，並加上 profile、exposure_s、aperture_m（取自設定檔）。其餘 camera 欄位不動。
+   d. 大小與反照率：模組常數 SIZE_ALBEDO_DEFAULTS（註解標 inference）：
+      leo_mixed: size_m [0.1, 10], albedo [0.05, 0.3]
+      encounter: size_m [0.1, 10], albedo [0.05, 0.3]
+      high_ellipse: size_m [0.5, 10], albedo [0.05, 0.3]
+      hyperbolic: size_m [1, 50], albedo [0.05, 0.3]
+      comet: size_m [50, 500], albedo [0.02, 0.06]
+      debris_cloud: size_m [0.05, 1], albedo [0.05, 0.3]
+      spec 的 targets 每項可以用 size_m: [min, max]、albedo: [min, max] 覆蓋。size_m 用對數均勻抽樣，albedo 用均勻抽樣。
+      **重要**：用另一個亂數產生器 phys_rng = random.Random(f'{seed}-physical')，不要用產生軌道的 rng，這樣軌道結果和改動前完全相同。在 check 與重抽都結束、目標清單定案之後，依 instance_id 由小到大抽樣。
+      每個物體寫入 size_m、albedo；elements.json 每筆也加 size_m、albedo。
+   e. build-manifest.json 加：camera_profile（設定檔全文 dict，取代現在只記名稱的欄位）、size_albedo_defaults（只列 spec 用到的 family，值為實際生效的範圍：{family: {size_m: [min, max], albedo: [min, max]}}）、v1_simplifications 清單（一個世界一種設定檔；exposure_s 與 aperture_m 只記錄，不影響渲染，渲染仍由 exposure_ev100 控制；size_m 縮放渲染模型在 T08 實作）。
+3. 新增 Simulation/adapter/scenario_summary.py，只有一個函式 physical_summary(scenario: dict) -> dict，回傳 {camera_profile: ..., target_physical: ...}：
+   - camera_profile：取 scenario 第一個觀測者 camera 的 profile；有的話讀 Simulation/contracts/camera-profiles/<profile>.json 回傳全文 dict；沒有就回傳 None。路徑用 Path(__file__).resolve().parents[1] / contracts / camera-profiles。
+   - target_physical：對 objects 中有 size_m 的，算 size_m 與 albedo 各自的 min、max、median（用 numpy，轉成 Python float）：{size_m: {min, max, median}, albedo: {min, max, median}, count: N}；沒有任何物體有 size_m 就回傳 None。
+4. run_ideal_measurements.py：run() 最後組 manifest 的地方（manifest = dict(status=completed, ...)），用 physical_summary(s) 的結果加 camera_profile 與 target_physical 兩個欄位（s 是已讀入的 scenario dict）。其他不動。
+5. run_autonomous_world.py：第 93 行左右 summary = dict(status=completed, ...) 那裡，同樣加這兩個欄位（scenario 變數是已讀入的 scenario dict）。其他不動。
+6. 不要執行任何 shell 指令（會被拒絕），不要寫測試或自我檢查；檢查由呼叫者負責。不得刪除檔案。
+輸出格式（繁中，150 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

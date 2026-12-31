@@ -1,0 +1,51 @@
+GOAL
+Write a throwaway feasibility prototype: from ideal angle-only measurements (no images) run the simplest M2->M3->M4->M5 chain, and measure how orbit accuracy and matching degrade with pixel-level angle error. It must answer honestly "can this chain work?". Bad results are a valid answer: never tune, filter or relabel to make numbers look good.
+
+FILES YOU MAY CREATE (nothing else may change; no git commands)
+  Simulation/prototypes/stage-demo/od_chain.py      the chain, CLI
+  Simulation/prototypes/stage-demo/check_od_chain.py small self-checks
+Outputs go to Simulation/outputs/proto-od/ (git-ignored).
+
+ENVIRONMENT
+Python: Simulation/.setup-cache/agent-python/python.exe -X utf8 -B  (Python with numpy only: NO scipy, NO numba). You can run commands in a sandbox: no network, no writes outside the project. Use at most 8 processes. Each run of the chain should finish in about 1-2 minutes; vectorise.
+
+INPUT (read only)
+  Simulation/outputs/proto-ideal-6h/ideal/l1-*.npz : measurement_id, frame, observer(int, index into scenario observers), ra_rad, dec_rad (float64, inertial, observer->target direction), u_px, v_px. 30 fps, t = frame/30 s.
+  Simulation/outputs/proto-ideal-6h/ideal/truth-*.npz : measurement_id, instance_id, range_m ... (EVALUATION ONLY)
+  Simulation/outputs/population-five-day-autonomous-v5-20261015/scenario.json and native/trajectory.bin : read with class Trajectory in Simulation/adapter/trajectory.py (5.7 GB: use its memory map/at(t), never load it all). It holds objects first, then observers; study the class and Simulation/tools/run_ideal_measurements.py for the exact entity order, direction convention and frames. Observer position/velocity may be used by the chain (own state is known). Object states are EVALUATION ONLY.
+  Dynamics: pure two-body Earth point mass, mu = 398600441800000 m3/s2.
+
+HARD BOUNDARY
+The chain functions (M2-M5) receive only l1 data and observer states. truth-*.npz and object states may only be opened in one function, evaluate(), called after the chain has finished and its result has been written to disk.
+
+CHAIN
+0. Noise: --noise-arcsec S adds independent Gaussian error, sigma S per axis perpendicular to the line of sight, to every measurement before M2. Fixed seed. S=0 allowed (then use sigma 0.01 arcsec as the weight).
+1. M2: per observer, link detections of consecutive frames into tracklets by nearest direction with constant-velocity prediction; gap up to 10 frames. Several targets may be in view together. Then thin each tracklet to at most 40 samples: average consecutive measurements in equal bins if S>0 (fit a local line or parabola in the bin or otherwise avoid bias), and state the reduced sigma. Keep tracklets with >= 2 frames.
+2. M3: for each tracklet a set of candidate orbits, not one answer: grid over range (log spaced 1 km .. 5000 km) and range-rate, weighted Gauss-Newton/LM refinement of the 6-state on two-body motion, keep distinct acceptable solutions with chi2, covariance. Reject only physically impossible ones (perigee < 6378 km + 100 km or hyperbolic is allowed but flagged). Report whether the range is actually constrained.
+3. M4: associate tracklets of the same object across observers and time. Simplest sound approach: start from the best constrained tracklets, propagate candidate with covariance to the other tracklets, gate, confirm by joint least-squares fit chi2, grow the group, re-fit, repeat. Each tracklet ends in at most one group. Singletons allowed.
+4. M5: batch least squares per group -> state at epoch, covariance.
+Universal-variable or f-and-g two-body propagation, vectorised. Analytic or finite-difference partials.
+
+EVALUATE (truth)
+ - eligible objects: >= 3 events in truth (event = one observer x one object, runs merged when gap <= 10 frames).
+ - found: an eligible object is found if some group with >= 3 tracklets has a majority of its tracklets from it. Report count found / eligible.
+ - pairing: precision and recall over tracklet pairs (same-group vs same-object), restricted to pairs where both tracklets belong to eligible objects for recall, all grouped pairs for precision.
+ - orbit errors per found object at the mid time of its observations: position error m, velocity error m/s, semi-major axis m, eccentricity (absolute), inclination deg, RAAN deg, argument of latitude deg (well defined for near-circular orbits); plus position error after propagating 3 h beyond the last observation.
+ - M3 alone: for each tracklet, relative range error of the best candidate, whether any candidate is within 10 percent of the true range, number of candidates, arc duration.
+
+OUTPUT per noise level, Simulation/outputs/proto-od/noise-<S>.json:
+ {noise_arcsec, wall_s:{M2,M3,M4,M5}, tracklets, eligible, found, pair_precision, pair_recall, groups, medians and 85th percentiles of every orbit error, m3 summary by arc duration bins (<1,1-5,5-20,20-60,>60 s), objects:[{instance_id, group, n_tracklets, observers, errors...}]} . NaN is not allowed; use null.
+Also print a compact table.
+CLI: od_chain.py --noise-arcsec S [--hours H default 6] [--output dir].
+
+SELF CHECKS (check_od_chain.py, exit code 1 on failure, print measured value and threshold for each)
+ - propagator vs trajectory.bin object states over 6000 s: < 1 m (same force model, step interpolation)
+ - propagation there and back: < 1e-3 m
+ - computed line of sight of true object from observer matches l1 ra/dec: < 0.01 arcsec
+ - the chain source outside evaluate() does not mention truth files (scan the AST or run the chain with the truth files path pointing to a missing folder)
+ - S=0 fitting a long (>20 s) tracklet recovers its range within 1 percent
+Derive expected values from the data; do not weaken a threshold to pass. If a check cannot pass, report it.
+
+RUN noise 0, 1, 10 and 50 arcsec (one camera pixel is 30deg/1024 = 105 arcsec, so 10 arcsec is about 0.1 px centroid error). First develop with --hours 2.
+
+REPLY (short, Traditional Chinese): files written, self-check results, a table with one row per noise level (found/eligible, pair precision, pair recall, median and 85th percentile position error, semi-major axis error, wall seconds), what fails and why, number of files read. Do not claim anything you did not run.

@@ -1,0 +1,11 @@
+{
+  "evidence_label": "project-validated",
+  "scope": "assembly and compilation, not lab execution",
+  "archive_name": "BASTION-Windows-x64-alpha.zip",
+  "bytes": 583106851,
+  "sha256": "1f1547918a971235c3193956c1807f775cc2485e201704f1e72e737a38a3a6ca",
+  "file_count": 14649,
+  "encoder_binary_included": false,
+  "first_setup_requires_internet": true,
+  "second_machine_validated": false
+}

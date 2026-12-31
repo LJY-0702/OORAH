@@ -1,0 +1,22 @@
+任務：實作 T02（硬體跑分與建議設定），可改檔。只能新增或修改下列檔：
+- Simulation/tools/benchmark_hardware.py（新增）
+- Simulation/tools/run_autonomous_world.py（只加 --discard-packets 模式）
+不可碰其他檔（不得修改任何 verify_*.py），不得刪除任何檔案，不要寫測試或自我檢查，不要執行任何 shell 指令（會被拒絕），只用讀檔與寫檔工具。不准用特殊物件、改寫比較方式或任何手段繞過驗收檢查；若覺得驗收期望與規格不符，在回覆中列出。
+規格：05_v1執行計畫.md 的 T02 一節。驗收測試：Simulation/tools/verify_benchmark.py（接口 A、B 在檔頭；提示詞原文 .scratch/prompts/t02-verify.txt），請先讀並讓它通過。以下是驗收腳本沒寫到的實作細節：
+
+1. run_autonomous_world.py 加 --discard-packets（只給跑分用）：照常準備軌跡、啟動 Unreal，但主迴圈不建立 PacketConsumer：封包出現就用 adapter.spool 的 SpoolDeleter 移除並把已處理數寫進 consumer-progress.json（水位照舊），直到 Unreal 結束且處理數 = native captures；不跑篩選、augment、驗證；manifest 寫 status completed、discard_packets true、native_session、captures、total_wall_s、program_version。其他模式行為不變。
+2. benchmark_hardware.py：
+   - 進度：每個項目印 [cpu] / [gpu] / [ram] / [disk] 開頭的進度行，含百分比（例如 [cpu] 3/5 60%），flush。
+   - machine：CPU 名稱用 winreg 讀 HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0 的 ProcessorNameString；logical_cores = os.cpu_count()；GPU 名稱與 VRAM 用 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits（subprocess，找不到就用 winreg 的 DriverDesc、vram_mb 0）；ram_total_mb 用 ctypes GlobalMemoryStatusEx。
+   - cpu：workers 清單 = 1、2、4…（2 的次方，≤ logical_cores）再加上 logical_cores（若不在清單中）；每個 workers 用 from tools.bench_consumer import replay；replay(fixture, <output>/cpu/w<workers>, workers)；記 packets_per_s。knee_workers = packets_per_s ≥ 0.95 × 最大值的最小 workers。
+   - gpu 與 ram：以 subprocess 執行 run_autonomous_world.py --scenario <scenario> --output <output>/gpu-run --duration <gpu-seconds> --config Simulation/contracts/run-config-default.json --discard-packets --allow-dirty；執行期間每秒取樣：nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits（有的話）；runner 的 Python pid 與 native-process.json 中 Unreal pid 的工作集（ctypes：OpenProcess(0x1000|0x0010) + K32GetProcessMemoryInfo，WorkingSetSize）。captures 取 manifest native_session.captures；captures_per_s = captures / native_session.wall_s。gpu_util_mean_pct、vram_used_peak_mb、world_peak_mb（兩個程序工作集和的最大值）。ram.available_mb 用 GlobalMemoryStatusEx 的 ullAvailPhys（跑分開始前量）。
+   - disk：在 <output>/_rejected/disk-test.bin 以 64 MB 區塊循序寫 disk-gb GB（os.urandom 只產生一次 64 MB 重複使用），寫完 flush + os.fsync，計時含 fsync；mb_per_s；之後以 open(path, 'wb') 截斷成 0 位元組（不刪除）。free_gb = shutil.disk_usage(<output>).free / 1e9。
+   - recommendations（固定規則，寫在檔頭註解，也寫進 rules）：
+     floor_pow2(x) = 不超過 x 的最大 2 的次方（x < 1 時為 1）。
+     consumer_workers = knee_workers。
+     capture_capacity = clamp(floor_pow2(vram_mb × 0.25 / 8), 8, 128)；vram_mb 為 0 時 32。（每個 capture 的 GPU readback 約 8 MB。）
+     spool_capacity = clamp(floor_pow2(ram_total_mb × 0.1 / 8), 64, 4096)。（每個封包約 8 MB，佔 RAM 的 10%。）
+     parallel_worlds 的四個上限：cpu = floor(logical_cores / (consumer_workers + 2))；gpu = floor(90 / max(gpu_util_mean_pct, 1))；ram = floor(ram_total_mb × 0.8 / max(world_peak_mb, 1))；disk = floor(mb_per_s / max(captures_per_s × 0.5, 1e-9))（每個 capture 落地約 0.5 MB，T05 實測）。parallel_worlds = max(1, min(四者))；bottleneck = 取最小值的那一項（平手依 cpu、gpu、ram、disk 順序）。
+     注意建議值只用 total 類與跑分量測值，不用會隨時間浮動的可用量，讓兩次跑分結果穩定。
+   - 寫 benchmark.json（接口 A 的鍵）與 run-config-recommended.json（load_run_config 預設值上改 consumer.workers）。CLI 最後印出 benchmark.json 路徑與建議值。
+輸出格式（繁中，150 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

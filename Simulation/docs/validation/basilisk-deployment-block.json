@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "evidence_label": "project-validated",
+  "package": "bsk==2.12.0",
+  "command": "Simulation/.setup-cache/python313-embed/python.exe -c \"from Basilisk.architecture import messaging\"",
+  "exit_code": 1,
+  "error": "ImportError: DLL load failed while importing _messagingSupport",
+  "event_id": 3077,
+  "event_record_id": 2848,
+  "event_time_utc": "2026-10-12T15:49:03.0053547Z",
+  "policy": "VerifiedAndReputableDesktop",
+  "policy_id": "27555.1000.240208",
+  "event_status": "0xc0e90002",
+  "file": "Simulation/.setup-cache/python313-embed/Lib/site-packages/Basilisk/architecture/messaging/_messagingSupport.pyd",
+  "file_sha256": "d5dc79f35ce312599350ffbf598cba9cb2aade2f7ca86b910d43452bfb212bde",
+  "extension_signature": "NotSigned",
+  "python_signature": "Valid",
+  "resolution": "ADR-0002: explicit BASTION standard-library worker; policy enforcement unchanged"
+}

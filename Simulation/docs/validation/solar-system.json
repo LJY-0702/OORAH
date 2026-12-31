@@ -1,0 +1,336 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "reference": "Astropy 8.0.1 get_body_barycentric_posvel versus explicit DE440s segment-chain reader; same source kernel",
+  "limitation": "Checks implementation conversion/center/time, not absolute ephemeris accuracy; orientation unavailable",
+  "comparisons": [
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "sun",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 0.0
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "mercury",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 1.8189894035458565e-12
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "venus",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 0.0
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "earth",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 3.777415196472282e-12
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "moon",
+      "center_kind": "body_center",
+      "position_error_m": 1.52587890625e-05,
+      "velocity_error_m_s": 9.094947017729282e-13
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "mars",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 1.8331451766013172e-12
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "jupiter",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 9.094947017729282e-13
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "saturn",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 1.2862197421537486e-12
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "uranus",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 0.0
+    },
+    {
+      "epoch_utc": "2000-01-01T12:00:00Z",
+      "body_id": "neptune",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 1.016845989170083e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "sun",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 2.220446049250313e-16
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "mercury",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 5.1448789686149945e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "venus",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 4.067383956680332e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "earth",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 4.067383956680332e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "moon",
+      "center_kind": "body_center",
+      "position_error_m": 3.814697265625e-06,
+      "velocity_error_m_s": 4.067383956680332e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "mars",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 3.652162014124999e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "jupiter",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 2.033691978340166e-12
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "saturn",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 6.431098710768743e-13
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "uranus",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 9.094947017729282e-13
+    },
+    {
+      "epoch_utc": "2026-10-13T00:00:00Z",
+      "body_id": "neptune",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 5.684341886080802e-14
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "sun",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 0.0
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "mercury",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 9.374856803373542e-13
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "venus",
+      "center_kind": "body_center",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 0.0
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "earth",
+      "center_kind": "body_center",
+      "position_error_m": 7.64428116888113e-06,
+      "velocity_error_m_s": 3.638089827700161e-12
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "moon",
+      "center_kind": "body_center",
+      "position_error_m": 3.0518509433364194e-05,
+      "velocity_error_m_s": 3.638422869199817e-12
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "mars",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 3.63800656256145e-12
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "jupiter",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 1.8189894035458565e-12
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "saturn",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 4.547473508864641e-13
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "uranus",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 9.094947017729282e-13
+    },
+    {
+      "epoch_utc": "2040-06-21T18:30:00Z",
+      "body_id": "neptune",
+      "center_kind": "system_barycenter_proxy",
+      "position_error_m": 0.0,
+      "velocity_error_m_s": 2.2737367544323206e-13
+    }
+  ],
+  "rejected_cases": [
+    {
+      "case": "duplicate_body",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "proxy_mislabeled_as_center",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "nonfinite_position",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "wrong_elapsed",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "wrong_tdb_date",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "false_orientation",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "duplicate_body",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "proxy_mislabeled_as_center",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "nonfinite_position",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "wrong_elapsed",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "wrong_tdb_date",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "false_orientation",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "duplicate_body",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "proxy_mislabeled_as_center",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "nonfinite_position",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "wrong_elapsed",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "wrong_tdb_date",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "false_orientation",
+      "error_type": "ContractError"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "invalid_clock_input"
+    },
+    {
+      "case": "coverage_or_unavailable_exact_center"
+    },
+    {
+      "case": "coverage_or_unavailable_exact_center"
+    }
+  ],
+  "max_position_error_m": 3.0518509433364194e-05,
+  "max_velocity_error_m_s": 5.1448789686149945e-12
+}

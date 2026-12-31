@@ -1,0 +1,30 @@
+{
+ "schema": "bastion.release/1",
+ "job": "show-world",
+ "commit": "6e9f5290aab553f369ad033e9e652e7103804ebb",
+ "date": "2026-12-27",
+ "conditions": {
+  "dev-worlds": {
+   "met": true,
+   "evidence": "Branch lab/20261227-rescore-6e9f529, commit 2c053a45081d5ce213b69f69a534d9ccad65b8f0, lab-reports/20261227-rescore-6e9f529/world-{1,2,3}/score.json, losses.json. Existing spots of the run of 8893679 (outputs/lab-direct/image-chain-88936792), scored again with 6e9f529. NOISY images, ONE noise seed (0), every frame, two hours. 07 section 3 judges on clean images: clean was not measured on these worlds; that it is not harder than noisy is an inference. World 1: found 65/65, pairs 100%, orbits 65/65 (100%), worst parameter 100%, median position error 3.8 m. World 2: found 65/65, pairs 100%, orbits 62/65 (95.4%), worst parameter 95.4% (position after 3 h), 4.0 m. World 3: found 65/65, pairs 100%, orbits 65/65 (100%), worst parameter 100%, 3.5 m. All targets_met true; no eligible object lost. The run of the job image-chain on a368d3a was still going when this was written and is not part of this evidence",
+   "commit": "6e9f5290aab553f369ad033e9e652e7103804ebb",
+   "spots_commit": "88936792ef3754974b04986fc93956f12b3ec67f",
+   "spots_reason": "Two spot programs differ from the released ones, neither in what decides a spot. run_image_chain.py: one more name in the list of result programs (od/native.py), and --release, which is only handed to the check of the seed. score_m1_sensor.py: only which seeds are refused (seed_of, FORBIDDEN_SEEDS). Read in git diff 8893679 6e9f529."
+  },
+  "phone": {
+   "met": true,
+   "evidence": "Simulation/tools/lab/releases/phone-session.json, the session.json of phone_session.py (sha256 55f58bd036caa447... as written, before git changed the line endings). Samsung SM-S9260 (S24+), Android 17, app 8287553. All four items passed: same objects as the laptop; 10 kinds of junk refused; 122 runs in 10.08 minutes with the same result, battery at most 34.2 C, thermal status 0; cable pulled, noticed after 0.5 s, works again. Event median 1.56 s, slowest 2.76 s; M1 20.1 ms per image: both read after one job of 227 images, not during the 10 minutes. The user decided on 2026-12-27: the phone tolerances of contracts/stage-default.json keep their values and are final. The user decided on 2026-12-27: show world seed 301 (302, 303 only by the rule of 08 section 4), clean images, every image (every 1), opened only when acceptance-worlds meets its limits",
+   "commit": "4018c512f558bedc99c7d26c37fedca5834fc330"
+  },
+  "m4-limit": {
+   "met": true,
+   "evidence": "PR #117, merged with #115 (4018c51)",
+   "commit": "4018c512f558bedc99c7d26c37fedca5834fc330"
+  }
+ },
+ "choices": {
+  "noise": "clean",
+  "every": "1"
+ },
+ "earlier_runs": []
+}

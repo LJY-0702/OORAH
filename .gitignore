@@ -1,0 +1,40 @@
+# Unreal Engine generated files
+**/Binaries/
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
+**/Build/
+**/.vs/
+**/*.sln
+**/*.slnx
+**/*.suo
+**/*.opensdf
+**/*.sdf
+
+# Local editor preferences
+**/Config/DefaultEditorPerProjectUserSettings.ini
+**/Config/EditorPerProjectUserSettings.ini
+**/Config/*UserSettings.ini
+
+# Generated dataset runs and release packages
+/Simulation/outputs/
+/Simulation/runs/
+/Simulation/dist/
+/Simulation/.cache/
+/Simulation/.setup-cache/
+/Simulation/.venv/
+
+# Local cleanup quarantine (see its move manifest before deleting)
+/待刪除/
+
+# Research source files stay local unless redistribution rights are recorded
+/article/*.pdf
+
+# Operating system files
+__pycache__/
+*.pyc
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+/_待刪除/

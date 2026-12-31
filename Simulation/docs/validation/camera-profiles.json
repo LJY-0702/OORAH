@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-camera-profiles-20261115T045229",
+  "checks": {
+    "profiles_files": {
+      "value": "{\"wide\": {\"fov\": 30, \"res\": \"1024x1024\", \"fps\": 30, \"exp_s\": 0.0333, \"aperture_m\": 0.05}, \"star_tracker\": {\"fov\": 20, \"res\": \"1024x1024\", \"fps\": 10, \"exp_s\": 0.1, \"aperture_m\": 0.026}}",
+      "threshold": "wide.json & star_tracker.json exist; fields: profile, horizontal_fov_deg>0, width>0, height>0, exposure_s>0, 1<=fps<=120, aperture_m>0, source non-empty",
+      "passed": true,
+      "detail": "both profiles exist and valid"
+    },
+    "generate_wide": {
+      "value": "objects=11, observers=5, schema_validated=True",
+      "threshold": "scenario generated with wide; objects have size_m>0 & albedo in [0,1]; camera has profile, exposure_s, aperture_m, fov, width, height; validate() passes",
+      "passed": true,
+      "detail": "all objects have size_m and albedo; cameras match wide profile; validate() passed"
+    },
+    "generate_star_tracker": {
+      "value": "objects=11, observers=5, schema_validated=True",
+      "threshold": "scenario generated with star_tracker; objects have size_m>0 & albedo in [0,1]; camera has profile, exposure_s, aperture_m, fov, width, height; validate() passes",
+      "passed": true,
+      "detail": "all objects have size_m and albedo; cameras match star_tracker profile; validate() passed"
+    },
+    "fps_mismatch": {
+      "value": "ValueError: fps mismatch: spec fps (25) != profile fps (30)",
+      "threshold": "build_scenario raises ValueError when spec.fps != profile.fps",
+      "passed": true,
+      "detail": "correctly raised ValueError on fps mismatch: fps mismatch: spec fps (25) != profile fps (30)"
+    },
+    "ideal_60s": {
+      "value": "max_rel_diff=0.000e+00",
+      "threshold": "trajectory 60s + ideal 60s complete for wide & star_tracker; manifest camera_profile & target_physical match scenario (rel_diff < 1e-12)",
+      "passed": true,
+      "detail": "both profiles completed 60s trajectory & ideal run; manifest target_physical rel_diff=0.000e+00 < 1e-12"
+    },
+    "size_albedo_by_family": {
+      "value": "{\"leo_mixed\": 28, \"encounter\": 10, \"high_ellipse\": 3, \"hyperbolic\": 3, \"comet\": 1, \"debris_cloud\": 5}",
+      "threshold": "v1-5x50 generated (duration 60); grouped by elements.json family; size_m in build-manifest.json size_albedo_defaults; albedo in [0, 1]",
+      "passed": true,
+      "detail": "checked 50 objects across 6 families: {'leo_mixed': 28, 'encounter': 10, 'high_ellipse': 3, 'hyperbolic': 3, 'comet': 1, 'debris_cloud': 5}"
+    },
+    "old_scenarios": {
+      "value": "tested=23, skipped=3, failed=0",
+      "threshold": "all top-level scenarios with contract=bastion.scenario pass validate()",
+      "passed": true,
+      "detail": "All 23 bastion.scenario files passed validate; Skipped: ['proof-missing-required.json', 'proof-occlusion.json', 'stargaze-orbital-elements.json']"
+    },
+    "same_seed": {
+      "value": "match=True, sha256=410676fada7c6561...",
+      "threshold": "scenario.json SHA-256 identical for two runs with identical spec & seed",
+      "passed": true,
+      "detail": "hash_a=410676fada7c6561fc61c1155087fe91e266fc87bac2890e9372508c3fd99c9b, hash_b=410676fada7c6561fc61c1155087fe91e266fc87bac2890e9372508c3fd99c9b"
+    }
+  }
+}

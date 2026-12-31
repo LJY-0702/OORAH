@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-multi-world-20261115T231659",
+  "scenario_a": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\t01-tracer-20261106b\\scenario.json",
+  "scenario_b": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-multi-world-20261115T231659\\scenario-bennu.json",
+  "duration": 30.0,
+  "checks": {
+    "parallel_matches_alone": {
+      "value": {
+        "status": "completed",
+        "parallel_worlds": 2,
+        "world_01": {
+          "mask_event_count": 53,
+          "orbit_filter_flips": 0,
+          "excluded_rows_alone_multi": [
+            0,
+            0
+          ],
+          "brightness_diff_rows": 0,
+          "brightness_max_rel_diff": 0.0,
+          "row_count": 128,
+          "max_uv_diff_px": 0.0
+        },
+        "world_02": {
+          "mask_event_count": 51,
+          "orbit_filter_flips": 0,
+          "excluded_rows_alone_multi": [
+            0,
+            0
+          ],
+          "brightness_diff_rows": 0,
+          "brightness_max_rel_diff": 0.0,
+          "row_count": 6,
+          "max_uv_diff_px": 0.0
+        },
+        "directories_distinct": true
+      },
+      "threshold": "Top-level manifest status completed, parallel_worlds 2, two worlds completed; world-01 matches alone_a and world-02 matches alone_b at mask level (identical event keys, matching measurement row keys/pixels, du/dv < 0.01 px); distinct output and native/spool dirs",
+      "passed": true,
+      "detail": "Multi status=completed, parallel_worlds=2; world-01 (events=53, rows=128, flips=0, max_uv_diff=0.000000 px); world-02 (events=51, rows=6, flips=0, max_uv_diff=0.000000 px); output, native and spool directories verified mutually distinct."
+    },
+    "one_fails_other_completes": {
+      "value": {
+        "exit_code": 1,
+        "top_status": "failed",
+        "world_01_status": "completed",
+        "world_02_status": "failed",
+        "world_02_bug_report_verified": true,
+        "world_01_has_no_bug_report": true
+      },
+      "threshold": "Runner exits non-zero; top-level manifest status failed; world-01 completed and manifest completed; world-02 failed; lab-reports/world-02/BUG.md exists with '第一個錯誤' containing injected consumer failure; world-01 has no BUG.md",
+      "passed": true,
+      "detail": "Runner exited non-zero (1); top status=failed; world-01 completed, world-02 failed; world-02 BUG.md verified with injected message; world-01 has no BUG.md."
+    },
+    "resume_only_failed": {
+      "value": {
+        "exit_code": 0,
+        "top_status": "completed",
+        "world_02_status": "completed",
+        "world_02_resumed": true,
+        "world_01_resumed": false,
+        "world_01_sha_unchanged": true,
+        "world_01_mtime_unchanged": true
+      },
+      "threshold": "Runner exits 0; top-level manifest status completed; world-02 completed with resumed=True; world-01 manifest SHA-256 and mtime unchanged, resumed=False",
+      "passed": true,
+      "detail": "Resume exit 0; top status completed; world-02 completed (resumed=True); world-01 untouched (resumed=False, SHA-256 and mtime identical)."
+    },
+    "auto_from_benchmark": {
+      "value": {
+        "parallel_worlds": 2,
+        "parallel_worlds_source": "benchmark",
+        "status": "completed"
+      },
+      "threshold": "parallel_worlds == 2, parallel_worlds_source == 'benchmark', status == 'completed'",
+      "passed": true,
+      "detail": "Auto run completed: parallel_worlds=2, parallel_worlds_source=benchmark, status=completed."
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "checked_at_utc": "2026-10-12T16:42:44.168721+00:00",
+  "scope": "Deployment/initial-state exchange only; propagation and second-machine acceptance remain pending",
+  "bundle_manifest_sha256": "b83c2520e96b328c7e57bf4af1bbaf0810b0fd6c706a0d4c84b1be4229e69d56",
+  "verified_file_count": 75,
+  "isolated_environment": {
+    "PATH": "",
+    "PYTHONHOME": "missing",
+    "PYTHONPATH": "missing"
+  },
+  "initial_state_matches_scenario": true,
+  "cases": [
+    {
+      "name": "original_probe",
+      "exit_code": 0,
+      "response": {
+        "status": "worker_ready",
+        "worker_version": "0.2.0",
+        "backend": "python_standard_library",
+        "python": "3.13.16",
+        "isolated_runtime": true,
+        "propagation_available": true,
+        "capabilities": [
+          "contract_validation",
+          "initial_state_export",
+          "two_body_torque_free_RK4"
+        ],
+        "network_required": false
+      }
+    },
+    {
+      "name": "relocated_probe",
+      "exit_code": 0,
+      "response": {
+        "status": "worker_ready",
+        "worker_version": "0.2.0",
+        "backend": "python_standard_library",
+        "python": "3.13.16",
+        "isolated_runtime": true,
+        "propagation_available": true,
+        "capabilities": [
+          "contract_validation",
+          "initial_state_export",
+          "two_body_torque_free_RK4"
+        ],
+        "network_required": false
+      }
+    },
+    {
+      "name": "relocated_cmd_launcher",
+      "exit_code": 0,
+      "response": {
+        "status": "worker_ready",
+        "worker_version": "0.2.0",
+        "backend": "python_standard_library",
+        "python": "3.13.16",
+        "isolated_runtime": true,
+        "propagation_available": true,
+        "capabilities": [
+          "contract_validation",
+          "initial_state_export",
+          "two_body_torque_free_RK4"
+        ],
+        "network_required": false
+      }
+    },
+    {
+      "name": "initial_state_exchange",
+      "exit_code": 0,
+      "response": {
+        "status": "initial_state_exported",
+        "propagated": false,
+        "records": 1,
+        "output": "{repo}\\Simulation\\dist\\checkpoint b relocated\\initial-state.json",
+        "sha256": "639376dfd6c249c705b0bc27da9c4a5ed143ff2e6e241216c5cc91674a00c0b3"
+      }
+    },
+    {
+      "name": "overwrite_rejected",
+      "exit_code": 2,
+      "response": {
+        "code": "worker_io_error",
+        "location": "{repo}\\Simulation\\dist\\checkpoint b relocated\\initial-state.json",
+        "cause": "Output already exists: {repo}\\Simulation\\dist\\checkpoint b relocated\\initial-state.json",
+        "fix": "Use valid readable inputs and a new writable output file."
+      }
+    },
+    {
+      "name": "missing_model_rejected",
+      "exit_code": 2,
+      "response": {
+        "code": "contract_invalid",
+        "location": "{repo}\\Simulation\\dist\\checkpoint b relocated\\missing\\model.json",
+        "cause": "[Errno 2] No such file or directory: '{repo}\\\\Simulation\\\\dist\\\\checkpoint b relocated\\\\missing\\\\model.json'",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "name": "missing_arguments_rejected",
+      "exit_code": 2,
+      "response": {
+        "code": "contract_invalid",
+        "location": "arguments",
+        "cause": "--initial-state/--generate requires --scenario and --output",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "name": "wrong_contract_rejected",
+      "exit_code": 2,
+      "response": {
+        "code": "contract_invalid",
+        "location": "{repo}\\Simulation\\dist\\checkpoint b relocated\\initial-state.json",
+        "cause": "Expected bastion.scenario",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    },
+    {
+      "name": "probe_with_inputs_rejected",
+      "exit_code": 2,
+      "response": {
+        "code": "contract_invalid",
+        "location": "arguments",
+        "cause": "--probe does not accept scenario/output",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      }
+    }
+  ]
+}

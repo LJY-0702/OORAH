@@ -1,0 +1,15 @@
+{
+  "cli_version": "2.102.0",
+  "tag": "v0.1.0-alpha.1",
+  "zip_url": "https://github.com/LJY-0702/BASTION/releases/download/v0.1.0-alpha.1/BASTION-Windows-x64-alpha.zip",
+  "cli_source": "https://github.com/cli/cli/releases/tag/v2.102.0",
+  "private_repo": true,
+  "published_at": "2026-10-13T06:07:43Z",
+  "scope": "GitHub asset publication, not lab execution",
+  "url": "https://github.com/LJY-0702/BASTION/releases/tag/v0.1.0-alpha.1",
+  "sha256": "1f1547918a971235c3193956c1807f775cc2485e201704f1e72e737a38a3a6ca",
+  "bytes": 583106851,
+  "prerelease": true,
+  "cli_usage": "release API/upload; MIT tool not bundled",
+  "evidence_label": "project-validated"
+}

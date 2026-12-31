@@ -1,0 +1,347 @@
+{
+  "evidence_label": "project-validated",
+  "baseline_surface_gate": false,
+  "corrected_surface_gate": true,
+  "metrics": {
+    "ocean": [
+      {
+        "xy": [
+          200,
+          120
+        ],
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          2,
+          15
+        ]
+      },
+      {
+        "xy": [
+          260,
+          120
+        ],
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          4,
+          19
+        ]
+      }
+    ],
+    "clouds": [
+      {
+        "xy": [
+          120,
+          800
+        ],
+        "before": [
+          171,
+          170,
+          171
+        ],
+        "after": [
+          228,
+          227,
+          227
+        ]
+      },
+      {
+        "xy": [
+          100,
+          550
+        ],
+        "before": [
+          126,
+          128,
+          127
+        ],
+        "after": [
+          205,
+          206,
+          205
+        ]
+      }
+    ]
+  },
+  "stellar_directions_exactly_unchanged": true,
+  "star_count": 5017,
+  "stars_in_camera": 402,
+  "star_primitive_count": 402,
+  "minimum_nonzero_star_input": 1.0469555369366174e-07,
+  "maximum_star_input": 1.3059550769201047e-05,
+  "common_exposure_control": {
+    "daylight_ev": 2,
+    "high_ev": 20,
+    "high_ev_is_diagnostic_only": true,
+    "same_geometry_and_material_inputs": true,
+    "visible_star_peaks": [
+      {
+        "hip": 90496,
+        "projected_xy": [
+          905.709719312432,
+          973.19386315776
+        ],
+        "contrast_over_nearby_background": 81.5
+      },
+      {
+        "hip": 89153,
+        "projected_xy": [
+          983.5516877413245,
+          952.9145633909973
+        ],
+        "contrast_over_nearby_background": 9.5
+      },
+      {
+        "hip": 89369,
+        "projected_xy": [
+          971.0063279234728,
+          909.6308861700462
+        ],
+        "contrast_over_nearby_background": 8.333333333333332
+      },
+      {
+        "hip": 89341,
+        "projected_xy": [
+          973.4669770932924,
+          896.9102837176051
+        ],
+        "contrast_over_nearby_background": 37.333333333333336
+      },
+      {
+        "hip": 90289,
+        "projected_xy": [
+          917.900041140746,
+          877.444458973358
+        ],
+        "contrast_over_nearby_background": 16.0
+      },
+      {
+        "hip": 89968,
+        "projected_xy": [
+          936.6214295191722,
+          847.851943758692
+        ],
+        "contrast_over_nearby_background": 7.166666666666664
+      },
+      {
+        "hip": 89609,
+        "projected_xy": [
+          956.7274250320627,
+          822.385083407692
+        ],
+        "contrast_over_nearby_background": 6.166666666666671
+      },
+      {
+        "hip": 88816,
+        "projected_xy": [
+          1003.1893690892589,
+          824.8935010379475
+        ],
+        "contrast_over_nearby_background": 7.5
+      },
+      {
+        "hip": 89851,
+        "projected_xy": [
+          942.5122598320883,
+          791.523872995049
+        ],
+        "contrast_over_nearby_background": 9.5
+      },
+      {
+        "hip": 90595,
+        "projected_xy": [
+          900.0308836002873,
+          763.5051051115984
+        ],
+        "contrast_over_nearby_background": 12.500000000000014
+      },
+      {
+        "hip": 90096,
+        "projected_xy": [
+          927.9984568122788,
+          720.4488818346426
+        ],
+        "contrast_over_nearby_background": 5.666666666666671
+      },
+      {
+        "hip": 90135,
+        "projected_xy": [
+          925.8340531596788,
+          665.815174013524
+        ],
+        "contrast_over_nearby_background": 10.5
+      },
+      {
+        "hip": 88670,
+        "projected_xy": [
+          1011.7145845276741,
+          660.9053268650681
+        ],
+        "contrast_over_nearby_background": 8.333333333333336
+      },
+      {
+        "hip": 88684,
+        "projected_xy": [
+          1011.0300605589052,
+          596.5477100428906
+        ],
+        "contrast_over_nearby_background": 9.333333333333336
+      },
+      {
+        "hip": 89962,
+        "projected_xy": [
+          937.0454984364214,
+          561.8532923909371
+        ],
+        "contrast_over_nearby_background": 30.49999999999997
+      },
+      {
+        "hip": 88601,
+        "projected_xy": [
+          1015.1102487757373,
+          467.5690713184374
+        ],
+        "contrast_over_nearby_background": 37.166666666666664
+      },
+      {
+        "hip": 89000,
+        "projected_xy": [
+          992.6312759037075,
+          457.00587310402534
+        ],
+        "contrast_over_nearby_background": 8.0
+      },
+      {
+        "hip": 89065,
+        "projected_xy": [
+          988.7753563534882,
+          453.4770293233467
+        ],
+        "contrast_over_nearby_background": 8.5
+      },
+      {
+        "hip": 89918,
+        "projected_xy": [
+          939.0739643484121,
+          453.8744632870041
+        ],
+        "contrast_over_nearby_background": 9.000000000000028
+      },
+      {
+        "hip": 88964,
+        "projected_xy": [
+          994.30599420104,
+          441.4876062210021
+        ],
+        "contrast_over_nearby_background": 9.5
+      },
+      {
+        "hip": 89772,
+        "projected_xy": [
+          947.2564513899732,
+          386.1108092512927
+        ],
+        "contrast_over_nearby_background": 7.333333333333329
+      },
+      {
+        "hip": 88765,
+        "projected_xy": [
+          1005.700443259226,
+          356.02074760853156
+        ],
+        "contrast_over_nearby_background": 20.66666666666667
+      },
+      {
+        "hip": 88771,
+        "projected_xy": [
+          1005.4898904912764,
+          340.9458094829945
+        ],
+        "contrast_over_nearby_background": 46.333333333333336
+      },
+      {
+        "hip": 90067,
+        "projected_xy": [
+          929.8080436390469,
+          196.6944602257277
+        ],
+        "contrast_over_nearby_background": 11.0
+      },
+      {
+        "hip": 88899,
+        "projected_xy": [
+          997.7482697813599,
+          143.01280506923263
+        ],
+        "contrast_over_nearby_background": 9.5
+      },
+      {
+        "hip": 88886,
+        "projected_xy": [
+          998.3684901812667,
+          127.43512274106786
+        ],
+        "contrast_over_nearby_background": 20.5
+      },
+      {
+        "hip": 90139,
+        "projected_xy": [
+          925.6322390584498,
+          121.18385546667542
+        ],
+        "contrast_over_nearby_background": 36.83333333333333
+      },
+      {
+        "hip": 89861,
+        "projected_xy": [
+          941.7896115840915,
+          114.56009799535985
+        ],
+        "contrast_over_nearby_background": 14.333333333333329
+      },
+      {
+        "hip": 90023,
+        "projected_xy": [
+          933.0014032510742,
+          89.44633320201916
+        ],
+        "contrast_over_nearby_background": 9.166666666666671
+      },
+      {
+        "hip": 89773,
+        "projected_xy": [
+          947.1590007548372,
+          62.872598565589385
+        ],
+        "contrast_over_nearby_background": 9.5
+      }
+    ]
+  },
+  "mask_palette_exact": true,
+  "rgb_files": {
+    "before": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\realistic-daylight-preview-final\\rendered\\observer-1\\frames\\000000\\rgb_000000.png",
+    "after": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\daylight-surface-star-input\\rendered\\observer-1\\frames\\000000\\rgb_000000.png",
+    "high_exposure": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\BastionSim\\Saved\\Debug\\surface-exposure\\stars-extreme\\rgb_000000.png"
+  },
+  "source_reference": {
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+    "location": "Bulk parameters: Visual magnitude V(1,0)=-26.74",
+    "application": "V-magnitude flux law and polygon spot solid angle for approximate solar-relative star radiance"
+  },
+  "limitations": [
+    "pixel gates establish this rejected-frame improvement, not agreement with a calibrated camera",
+    "historical imagery as PBR colour; no calibrated ocean BRDF or spectral atmospheric radiometry",
+    "V-band white point-spread discs; no photon noise, physical shutter integration or spectral sensor response",
+    "EV20 diagnostic requires far more exposure and blows out Earth; not a training preset"
+  ],
+  "passed": true
+}

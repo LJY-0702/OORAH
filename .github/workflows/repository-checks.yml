@@ -1,0 +1,54 @@
+name: Repository checks
+
+on:
+  pull_request:
+    branches: [main]
+    # ready_for_review: a draft gets no verify-pure (Actions minutes), so it runs when the PR becomes ready
+    types: [opened, synchronize, reopened, ready_for_review]
+  # push: every merge is tested again, so a break on main shows at once
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repository-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check whitespace and generated files
+        shell: pwsh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git diff --check $env:BASE_SHA $env:HEAD_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $changed = @(git diff --name-only $env:BASE_SHA $env:HEAD_SHA)
+          $generated = @($changed | Where-Object {
+            $_ -match '(^|/)(Binaries|DerivedDataCache|Intermediate|Saved|outputs|runs|dist)/' -or
+            $_ -match '\.(mp4|mov|avi)$'
+          })
+          if ($generated.Count -gt 0) {
+            $generated | ForEach-Object { Write-Error "Generated output must not be committed: $_" }
+            exit 1
+          }
+
+  verify-pure:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install verification packages
+        run: python -m pip install -r Simulation/requirements-ci.txt
+      - name: Run pure-tier verification
+        run: python -B Simulation/tools/verify_all.py --tier pure
+      - name: C++ core against Python, with numbers, and its build for the phone
+        run: python -B Simulation/tools/verify_od_native.py --need-android

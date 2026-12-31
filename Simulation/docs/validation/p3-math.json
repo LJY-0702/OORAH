@@ -1,0 +1,38 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "normal_inverse_transpose_max_error": 0.0,
+  "earthshine_cases": [
+    {
+      "position_m": [
+        6900000,
+        0,
+        0
+      ],
+      "relative_irradiance": 0.2491501220840272,
+      "fine_relative_irradiance": 0.2490929848376688,
+      "relative_error": 0.00022938119431836475
+    },
+    {
+      "position_m": [
+        -6900000,
+        0,
+        0
+      ],
+      "relative_irradiance": 0.0,
+      "fine_relative_irradiance": 0.0,
+      "relative_error": 0.0
+    },
+    {
+      "position_m": [
+        0,
+        6900000,
+        0
+      ],
+      "relative_irradiance": 0.2491501220840272,
+      "fine_relative_irradiance": 0.2490929848376688,
+      "relative_error": 0.00022938119431836475
+    }
+  ],
+  "limitation": "Validates this grey Lambert numerical model, not real Earth/cloud/ocean BRDF or absolute lux"
+}

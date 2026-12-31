@@ -1,0 +1,785 @@
+{
+  "success_process": {
+    "pid": 29280,
+    "exit_code": 0
+  },
+  "optional_pixel_validation": {
+    "status": "passed",
+    "histogram": {
+      "0": 242222,
+      "1": 16002,
+      "2": 3920,
+      "3": 0
+    },
+    "analytic_ray_box_mismatches": 0,
+    "interior_errors": 0,
+    "boundary_tolerance_pixels": 1,
+    "fully_occluded_instance_id": 3,
+    "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+    "mask_sha256": "35b8c08e83432cf803d7491fb1af647b3f6c5d19764ad1d1eda94743d5ce5042"
+  },
+  "pixel_validation": {
+    "status": "passed",
+    "histogram": {
+      "0": 242222,
+      "1": 16002,
+      "2": 3920,
+      "3": 0
+    },
+    "analytic_ray_box_mismatches": 0,
+    "interior_errors": 0,
+    "boundary_tolerance_pixels": 1,
+    "fully_occluded_instance_id": 3,
+    "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+    "mask_sha256": "35b8c08e83432cf803d7491fb1af647b3f6c5d19764ad1d1eda94743d5ce5042"
+  },
+  "status": "passed",
+  "run_id": "93cc05d6-7005-4d01-8fa1-cbbe7a2be238",
+  "started_at_utc": "2026-10-11T18:59:45.8463330Z",
+  "checks": [
+    "External GLB packages added after packaging; unchanged exe/IoStore containers",
+    "Exact uint8 palette; analytic visibility; fully occluded ID 3 has zero pixels",
+    "Missing/corrupt required models failed; later valid job succeeded in same process; mixed exit 2, success-only exit 0",
+    "Optional failure reported; original materials restored; existing output manifests preserved",
+    "Three frozen masks identical across jobs and separate processes"
+  ],
+  "schema_version": 1,
+  "overwrite_process": {
+    "pid": 19160,
+    "exit_code": 2
+  },
+  "finished_at_utc": "2026-10-11T19:00:05.7711328Z",
+  "exe_sha256": "f70cc63abd5e8caac88c80e67394b56c2556245eb5b23210d60d8f701d215c79",
+  "process": {
+    "pid": 15984,
+    "exit_code": 2
+  },
+  "manifests": {
+    "corrupt": {
+      "schema_version": 1,
+      "status": "failed",
+      "scenario": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/scenarios/corrupt.json",
+      "scenario_definition": {
+        "schema_version": 1,
+        "width": 512,
+        "height": 512,
+        "timestamp_s": 0,
+        "camera": {
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "horizontal_fov_deg": 60
+        },
+        "objects": [
+          {
+            "package": "../model-packages/corrupt/package.json",
+            "instance_id": 1,
+            "required": true,
+            "position_m": [
+              8,
+              0,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "engine_version": "5.8.3-58210709+++UE5+Release-5.8",
+      "scope": "single static opaque mesh per package; one frozen local frame; no dynamics",
+      "timestamp_s": 0,
+      "width": 512,
+      "height": 512,
+      "errors": [
+        {
+          "code": "unsupported_glb",
+          "location": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/corrupt/package.json#/asset",
+          "message": "instance_id=1; scenario objects/0; Invalid GLB v2 header or JSON chunk"
+        }
+      ],
+      "packages": []
+    },
+    "optional": {
+      "visible_pixel_counts": {
+        "1": 16002,
+        "2": 3920,
+        "3": 0,
+        "0": 242222
+      },
+      "mask_encoding": "PNG RGB uint8; R=instance_id, G=B=0; background=0; no AA",
+      "mask_palette_exact": true,
+      "rgb": "rgb_000000.png",
+      "instance_mask": "instance_000000.png",
+      "schema_version": 1,
+      "status": "success",
+      "scenario": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/scenarios/optional.json",
+      "scenario_definition": {
+        "schema_version": 1,
+        "width": 512,
+        "height": 512,
+        "timestamp_s": 0,
+        "camera": {
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "horizontal_fov_deg": 60
+        },
+        "objects": [
+          {
+            "package": "../model-packages/proof-cube/package.json",
+            "instance_id": 1,
+            "required": true,
+            "position_m": [
+              8,
+              -0.5,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "package": "../model-packages/proof-new-cube/package.json",
+            "instance_id": 2,
+            "required": true,
+            "position_m": [
+              12,
+              1,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "package": "../model-packages/proof-new-cube/package.json",
+            "instance_id": 3,
+            "required": true,
+            "position_m": [
+              12,
+              -0.8,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "position_m": [
+              20,
+              0,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "required": false,
+            "instance_id": 4,
+            "package": "../model-packages/absent/package.json"
+          }
+        ]
+      },
+      "engine_version": "5.8.3-58210709+++UE5+Release-5.8",
+      "scope": "single static opaque mesh per package; one frozen local frame; no dynamics",
+      "timestamp_s": 0,
+      "width": 512,
+      "height": 512,
+      "errors": [
+        {
+          "code": "file_unreadable",
+          "location": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/absent/package.json",
+          "message": "instance_id=4; scenario objects/3; Cannot read JSON file"
+        }
+      ],
+      "packages": [
+        {
+          "package_id": "proof-cube",
+          "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-cube/package.json",
+          "license": "CC0-1.0",
+          "instance_id": 1,
+          "asset_sha1": "B9375E547F1CAB1A01B08F864DD3A0C60F23B65D"
+        },
+        {
+          "package_id": "proof-new-cube",
+          "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-new-cube/package.json",
+          "license": "CC0-1.0",
+          "instance_id": 2,
+          "asset_sha1": "31E0D1FF15A646082880B1553BE8ADFC8ECA3AD6"
+        },
+        {
+          "package_id": "proof-new-cube",
+          "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-new-cube/package.json",
+          "license": "CC0-1.0",
+          "instance_id": 3,
+          "asset_sha1": "31E0D1FF15A646082880B1553BE8ADFC8ECA3AD6"
+        }
+      ]
+    },
+    "valid": {
+      "visible_pixel_counts": {
+        "1": 16002,
+        "2": 3920,
+        "3": 0,
+        "0": 242222
+      },
+      "mask_encoding": "PNG RGB uint8; R=instance_id, G=B=0; background=0; no AA",
+      "mask_palette_exact": true,
+      "rgb": "rgb_000000.png",
+      "instance_mask": "instance_000000.png",
+      "schema_version": 1,
+      "status": "success",
+      "scenario": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/scenarios/valid.json",
+      "scenario_definition": {
+        "schema_version": 1,
+        "width": 512,
+        "height": 512,
+        "timestamp_s": 0,
+        "camera": {
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "horizontal_fov_deg": 60
+        },
+        "objects": [
+          {
+            "package": "../model-packages/proof-cube/package.json",
+            "instance_id": 1,
+            "required": true,
+            "position_m": [
+              8,
+              -0.5,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "package": "../model-packages/proof-new-cube/package.json",
+            "instance_id": 2,
+            "required": true,
+            "position_m": [
+              12,
+              1,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "package": "../model-packages/proof-new-cube/package.json",
+            "instance_id": 3,
+            "required": true,
+            "position_m": [
+              12,
+              -0.8,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "engine_version": "5.8.3-58210709+++UE5+Release-5.8",
+      "scope": "single static opaque mesh per package; one frozen local frame; no dynamics",
+      "timestamp_s": 0,
+      "width": 512,
+      "height": 512,
+      "errors": [],
+      "packages": [
+        {
+          "package_id": "proof-cube",
+          "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-cube/package.json",
+          "license": "CC0-1.0",
+          "instance_id": 1,
+          "asset_sha1": "B9375E547F1CAB1A01B08F864DD3A0C60F23B65D"
+        },
+        {
+          "package_id": "proof-new-cube",
+          "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-new-cube/package.json",
+          "license": "CC0-1.0",
+          "instance_id": 2,
+          "asset_sha1": "31E0D1FF15A646082880B1553BE8ADFC8ECA3AD6"
+        },
+        {
+          "package_id": "proof-new-cube",
+          "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-new-cube/package.json",
+          "license": "CC0-1.0",
+          "instance_id": 3,
+          "asset_sha1": "31E0D1FF15A646082880B1553BE8ADFC8ECA3AD6"
+        }
+      ]
+    },
+    "missing": {
+      "schema_version": 1,
+      "status": "failed",
+      "scenario": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/scenarios/missing.json",
+      "scenario_definition": {
+        "schema_version": 1,
+        "width": 512,
+        "height": 512,
+        "timestamp_s": 0,
+        "camera": {
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "horizontal_fov_deg": 60
+        },
+        "objects": [
+          {
+            "package": "../model-packages/does-not-exist/package.json",
+            "instance_id": 1,
+            "required": true,
+            "position_m": [
+              8,
+              0,
+              0
+            ],
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "engine_version": "5.8.3-58210709+++UE5+Release-5.8",
+      "scope": "single static opaque mesh per package; one frozen local frame; no dynamics",
+      "timestamp_s": 0,
+      "width": 512,
+      "height": 512,
+      "errors": [
+        {
+          "code": "file_unreadable",
+          "location": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/does-not-exist/package.json",
+          "message": "instance_id=1; scenario objects/0; Cannot read JSON file"
+        }
+      ],
+      "packages": []
+    }
+  },
+  "cooked_containers": [
+    {
+      "Path": "{repo}\\Simulation\\dist\\runtime-proof\\Windows\\BastionSim\\Content\\Paks\\BastionSim-Windows.pak",
+      "Hash": "4D88CE3A341E809C0E5977FBF38A698E06E484BF50124DEF690C762D4F92118D"
+    },
+    {
+      "Path": "{repo}\\Simulation\\dist\\runtime-proof\\Windows\\BastionSim\\Content\\Paks\\BastionSim-Windows.ucas",
+      "Hash": "A33E2D7E2D7C52FD87765A546557C2F64B5D4FF73885E21094D601A19F59789D"
+    },
+    {
+      "Path": "{repo}\\Simulation\\dist\\runtime-proof\\Windows\\BastionSim\\Content\\Paks\\BastionSim-Windows.utoc",
+      "Hash": "B5C021048C67622270A036FC6D5D01128FFBD422D4AE6AEB38D8D60A48F24CFC"
+    },
+    {
+      "Path": "{repo}\\Simulation\\dist\\runtime-proof\\Windows\\BastionSim\\Content\\Paks\\global.ucas",
+      "Hash": "A3CDE9E11AD113904D9B5BDB5097684A2C5C67B9F1FB77CA1ED8B14E6371DDA9"
+    },
+    {
+      "Path": "{repo}\\Simulation\\dist\\runtime-proof\\Windows\\BastionSim\\Content\\Paks\\global.utoc",
+      "Hash": "24774774FE5075D86EC1780C83868F72548958AB0EEEEE6B998C1084B444406F"
+    }
+  ],
+  "success_pixel_validation": {
+    "status": "passed",
+    "histogram": {
+      "0": 242222,
+      "1": 16002,
+      "2": 3920,
+      "3": 0
+    },
+    "analytic_ray_box_mismatches": 0,
+    "interior_errors": 0,
+    "boundary_tolerance_pixels": 1,
+    "fully_occluded_instance_id": 3,
+    "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+    "mask_sha256": "35b8c08e83432cf803d7491fb1af647b3f6c5d19764ad1d1eda94743d5ce5042"
+  },
+  "evidence_label": "project-validated",
+  "scope": "Windows Shipping, original opaque static GLBs, one frozen RGB/mask timestamp; no dynamics or video",
+  "success_manifest": {
+    "visible_pixel_counts": {
+      "1": 16002,
+      "2": 3920,
+      "3": 0,
+      "0": 242222
+    },
+    "mask_encoding": "PNG RGB uint8; R=instance_id, G=B=0; background=0; no AA",
+    "mask_palette_exact": true,
+    "rgb": "rgb_000000.png",
+    "instance_mask": "instance_000000.png",
+    "schema_version": 1,
+    "status": "success",
+    "scenario": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/scenarios/valid.json",
+    "scenario_definition": {
+      "schema_version": 1,
+      "width": 512,
+      "height": 512,
+      "timestamp_s": 0,
+      "camera": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "horizontal_fov_deg": 60
+      },
+      "objects": [
+        {
+          "package": "../model-packages/proof-cube/package.json",
+          "instance_id": 1,
+          "required": true,
+          "position_m": [
+            8,
+            -0.5,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "package": "../model-packages/proof-new-cube/package.json",
+          "instance_id": 2,
+          "required": true,
+          "position_m": [
+            12,
+            1,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "package": "../model-packages/proof-new-cube/package.json",
+          "instance_id": 3,
+          "required": true,
+          "position_m": [
+            12,
+            -0.8,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "engine_version": "5.8.3-58210709+++UE5+Release-5.8",
+    "scope": "single static opaque mesh per package; one frozen local frame; no dynamics",
+    "timestamp_s": 0,
+    "width": 512,
+    "height": 512,
+    "errors": [],
+    "packages": [
+      {
+        "package_id": "proof-cube",
+        "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-cube/package.json",
+        "license": "CC0-1.0",
+        "instance_id": 1,
+        "asset_sha1": "B9375E547F1CAB1A01B08F864DD3A0C60F23B65D"
+      },
+      {
+        "package_id": "proof-new-cube",
+        "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-new-cube/package.json",
+        "license": "CC0-1.0",
+        "instance_id": 2,
+        "asset_sha1": "31E0D1FF15A646082880B1553BE8ADFC8ECA3AD6"
+      },
+      {
+        "package_id": "proof-new-cube",
+        "package_file": "{repo}/Simulation/runs/runtime-proof/93cc05d6-7005-4d01-8fa1-cbbe7a2be238/model-packages/proof-new-cube/package.json",
+        "license": "CC0-1.0",
+        "instance_id": 3,
+        "asset_sha1": "31E0D1FF15A646082880B1553BE8ADFC8ECA3AD6"
+      }
+    ]
+  },
+  "prior_failed_acceptance": {
+    "schema_version": 1,
+    "status": "failed",
+    "evidence_label": "project-validated",
+    "current_module": "Challenge",
+    "goal_complete": false,
+    "engine": "UE 5.8.3 build 58210709",
+    "plugin_revision": "cef7be26f803b1728508218957ea9d1baf01400d",
+    "batch_acceptance": {
+      "schema_version": 1,
+      "run_id": "41589cdc-e929-4c42-a083-8034b20dc133",
+      "status": "failed",
+      "finished_at_utc": "2026-10-11T18:22:21.0571800Z",
+      "started_at_utc": "2026-10-11T18:20:40.2322885Z",
+      "error": "Expected aggregate exit code 2 for mixed successful/failed batch; got 0"
+    },
+    "batch_jobs": [
+      {
+        "manifest": "Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/corrupt/manifest.json",
+        "sha256": "c666a0f1e4c0539e1c0543dd22c93e3d911d5d807dd6336a19bb0cc0b020aca4",
+        "status": "failed",
+        "errors": [
+          {
+            "code": "unsupported_glb",
+            "location": "{repo}/Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/model-packages/corrupt/package.json#/asset",
+            "message": "instance_id=1; scenario objects/0; Invalid GLB v2 header or JSON chunk"
+          }
+        ],
+        "visible_pixel_counts": null
+      },
+      {
+        "manifest": "Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/missing/manifest.json",
+        "sha256": "fc33a0ee9bdac4fc6c10bbf81a66b150998a9395d81b0ada46c9d0ddbb2a16c4",
+        "status": "failed",
+        "errors": [
+          {
+            "code": "file_unreadable",
+            "location": "{repo}/Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/model-packages/does-not-exist/package.json",
+            "message": "instance_id=1; scenario objects/0; Cannot read JSON file"
+          }
+        ],
+        "visible_pixel_counts": null
+      },
+      {
+        "manifest": "Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/optional/manifest.json",
+        "sha256": "922a0d9963aff523635ea28c9d26ba620fd4764dd3cff85dfdeb68a9ab314d99",
+        "status": "success",
+        "errors": [
+          {
+            "code": "file_unreadable",
+            "location": "{repo}/Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/model-packages/absent/package.json",
+            "message": "instance_id=4; scenario objects/3; Cannot read JSON file"
+          }
+        ],
+        "visible_pixel_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "0": 262144
+        }
+      },
+      {
+        "manifest": "Simulation/runs/runtime-proof/41589cdc-e929-4c42-a083-8034b20dc133/valid/manifest.json",
+        "sha256": "2a37e71a48e1541404b5bd57e7ace060ae07796049890cf9d011d342aa10c652",
+        "status": "success",
+        "errors": [],
+        "visible_pixel_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "0": 262144
+        }
+      }
+    ],
+    "mask_experiments": [
+      {
+        "hypothesis": "lighting_enabled",
+        "verdict": "failed",
+        "run": "Simulation/runs/runtime-lighting-probe-45534892-39f5-4d0d-85ba-254bc014fa24",
+        "visible_pixel_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "0": 262144
+        },
+        "palette_exact": true,
+        "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+        "mask_sha256": "1f00301762b4d9182558fa70199e81ac94ff2ea030ad6fabe77adad1b4a1fd91",
+        "expected": "IDs 1 and 2 nonzero; ID 3 fully occluded",
+        "observed": "Only background 0"
+      },
+      {
+        "hypothesis": "independent_target",
+        "verdict": "failed",
+        "run": "Simulation/runs/runtime-target-probe-bc64157d-6c8f-4e6c-9e2b-8b066decea5f",
+        "visible_pixel_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "0": 262144
+        },
+        "palette_exact": true,
+        "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+        "mask_sha256": "1f00301762b4d9182558fa70199e81ac94ff2ea030ad6fabe77adad1b4a1fd91",
+        "expected": "IDs 1 and 2 nonzero; ID 3 fully occluded",
+        "observed": "Only background 0"
+      },
+      {
+        "hypothesis": "independent_capture_actor",
+        "verdict": "failed",
+        "run": "Simulation/runs/runtime-camera-probe-50126aba-61b5-4a43-9e8c-d22c51b435f7",
+        "visible_pixel_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "0": 262144
+        },
+        "palette_exact": true,
+        "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+        "mask_sha256": "1f00301762b4d9182558fa70199e81ac94ff2ea030ad6fabe77adad1b4a1fd91",
+        "expected": "IDs 1 and 2 nonzero; ID 3 fully occluded",
+        "observed": "Only background 0"
+      }
+    ],
+    "saved_material_inspection": {
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "emissive_node": "<Object '/Game/Runtime/M_InstanceLabel.M_InstanceLabel:MaterialExpressionVectorParameter_0' (0x000002184D1C5400) Class 'MaterialExpressionVectorParameter'>",
+      "vector_parameters": [
+        "InstanceColor"
+      ]
+    },
+    "editor_dll_block": {
+      "event_id": 3077,
+      "win32_error": 4551,
+      "local_time": "2026-10-12 02:28:01",
+      "policy_id": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}"
+    },
+    "doubtful_assumption": "Cooked unlit emissive replacement with HDR capture produces exact instance IDs under the current Shipping render settings.",
+    "next_action": "Observe actual cooked material and HDR capture behavior before another fix; separately verify aggregate failure process exit.",
+    "limits": [
+      "No valid instance mask",
+      "Mixed failed batch returns OS exit 0 instead of required 2",
+      "No dynamics or video",
+      "No second-machine portability proof"
+    ],
+    "cleanup": "Removed the failed independent-capture-actor experiment. Last packaged experiment differs from cleaned source; rebuild before resuming."
+  },
+  "diagnostic_observations": [
+    {
+      "label_shader_map_valid": true,
+      "label_unlit": true,
+      "materials": [
+        {
+          "id": 1,
+          "parameter_found": true,
+          "parameter_red": 0.003921568859368563,
+          "slots": 1,
+          "slot_zero_applied": true
+        },
+        {
+          "id": 2,
+          "parameter_found": true,
+          "parameter_red": 0.007843137718737125,
+          "slots": 1,
+          "slot_zero_applied": true
+        },
+        {
+          "id": 3,
+          "parameter_found": true,
+          "parameter_red": 0.011764707043766975,
+          "slots": 1,
+          "slot_zero_applied": true
+        }
+      ],
+      "hdr_max_r": 0,
+      "hdr_max_g": 0,
+      "hdr_max_b": 0,
+      "hdr_nonzero_red_pixels": 0
+    },
+    {
+      "label_shader_map_valid": true,
+      "label_unlit": true,
+      "materials": [
+        {
+          "id": 1,
+          "parameter_found": true,
+          "parameter_red": 0.003921568859368563,
+          "slots": 1,
+          "slot_zero_applied": true
+        },
+        {
+          "id": 2,
+          "parameter_found": true,
+          "parameter_red": 0.007843137718737125,
+          "slots": 1,
+          "slot_zero_applied": true
+        },
+        {
+          "id": 3,
+          "parameter_found": true,
+          "parameter_red": 0.011764707043766975,
+          "slots": 1,
+          "slot_zero_applied": true
+        }
+      ],
+      "hdr_max_r": 0.007843017578125,
+      "hdr_max_g": 0,
+      "hdr_max_b": 0,
+      "hdr_nonzero_red_pixels": 19922
+    }
+  ],
+  "fixes": {
+    "project_validated": "Capture RGB, replace materials, yield two engine ticks with frozen scene/camera, capture HDR mask, restore materials. Failed queues terminate with status 2 after synchronous output completion.",
+    "inference": "Render-state settling explains the same-frame replacement failure; exact internal UE path remains unisolated.",
+    "source_supported": [
+      "UE 5.8.3 Core/Private/Windows/WindowsPlatformMisc.cpp:1474-1521",
+      "UE 5.8.3 Launch/Private/Launch.cpp:146-204",
+      "UE 5.8.3 RHI/Public/RHISurfaceDataConversion.h:555-612"
+    ],
+    "cleanup": "Temporary observation flags/material overrides removed from source; ignored prototypes are under Saved/Debug or .setup-cache."
+  },
+  "limits": [
+    "Static frozen synchronization only; no motion or temporal-rendering guarantee",
+    "Editor DLL load blocked by local Code Integrity policy",
+    "Basilisk deployment, FFmpeg, realistic assets and video generation remain pending",
+    "No second-machine offline portability or throughput target established",
+    "Failed queues skip final engine destructor/config cleanup after outputs finish"
+  ]
+}

@@ -1,0 +1,17 @@
+重要：只用讀檔與寫檔工具完成；不要執行任何指令（python、git、powershell 都不要），你不需要先試跑。不准用任何手段繞過檢查；若規格有問題在回覆中列出。
+
+任務：新增 Simulation/tools/summarize_run.py（只新增這一個檔，不可改其他檔、不得刪除檔案、不要寫測試）。規格：05_v1執行計畫.md 的 T09 一節第 2 點。Python 3.13，只用 numpy 與標準函式庫，可 import 專案模組（from adapter.measurements import read_measurements 等，sys.path 加 Simulation）。
+
+介面：python Simulation/tools/summarize_run.py --run <渲染 run> [--ideal <理想層 run>] [--benchmark <benchmark.json>]；寫 <run>/acceptance-report.md 與 <run>/acceptance-report.json（同樣內容的結構化版本），並印出 md 路徑。也提供 def summarize(run_dir, ideal_dir=None, benchmark=None) -> dict。
+
+run 內可用的檔（真實格式請讀現有程式確認）：manifest.json（status、requested_duration_s、elapsed_world_s、total_wall_s、simulation_seconds_per_wall_second、trajectory_precompute_wall_s、native_finished_at_wall_s、consumer_drained_at_wall_s、native_session（captures、backpressure_ticks、capture_inactive_speed_x）、consumer（workers、packets_per_s）、run_config、events、per_camera_events、context_events、orbit_usable_filter、program_version；寫法見 Simulation/tools/run_autonomous_world.py）、timing.json、pipeline-observations.jsonl（每行 wall_s、world_elapsed_s、native_captures、consumed_captures、native_alive）、scenario.json（objects 有 instance_id、orbit_class）、capture/manifest.json（events 每筆有 directory、storage、frames；context_events 每筆有 observer_id、instance_id、first_visible_frame、last_visible_frame、visible_frames、directories；orbit_usable_filter.rejected_events）、capture/measurements/。理想層 run：events.jsonl（observer、instance_id、first_visible_frame、last_visible_frame）與 manifest.json（duration_s、fps）。
+
+報告內容（md 用繁中標題與表格；json 鍵用英文）：
+1. 概要：status、commit／tag、情境 id、觀測者數、目標數、模擬時長、牆鐘時間、模擬對牆鐘的速度。
+2. 資料大小（依類別，MB 與占比）：events_m1（m1_subset 事件資料夾）、events_full（full 事件資料夾）、measurements（capture/measurements）、world（world/）、native（native/，含 trajectory.bin）、other（其餘）；以及總量。另依 m1 每幀平均位元組推估「每模擬小時」的量。
+3. 各階段用時：軌跡準備、Unreal 跑完、consumer 收完、收尾（篩選、補欄位、驗證）各自的秒數（由 manifest 的 wall 時間點相減）。
+4. 瓶頸：依固定規則判斷並寫出依據。backpressure_ticks > 0 或 pipeline-observations 中 native_captures − consumed_captures 的最大值 ≥ run_config consumer.max_in_flight 的一半 → consumer（CPU／磁碟）；否則若有 --benchmark 就用其 recommendations.bottleneck；否則 renderer（GPU）。列出 backlog 最大值與 backpressure_ticks。
+5. 事件數：依軌道類別（scenario orbit_class；沒有就 unknown）列出 context_events 數、其中 visible_frames ≥ 2 的數、所在錄影事件被可定軌篩選保留的數；另列每台相機事件數、被篩選剔除數。
+6. 和理想層預期的比較（有 --ideal 時）：只取理想層中 first_visible_frame < 本 run 模擬影格數 的事件，依類別比較 可定軌事件數（理想 visible ≥ 2 幀 vs 渲染 visible_frames ≥ 2），列出比例與差異；註明理想層不考慮像素大小，差異的原因可用 tools/compare_events.py 逐影格歸因。
+7. 帶回清單：列出要帶回本機的小檔路徑（acceptance-report.md／.json、manifest.json、timing.json、validation.json、run-config.json、benchmark.json（若有）、Simulation/.setup-cache/environment-check.json（若存在））。
+輸出格式（繁中，100 字內）：新增檔案路徑與行數；最後一行列不確定項目。

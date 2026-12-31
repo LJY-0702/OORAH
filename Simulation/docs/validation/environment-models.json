@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "source_supported": "Pinned sources and notices recorded in SOURCE_CREDITS.md",
+  "inference": "Display appearance, static J2000 sky and ERA-only alignment are approximations",
+  "project_validated": {
+    "earth_stored_vertex_surface_error_max_m": 0.34426590140178615,
+    "star_count": 5070,
+    "star_stored_direction_chord_error_max": 4.417606512645231e-08,
+    "depth_control": {
+      "control-without-earth": {
+        "visible_pixels": 16,
+        "exists": true,
+        "instance_id": 1101
+      },
+      "occluded-by-earth": {
+        "visible_pixels": 0,
+        "exists": true,
+        "instance_id": 1101
+      }
+    },
+    "runtime_sha256": "0b1cd856df8275ad3a034eca669c3cf58ac1aa2cde07deadfa6a3abbf664a34d",
+    "demo": {
+      "output": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\earth-model-demo-checkpoint-c",
+      "status": "completed",
+      "frames": 60,
+      "fps": 30,
+      "resolution": [
+        512,
+        512
+      ],
+      "decoded_frames": 60,
+      "video_sha256": "e2ea7a5809e903109b3ccba955ceded9d38d55bf4fc5e292cf6629ef5a78666e",
+      "shipping_replay_seconds": 77.677,
+      "preserved_package_notices": [
+        "packages\\kenney-banana",
+        "packages\\nasa-bennu-shaped",
+        "packages\\nasa-landsat7",
+        "environment\\earth",
+        "environment\\starfield"
+      ],
+      "minimum_visible_pixels_by_id": {
+        "1101": 1370,
+        "1102": 1430,
+        "1103": 480
+      }
+    }
+  },
+  "limitations": [
+    "100 km cube is a discriminating calibration fixture, not a dataset target",
+    "Surface float error is not a bound on triangular tessellation or geolocation accuracy"
+  ],
+  "artifact_directory": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\environment-depth-checkpoint-c"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "backend": "NASA GMAT R2026a PrinceDormand78",
+  "cases": [
+    "circular",
+    "elliptic e=.01 inclined"
+  ],
+  "steps": 1200,
+  "duration_s": 5738.992815014798,
+  "max_position_error_m": 0.0005646196070572484,
+  "max_velocity_error_m_s": 5.490111382302463e-07,
+  "max_energy_relative_error": 1.217297309044986e-14,
+  "position_tolerance_m": 0.01,
+  "velocity_tolerance_m_s": 0.0001,
+  "initial_frame_roundtrip_m": 1e-05,
+  "epoch_drift_tolerance_s": 0.0001,
+  "frame": "EarthICRF aligned GCRF approximation, not apparent GCRS",
+  "evidence_label": "project-validated",
+  "gui_started": false
+}

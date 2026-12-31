@@ -1,0 +1,32 @@
+任務：實作 T13（tracklet 輸出與 6 種誤差注入接口），可改檔。只能新增或修改下列檔：
+- Simulation/tools/build_tracklets.py（新增）
+- Simulation/blocks/errors.py（新增）
+- Simulation/contracts/schemas/errors-1.schema.json（新增，JSON Schema draft 2020-12，additionalProperties false）
+- Simulation/contracts/errors-default.json（新增：全部 enabled false 的範例設定，參數填 01 的預設值）
+- Simulation/tools/verify_ideal_measurements.py（只改：from tools.build_truth_tracklets import build 改成 from tools.build_tracklets import build，呼叫 build(out, 10) 改成 build(out, 'ideal', min_frames=10)；回傳 dict 必須有 tracklets 鍵 = tracklet 數）
+不可碰其他檔，不得刪除任何檔案（舊的 tools/build_truth_tracklets.py 由呼叫者搬到 archive，你不要動它）。
+規格：05_v1執行計畫.md 的 T13 一節。驗收測試已寫好，接口與誤差模型都定義在裡面，請先讀並讓它通過：Simulation/tools/verify_tracklets_errors.py（尤其是檔頭與 A、B 兩段描述的接口）。
+
+資料（真實）：
+- 理想 run：manifest.json（有 status completed、scenario 路徑字串、fps、total_frames）、ideal/l1-HHHH.npz（measurement_id, frame, observer, ra_rad, dec_rad, u_px, v_px）、ideal/truth-HHHH.npz（measurement_id, instance_id, range_m, …）。同一個 HHHH 的 l1 與 truth 以 measurement_id 對應（照 Simulation/tools/build_truth_tracklets.py 的 searchsorted 寫法）。理想層沒有存觀測者位置：用 from blocks.trajectory_reader import TrajectoryReader 讀 scenario 旁邊的 trajectory（manifest.json 的 trajectory 欄位是路徑），觀測者實體索引 = len(objects) + observer；pos, _ = reader.sample(t, 索引陣列)；t = frame/fps。
+- 渲染 run：scenario.json、capture/measurements/（用 from adapter.measurements import read_measurements 讀；欄位 observer（index.json observers 名稱清單的索引）、frame、t、target（mask value = objects 索引+1）、u、v、pixels、obs_pos_m、obs_quat_xyzw；table_version 2 時另有 instance_id）。只取 pixels > 0 且 u、v 有限的列；observer 轉成 scenario observers 的索引（依 observer_id）。
+- 相機：scenario observers[i].camera 有 width、height、horizontal_fov_deg、body_from_camera.quaternion_xyzw。fx = width/(2·tan(radians(hfov)/2))，fy = fx。像素→相機座標方向：x = (u − width/2)/fx，y = (v − height/2)/fy，z = 1（CV：X 右、Y 下、Z 前），正規化。世界方向 = R_body(obs_quat_xyzw) @ R_cam(body_from_camera) @ 相機方向；from blocks.ideal_geometry import quat_matrix（四元數 xyzw → 3×3）。赤經 = atan2(y, x) mod 2π，赤緯 = asin(z)（與理想層 IdealGeometry.evaluate 相同）。
+- 相機姿態（誤差注入用，兩種來源都用這個）：from blocks.ideal_geometry import Cameras；Rwc, _ = Cameras(scenario 的 observers).pose(t, observer)；視軸 = Rwc[..., :, 2]，相機 x、y 軸 = Rwc[..., :, 0]、Rwc[..., :, 1]。
+
+1. blocks/errors.py：每種誤差一個 RealismBlock 子類（from blocks.base import RealismBlock），name 分別為 angle_noise、missed_detection、false_alarm、timestamp、observer_position、attitude；run(data, ctx) 讀寫同一個欄位 dict（t、frame、observer、los（(N,3) 單位向量）、obs_pos_m、instance_id、source_row、is_false_alarm），只能用 ctx[rng]（numpy Generator）產生亂數，ctx 另有 cameras（Cameras 物件）、fps、total_frames、n_observers、width、height、fx。模型照驗收腳本 B 段：
+   - angle_noise：在 los 的兩個正交切向（用固定規則建基底，例如與 z 軸或 x 軸外積）各加 N(0, σ)，再正規化。
+   - missed_detection：真實列（is_false_alarm 為 False）以 probability 丟掉。
+   - false_alarm：對每個觀測者、每個影格 0..total_frames−1 抽 Poisson(mean)；每個假警報的像素 (u,v) 在影像內均勻，用該觀測者在 t=frame/fps 的相機姿態轉成 los；instance_id = −1、source_row = −1、is_false_alarm True；obs_pos_m 用真實觀測者位置（由 ctx[observer_position_fn](t, observer) 提供）。
+   - timestamp：t += N(0, σ)。
+   - observer_position：每個觀測者抽一個殘差向量（長度均勻在 [min, max]、方向均勻），隨時間做小幅隨機漂移，但每列的殘差長度都夾在 [min, max]；obs_pos_m += 殘差。
+   - attitude：每列在相機 x、y、z 軸各轉 N(0, σ_pitch)、N(0, σ_yaw)、N(0, σ_roll)（小角度旋轉 los ← los + ω×los 再正規化，ω 在世界座標 = σ 抽樣值乘對應相機軸）。
+   - 角秒換弧度 = π/(180·3600)。
+   - def chain_from_config(cfg) -> list：依固定順序 observer_position、attitude、angle_noise、timestamp、missed_detection、false_alarm，只回傳 enabled 的區塊。
+2. build_tracklets.py：
+   - build(run_dir, source, errors=None, min_frames=2) -> dict，照驗收腳本 A 段：讀資料 → 組成上面的欄位 dict（los 由 ra/dec 換算，ideal 來源的 ra/dec 直接取 l1）→ errors 不為 None 時讀設定（dict 或 JSON 路徑；先用 contracts.validate 以外的方式：直接用 jsonschema 不可用，所以手動檢查鍵與型別，不合法就 ValueError）→ 用 np.random.default_rng(cfg[seed]) 依序執行 chain → 由 los 算 ra、dec → 依 (observer, instance_id, frame) 排序，oracle 分組（同觀測者、同 instance_id、frame 連續；假警報不分組）→ 至少 min_frames 點才成段 → 每段 ra_rate、dec_rate 用 np.polyfit(t, unwrap(ra), 1)[0] 與 np.polyfit(t, dec, 1)[0] → 寫出 tracklets.npz、truth.npz、measurements.npz、manifest.json（manifest 記 source、grouping oracle、min_frames、errors 全文或 None、seed、計數、from adapter.provenance import git_state 的 commit）。
+   - **無 errors 與 errors 全部關閉時，輸出陣列必須逐位元相同**：兩條路徑要走同一段程式，chain 為空時不得改動任何陣列，也不得因為建立 rng 而改變排序。
+   - 輸出資料夾已存在就 FileExistsError；先寫到同層的 <名稱>.partial/ 再 os.replace 改名。
+   - CLI：--run、--source、--errors、--min-frames，有進度輸出。
+3. errors-1.schema.json 與 errors-default.json：欄位照驗收腳本 B 段；預設值 angle_noise 1 角秒、missed_detection 0、false_alarm 0、timestamp 0、observer_position 0.085 到 5 m、attitude 1/1/10 角秒，全部 enabled false，seed 0。
+4. 不要執行任何 shell 指令（會被拒絕），不要寫測試或自我檢查；檢查由呼叫者負責。
+輸出格式（繁中，150 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "aaa0e31e-f6b6-4285-95c3-7e603cd08ed4",
+  "status": "passed",
+  "started_at_utc": "2026-10-11T17:36:56.8830649Z",
+  "endpoint": "http://127.0.0.1:8000/mcp",
+  "asset_path": "/Game/Validation/MPC_BastionFoundationValidation",
+  "steps": [
+    {
+      "toolset": "editor_toolset.toolsets.scene.SceneTools",
+      "response_file": "00-get_current_level.json",
+      "tool": "get_current_level"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.asset.AssetTools",
+      "response_file": "01-exists.json",
+      "tool": "exists"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.asset.AssetTools",
+      "response_file": "02-get_metadata_tags.json",
+      "tool": "get_metadata_tags"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.asset.AssetTools",
+      "response_file": "03-update_metadata_tags.json",
+      "tool": "update_metadata_tags"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.asset.AssetTools",
+      "response_file": "04-save_assets.json",
+      "tool": "save_assets"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.asset.AssetTools",
+      "response_file": "05-is_dirty.json",
+      "tool": "is_dirty"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.asset.AssetTools",
+      "response_file": "06-get_metadata_tags.json",
+      "tool": "get_metadata_tags"
+    },
+    {
+      "toolset": "editor_toolset.toolsets.scene.SceneTools",
+      "response_file": "07-get_current_level.json",
+      "tool": "get_current_level"
+    }
+  ],
+  "asset_sha256": "07b4926e5bc5fea05271dc1953900d97e1d8625102034e7461b5b77e537a27ff",
+  "asset_bytes": 1442,
+  "interactive_level_before": "/Temp/Untitled_1",
+  "interactive_level_after": "/Temp/Untitled_1",
+  "fresh_process": {
+    "status": "passed",
+    "pid": 29444,
+    "asset_path": "/Game/Validation/MPC_BastionFoundationValidation",
+    "asset_class": "MaterialParameterCollection",
+    "metadata": {
+      "Bastion.ProbeId": "aaa0e31e-f6b6-4285-95c3-7e603cd08ed4",
+      "Bastion.ValidationOnly": "true",
+      "Bastion.FoundationVersion": "1"
+    },
+    "asset_sha256": "07b4926e5bc5fea05271dc1953900d97e1d8625102034e7461b5b77e537a27ff",
+    "engine_version": "5.8.3-58210709+++UE5+Release-5.8"
+  },
+  "finished_at_utc": "2026-10-11T17:37:26.1799796Z",
+  "evidence_label": "project-validated",
+  "editor_build": {
+    "status": "Succeeded",
+    "target": "BastionSimEditor Win64 Development",
+    "log_sha256": "a511e1b71cee8a5a568c6435750711816f67744f305e7cbd212ef510b2906c56",
+    "log": "BastionSim/Saved/Logs/phase1-build.log"
+  },
+  "limits": [
+    "Editor automation and persistence only; no Shipping or rendering validation",
+    "Basilisk import blocked by Windows Code Integrity; FFmpeg not installed"
+  ]
+}

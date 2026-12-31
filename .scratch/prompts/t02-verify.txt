@@ -1,0 +1,29 @@
+任務：新增驗收腳本 Simulation/tools/verify_benchmark.py，可改檔（只新增這一個檔）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T02 做硬體跑分並算出建議設定。規格見 05_v1執行計畫.md 的 T02 一節。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report、啟動與結束子程序）：Simulation/tools/verify_bug_report.py。Python 3.13，只用標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. python Simulation/tools/benchmark_hardware.py --output <新目錄> [--fixture <封包 fixture>] [--scenario <高密度情境>] [--gpu-seconds 60] [--disk-gb 2]
+   寫 <output>/benchmark.json：
+   {schema: bastion.benchmark/1, machine: {cpu, logical_cores, gpu, vram_mb, ram_total_mb},
+    cpu: {fixture, packets, points: [{workers, packets_per_s}], knee_workers, max_packets_per_s},
+    gpu: {scenario, seconds, captures, captures_per_s, gpu_util_mean_pct, vram_used_peak_mb},
+    ram: {world_peak_mb, available_mb},
+    disk: {path, written_mb, mb_per_s, free_gb},
+    recommendations: {consumer_workers, capture_capacity, spool_capacity, parallel_worlds, bottleneck},
+    rules: [字串清單，說明每個建議值的固定規則]}
+   bottleneck 是 cpu、gpu、ram、disk 之一。建議值全為整數。另寫 <output>/run-config-recommended.json（bastion.run-config/1，consumer.workers = consumer_workers，其餘照預設）。
+B. 建議設定執行 10 分鐘：python Simulation/tools/run_autonomous_world.py --scenario <s> --output <新目錄> --duration 600 --config <output>/run-config-recommended.json --capture-capacity <capture_capacity> --spool-capacity <spool_capacity> --allow-dirty。
+
+資料（真實）：
+- 封包 fixture 預設 Simulation/outputs/autonomous-fixtures/packets-t01-50x500-60s；高密度情境預設 Simulation/outputs/t01-tracer-20261106b/scenario.json（50×500）。
+- 10 分鐘實跑的情境：--long-scenario 預設 Simulation/outputs/t04-scenario-5x50/scenario.json（v1 驗收用的 5×50）。
+
+判準：
+1. schema：跑第一次 benchmark（輸出到暫存 bench_1），benchmark.json 有上面全部鍵、型別正確；cpu.points 的 workers 依序為 1、2、4…（2 的次方）直到 ≥ logical_cores 為止的最後一個 ≤ logical_cores 的值，再加上 logical_cores 本身（若不是 2 的次方）；knee_workers 在 points 的 workers 中；recommendations 全為正整數且 bottleneck 合法；rules 至少 4 條；run-config-recommended.json 能被 from tools.run_config import load_run_config 讀取且 consumer.workers == consumer_workers。
+2. repeatable：再跑一次（bench_2）；兩次 recommendations 完全相同；原始數字 cpu.max_packets_per_s、gpu.captures_per_s、ram.world_peak_mb、disk.mb_per_s 兩兩相差 ≤ 10%（|a−b|/max(a,b)）。回報兩次的數字與相差比例。
+3. progress：兩次執行的 stdout 或 stderr 中，四個項目（cpu、gpu、ram、disk）各至少出現一行含百分比（數字加 %）的進度。
+4. recommended_10min：用 bench_1 的建議設定照 B 跑 10 分鐘；manifest status completed；native.stderr.log 與 native.stdout.log 都沒有 Cannot enqueue；回報 native_session.backpressure_ticks 與 manifest.consumer.packets_per_s。
+5. no_leftover：bench 結束後輸出目錄底下沒有大於 1 MB 的磁碟測試暫存檔殘留（2 GB 測試檔在量完後要截斷成 0 位元組或移到 bench 輸出內的 _rejected/ 後截斷；不刪除）。
+
+報告寫到 Simulation/docs/validation/benchmark.json（--report 可改），結構同 verify_bug_report.py；暫存放 Simulation/outputs/verify-benchmark-<時間戳>/；任何情況都不刪除檔案；結束前確保自己啟動的程序都已結束；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

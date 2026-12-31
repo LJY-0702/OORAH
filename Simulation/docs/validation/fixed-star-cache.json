@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "real Astronomy fixed-star cache across 30 days; not 30-day world run",
+  "star_count": 5017,
+  "identical_star_array": true,
+  "sun_moves": true,
+  "moon_moves": true
+}

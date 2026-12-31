@@ -1,0 +1,19 @@
+重要：只用讀檔與寫檔工具完成；不要執行任何指令（powershell、gh、git、python 都不要），你不需要先試跑。不准用任何手段繞過檢查；若規格有問題在回覆中列出。
+
+任務：新增兩個 PowerShell 腳本（只新增這兩個檔，不可改其他檔、不得刪除檔案、不要寫測試）：Simulation/tools/Ensure-LabEnvironment.ps1 與 Simulation/tools/Publish-LabRuntime.ps1。規格：05_v1執行計畫.md 的 T09 一節第 4 點（實驗室環境，D5）與第 4 節 D5。兩個腳本都必須能在 Windows PowerShell 5.1 與 PowerShell 7 執行：第一行 #requires -Version 5.1；不要用 ?? ?. 三元運算子 && ||、-Encoding utf8NoBOM、ForEach-Object -Parallel；寫 JSON 用 [IO.File]::WriteAllText(path, text, (New-Object Text.UTF8Encoding $false))；讀 JSON 用 Get-Content -Raw | ConvertFrom-Json。
+
+既有參考：Simulation/dependencies/*.lock.json（各自的格式，請逐一讀）、Simulation/tools/Setup-*.ps1（都是「沒有才下載、比對固定雜湊」，需要 PowerShell 7；Ensure 呼叫它們時用 pwsh -NoProfile -ExecutionPolicy Bypass -File，找不到 pwsh 就把該項標成缺少並說明需要 PowerShell 7）、Simulation/tools/Check-WindowsRuntime.ps1、Simulation/tools/Setup-Gmat.ps1、Simulation/.setup-cache 的目錄結構（讀 Setup 腳本推斷每項安裝到哪裡）。python embed 目前沒有 Setup 腳本，lock 檔是 Simulation/dependencies/python-runtime.lock.json（url、sha256、python_exe_sha256），安裝位置 Simulation/.setup-cache/python313-embed/。
+
+1. Publish-LabRuntime.ps1 -Tag <tag> [-RuntimeDir <dir>（預設 Simulation/dist/runtime-autonomous-async-v8）] [-OutDir <dir>（預設 Simulation/outputs/release）] [-Upload]
+   - 把 <RuntimeDir>/Windows 壓成 <OutDir>/BASTION-runtime-<RuntimeDir 名稱>-win64.zip（Compress-Archive；zip 內最上層是 Windows/）；算 zip 的 SHA-256 與 Windows/BastionSim/Binaries/Win64/BastionSim-Win64-Shipping.exe 的 SHA-256。
+   - 寫 Simulation/dependencies/runtime.lock.json：{schema_version: 1, tag, asset（zip 檔名）, bytes, sha256, runtime_dir（RuntimeDir 名稱）, runtime_exe_sha256, install_to: Simulation/dist/<RuntimeDir 名稱>}。
+   - 沒給 -Upload 時只做到這裡，印出下一步（提交 lock 檔並合併 PR → 打 tag → 再以 -Upload 執行）。
+   - 給 -Upload 時：先確認 lock 檔已提交（git status --porcelain 對這個檔沒有輸出）、tag 存在（git rev-parse <tag>），否則停下報錯；以 gh release create <tag> <zip> --prerelease --title <tag> --notes <說明> 上傳（release 已存在就用 gh release upload <tag> <zip> --clobber）；上傳後 gh release download <tag> -p <asset> -D <暫存資料夾> 下載回來比對 SHA-256，不符就報錯。
+   - 全程有進度輸出。zip 超過 2 GiB 就停下報錯（GitHub 單一附件上限）。
+2. Ensure-LabEnvironment.ps1 [-CheckOnly] [-OutputDisk <路徑，預設 Simulation/outputs>] [-MinFreeGB 450]
+   - 依序檢查下列項目，每項印一行 [n/總數 百分比] 名稱：OK，跳過／缺少→下載中／錯誤：原因；最後寫 Simulation/.setup-cache/environment-check.json：{checked_utc, check_only, items: [{name, status（ok／installed／missing／error）, detail}], missing: [名稱清單], ok: bool}，並以 0（全部 ok 或 installed）或 1 結束。
+   - 項目：(a) PowerShell 7（pwsh 存在）、Git、gh 且 gh auth status 成功：只報錯，不安裝；(b) 輸出磁碟剩餘 ≥ MinFreeGB：只報錯；(c) python embed：python.exe 存在且 SHA-256 = python_exe_sha256 → ok；缺少就下載 zip 到 Simulation/.setup-cache/downloads/、比對 sha256、Expand-Archive 到 python313-embed/，再比對 python.exe 雜湊；(d) GMAT、天文資料、環境素材、mask 解碼、schema 驗證器、FFmpeg：依各自 lock 檔判斷已安裝的檔是否存在且雜湊正確（讀對應 Setup 腳本找安裝路徑與要比的雜湊），是就 ok；缺少就呼叫對應的 Setup-*.ps1，結束後再檢查一次；(e) VC++ runtime：執行 Check-WindowsRuntime.ps1（若它需要 PowerShell 7 就用 pwsh），失敗只報錯並印出微軟官方 VC++ 可轉散發套件下載頁網址，不安裝；(f) Unreal runtime：讀 Simulation/dependencies/runtime.lock.json；<install_to>/Windows/BastionSim/Binaries/Win64/BastionSim-Win64-Shipping.exe 存在且 SHA-256 = runtime_exe_sha256 → ok；缺少就 gh release download <tag> -p <asset> -D Simulation/.setup-cache/downloads、比對 sha256、Expand-Archive 到 <install_to>，再比對 exe 雜湊。
+   - 雜湊不符（不論是已存在的檔或剛下載的檔）：立刻停止整個腳本並報錯（列出檔案、期望與實際雜湊），保留檔案供檢查，不重新下載、不覆蓋。
+   - -CheckOnly：只檢查不下載也不呼叫 Setup 腳本，缺少的列入 missing，仍寫 environment-check.json。
+   - 已存在且雜湊正確時不得有任何網路請求。
+輸出格式（繁中，150 字內）：每個檔做了什麼；最後一行列不確定項目。

@@ -1,0 +1,18 @@
+{
+  "evidence_kind": "project-validated",
+  "passed": true,
+  "scope": "native six-face rotation, edge view, camera translation and target mask fixture",
+  "centre_brightness": [
+    195,
+    195,
+    195,
+    195,
+    195,
+    195,
+    192
+  ],
+  "translation_star_pixels_identical": true,
+  "translation_max_rgb_delta": 2,
+  "target_pixels": 104,
+  "scene_initializations": 1
+}

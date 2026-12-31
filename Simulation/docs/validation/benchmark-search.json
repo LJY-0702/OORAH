@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "platform": "win32",
+  "not_measured_here": [
+    "real --full-scan comparison",
+    "5 minute target"
+  ],
+  "checks": {
+    "exact_curves": {
+      "status": "PASS",
+      "detail": "19980 curve and guess pairs, different answers = 0 (limit 0)"
+    },
+    "special_curves": {
+      "status": "PASS",
+      "detail": "flat, 16 cores: 1 (5 replays), flat, 128 cores: 1 (7 replays), one core: 1 (1 replays), always rising, 128 cores: 60 (2 replays), always rising, 64 cores: 60 (3 replays), always falling, 128 cores: 1 (7 replays), laptop: 8 (13 replays), lab computer: 8 (4 replays)"
+    },
+    "noisy_curves": {
+      "status": "PASS",
+      "detail": "3240 curves; 2 %: 0 differ (limit 0); 5 %: 2 differ, two full scans of the same computer differ in 290"
+    },
+    "cost": {
+      "status": "PASS",
+      "detail": "lab computer 4 replays (limit 4; full scan 18); close choice: replays per worker count {2: 1, 4: 3, 8: 3, 16: 1}"
+    },
+    "gpu_disk": {
+      "status": "PASS",
+      "detail": "clear: 1 runs, 1 writes; GPU near 90/2 %: 3 runs, 1 writes; disk near 2 worlds: 3 runs, 3 writes; all equal to the full scan"
+    },
+    "reuse": {
+      "status": "PASS",
+      "detail": "second run: 0 measurements, 0.03 s (limit 5); --force and --full-scan measure again"
+    },
+    "changes": {
+      "status": "PASS",
+      "detail": "8 hardware fields, 2 runtime files, 2 rule changes, 3 settings, another computer: all measured again"
+    },
+    "bad_records": {
+      "status": "PASS",
+      "detail": "26 damaged records and 1 foreign record: 0 used as a result; foreign record moves the guess for 32 threads from 16 to 4"
+    },
+    "failures": {
+      "status": "PASS",
+      "detail": "replay, GPU and disk failures, forced and then plain: 6 of 6 exit with the error and write no result"
+    },
+    "lab_checks": {
+      "status": "PASS",
+      "detail": "same recommendations: pass, other workers: fail; 0 s: pass, 301 s: fail"
+    },
+    "second_run": {
+      "status": "PASS",
+      "detail": "exit 0 in 1.58 s (limit 5)"
+    }
+  }
+}

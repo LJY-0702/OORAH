@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437",
+  "scenario": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\t01-tracer-20261106b\\scenario.json",
+  "duration": 30.0,
+  "checks": {
+    "consumer_fault": {
+      "value": {
+        "exit_code": 1,
+        "manifest_status": "failed",
+        "bug_md_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\lab-reports\\run_consumer\\BUG.md",
+        "bug_md_size_bytes": 2892,
+        "first_error_snippet": "RuntimeError: BASTION_FAULT injected consumer failure at capture 20"
+      },
+      "threshold": "Runner exits non-zero under BASTION_FAULT=consumer@20; manifest status == 'failed'; <temp>/lab-reports/<run-id>/BUG.md exists (<1MB) with 9 fields, '已嘗試過的處理' empty, other 8 non-empty, and '第一個錯誤' contains 'BASTION_FAULT injected consumer failure'",
+      "passed": true,
+      "detail": "Runner failed as expected (exit code 1); manifest status=failed; BUG.md verified (2892 bytes) with injected message."
+    },
+    "native_fault": {
+      "value": {
+        "exit_code": 1,
+        "manifest_status": "failed",
+        "bug_md_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\lab-reports\\run_native\\BUG.md",
+        "bug_md_size_bytes": 2740,
+        "first_error_snippet": "RuntimeError: BASTION_FAULT injected native failure at 10.000 s (world frame 300)"
+      },
+      "threshold": "Runner exits non-zero under BASTION_FAULT=native@10; manifest status == 'failed'; <temp>/lab-reports/<run-id>/BUG.md exists (<1MB) with 9 fields and '第一個錯誤' contains 'BASTION_FAULT injected native failure'",
+      "passed": true,
+      "detail": "Runner failed as expected (exit code 1); manifest status=failed; BUG.md verified (2740 bytes) with injected native failure."
+    },
+    "vanish_ps_wait": {
+      "value": {
+        "ps_exit_code": 0,
+        "manifest_exists": false,
+        "manifest_completed": false,
+        "bug_md_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\lab-reports\\run_vanish\\BUG.md",
+        "first_error_snippet": "runner 結束但沒有寫出 manifest.json（程序被終止或直接結束）"
+      },
+      "threshold": "Start-AutonomousWorld.ps1 with -Wait and BASTION_FAULT=vanish@20 terminates without completed manifest; BUG.md exists (<1MB) with 9 fields and non-empty '第一個錯誤'",
+      "passed": true,
+      "detail": "Start-AutonomousWorld.ps1 -Wait completed; no completed manifest; BUG.md verified with 9 fields and non-empty first error."
+    },
+    "multi_world": {
+      "value": {
+        "multi_world_exit_code": 1,
+        "subworld_bug_reports": {
+          "world-01": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\lab-reports\\world-01\\BUG.md",
+          "world-02": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\lab-reports\\world-02\\BUG.md"
+        },
+        "injected_message_verified": true
+      },
+      "threshold": "run_autonomous_worlds.py with BASTION_FAULT=consumer@20 produces BUG.md for both child worlds, and '第一個錯誤' in each contains 'BASTION_FAULT injected consumer failure'",
+      "passed": true,
+      "detail": "Multi-world completed with 2 subworlds verified: ['world-01', 'world-02']; each BUG.md contains injected failure."
+    },
+    "reproduce": {
+      "value": {
+        "consumer": {
+          "exit_code": 1,
+          "target_dir": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\run_consumer-repro-20261115_212447",
+          "manifest_status": "failed",
+          "error_message_snippet": "BASTION_FAULT injected consumer failure at capture 20"
+        },
+        "native": {
+          "exit_code": 1,
+          "target_dir": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-bug-report-20261115T212437\\run_native-repro-20261115_212522",
+          "manifest_status": "failed",
+          "error_message_snippet": "BASTION_FAULT injected native failure at 10.000 s (world frame 300)"
+        }
+      },
+      "threshold": "Reproduction command extracted from BUG.md (both consumer and native) executed via powershell exits non-zero, and new run's manifest error.message contains the injected failure string",
+      "passed": true,
+      "detail": "Both consumer and native reproduction commands successfully reproduced the injected faults."
+    },
+    "no_fault_no_report": {
+      "value": {
+        "exit_code": 0,
+        "manifest_status": "completed",
+        "bug_md_found": false
+      },
+      "threshold": "Runner without BASTION_FAULT runs 10s and exits 0; manifest status == 'completed'; no BUG.md exists for this run under <temp>/lab-reports",
+      "passed": true,
+      "detail": "Clean run finished successfully (status=completed); verified no BUG.md generated."
+    }
+  }
+}

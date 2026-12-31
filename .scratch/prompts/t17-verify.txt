@@ -1,0 +1,39 @@
+不要執行任何指令。只用讀檔與寫檔工具。程式碼裡呼叫的指令是給之後執行用的,不要先試跑。
+
+任務:新增驗收腳本 C:\Users\USER\Desktop\BASTION\Simulation\tools\verify_storage_slim.py(這個檔還不存在,不要去找,直接寫完整檔案);並在 Simulation\tools\verify_all.py 的 REGISTRY 的 gmat 區段加一行登記。只准改這兩個檔。
+
+背景:票 T17 儲存瘦身,規格在 C:\Users\USER\Desktop\BASTION\05_v1執行計畫.md 的「### T17 儲存瘦身」一節,先讀它。被測的程式還沒寫:Simulation\adapter\fsutil.py、Simulation\tools\output_hygiene.py 都還不存在(不要去找);consumer_worker.process_packet 的 compress_level 參數、build_tracklets._save_npz 也還不存在。所以這支腳本現在跑一定失敗(import 失敗或判準不過),這是預期的。
+
+被測接口(照這個寫,不要自己改名):
+- from adapter.fsutil import link_or_copy, link_tree
+  link_or_copy(src: Path, dst: Path) -> str,回傳 'link' 或 'copy'。link_tree(src_dir: Path, dst_dir: Path) -> dict,回傳 {'link': n, 'copy': m};dst_dir 必須不存在。
+  fsutil 內部用 os.link;測試 copy 退路時,用 unittest.mock.patch('adapter.fsutil.os.link', side_effect=OSError('cross-device')) 。
+- from adapter.trajectory import build(scenario_path, output, duration, step=2) — 會寫 <output>/trajectory.bin。現行程式在 Simulation\adapter\trajectory.py 第 48 行起、第 122–130 行開檔(open wb + memmap r+)。
+- from tools.output_hygiene import retire
+  retire(outputs_dir: Path, trash_root: Path, keep: int = 1, apply: bool = False) -> dict,回傳至少 {'moved': [相對於 outputs_dir 的資料夾名清單], 'kept': [...], 'skipped_locked': [...]}。搬到 trash_root/Simulation/outputs/<名稱>,在 trash_root/清單.md 追加:一行 ## 標題,然後每個項目一行以 '- ' 開頭,最後一行 '共 N 項。'。
+- from adapter.consumer_worker import process_packet
+  現行簽名 process_packet(path, n_targets, scratch_dir) -> dict,在 Simulation\adapter\consumer_worker.py 第 16 行;新增關鍵字參數 compress_level: int = 1。輸出寫到 scratch_dir/<capture_index 9 位數>/rgb.png、mask.png、aux.png;回傳的 dict 內有 frame_rows 產生的列(讀檔確認實際鍵名)。
+  封包格式照 consumer_worker.py 第 16–30 行與 Simulation\adapter\spool.py 的 read_packet:4 byte 小端長度 + JSON meta(至少 width、height、capture_index,另讀程式確認還需要哪些鍵)+ 像素資料:前 pixels*4 byte 是 BGRA,接著 pixels*2 byte 的 uint16 主 mask,再 pixels*2 byte 的 uint16 輔助 mask。讀 spool.py 確認 read_packet 需要的檔案外框(若有),合成封包時照它寫。
+- from tools.build_tracklets import _save_npz(path, **arrays)。
+
+判準(每項印出數值與門檻,PASS/FAIL;腳本最後印總結;任一 FAIL 回傳碼 1;--report <json> 寫出結果,格式照 Simulation\tools\verify_tracklets_errors.py 的報告格式):
+1. link_or_copy / link_tree:在 tempfile.mkdtemp(dir=Simulation/outputs 的上層同磁碟位置,例如 Simulation/.cache)建來源樹(含子資料夾、3 個檔、其中一個 1 MB 隨機)。link_or_copy 回傳 'link' 且 os.path.samefile 為真、內容相同;patch os.link 丟 OSError 時回傳 'copy'、內容相同、samefile 為假。link_tree 的相對檔案清單與每檔 SHA-256 和來源相同,回傳計數總和 = 檔案數;dst_dir 已存在時要丟例外。
+2. 原地寫入防護:用情境 Simulation/outputs/t01-tracer-20261106b/scenario.json(不存在就把這項標為 SKIP 並說明,不算 FAIL)。在暫存的 output/ 下先放一個 decoy 檔 X(隨機 64 KB),用 os.link 讓 output/trajectory.bin 成為 X 的硬連結;呼叫 build(scenario, output, duration=4)。判準:X 的 SHA-256 不變、output/trajectory.bin 存在且與 X 不是同一檔、output 下沒有殘留 .tmp。
+3. retire:暫存目錄裡造 outputs/,內含 verify-alpha-20261115T010101、verify-alpha-20261115T020202、verify-alpha-20261116T030303、verify-beta-20261115-040405、verify-beta-20261116-004714、verify-gamma-20261115T050505、verify-gamma-20261115T060606(這個舊的放一個 run.lock)、verify-gamma-20261116T070707、t04-trigger-5x50、_records,每個資料夾放 2–3 個小檔(含子資料夾)。另一個暫存 trash/。
+   (a) apply=False:outputs 與 trash 完全沒變(比對檔案清單)。
+   (b) apply=True:alpha、beta、gamma 各只剩最新一份;verify-gamma-20261115T060606(有 run.lock)不動且出現在 skipped_locked;t04-trigger-5x50、_records 不動;搬移前後 outputs+trash 的檔案總數與總位元組相同;清單.md 存在、以 '- ' 開頭的行數 = moved 數量(應為 3:alpha 兩份 + beta 一份 + gamma 的 20261115T010101 不存在,請自己數清楚:alpha 2、beta 1、gamma 0 因為舊的那份有 lock,總共 3)、最後一行 '共 3 項。'。
+   (c) 再 apply 一次:moved 為空、清單.md 沒有新增項目行。
+   (d) 目的地衝突:在新的暫存環境中,先在 trash/Simulation/outputs/ 放一個同名資料夾,apply 要丟例外,而且 outputs 完全沒變(一個都不搬)。
+4. PNG:用 numpy 亂數(固定 seed)造 64×48 的封包:BGRA 隨機、主 mask 有 2 個目標(id 1、2 各一塊矩形)、輔助 mask 同主 mask 加一塊 id 3;n_targets=3。分別用 compress_level=1 與 6 處理到兩個暫存 scratch_dir。判準:三張 PNG 用 PIL 讀回的像素陣列逐一相同;回傳的列相同;等級 6 的三檔總位元組 <= 等級 1。
+5. _save_npz:寫入 float64、int32、uint16、bool 各一個陣列;zipfile 讀出每個成員 compress_type == zipfile.ZIP_DEFLATED;np.load 讀回值與 dtype 相同。
+
+其他要求:
+- 檔頭 docstring 寫用途與 5 項判準;sys.path 加入 Simulation 根目錄(照 verify_tracklets_errors.py 的寫法)。
+- 暫存目錄結束時不要刪除(專案禁止刪除),改成印出暫存路徑;暫存放在 Simulation/.cache/verify-storage-slim-<時間>/ 下(這個資料夾已被 gitignore)。
+- 進度:每項開始印 [i/5] 與名稱。
+- 每項用 try/except 包住,例外記為 FAIL 並印出 traceback 最後幾行,繼續下一項。
+- verify_all.py REGISTRY gmat 區段加:dict(name="storage_slim", tier="gmat", args=["--report", "{tmp}/storage-slim.json"], note="T17; item 2 needs Simulation/outputs/t01-tracer-20261106b"),照現有行的對齊方式。
+- 不准用自訂 __eq__ 或特殊物件繞過比較;判準與規格不符時在回覆列出,不要自行放寬。
+- 檔案用 UTF-8、LF 換行。
+
+輸出格式(繁中,150 字內):改了哪些檔、行數、你不確定的接口假設(特別是封包外框與回傳列的鍵名)。不要貼檔案內容。

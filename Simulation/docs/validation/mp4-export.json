@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "scope": "sampled frozen local truth replay; no dynamics",
+  "source_scene": "{repo}\\Simulation\\scenarios\\proof-occlusion.json",
+  "source_samples": "{repo}\\Simulation\\scenarios\\proof-sequence.jsonl",
+  "source_scene_sha256": "8f839cb0f09c2bdae3a888c52673ecbc32f915639b9682e468e2173e48c7ab3f",
+  "source_samples_sha256": "593fb01d27ce124a6c05621f74436952af2046dfb453b7295b3f76a19f368b0b",
+  "runtime_sha256": "f70cc63abd5e8caac88c80e67394b56c2556245eb5b23210d60d8f701d215c79",
+  "expected_frame_count": 3,
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_s": 0,
+      "status": "success",
+      "manifest": "frames/000000/manifest.json",
+      "rgb": "frames/000000/rgb_000000.png",
+      "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+      "instance_mask": "frames/000000/instance_000000.png",
+      "instance_mask_sha256": "35b8c08e83432cf803d7491fb1af647b3f6c5d19764ad1d1eda94743d5ce5042"
+    },
+    {
+      "frame_index": 1,
+      "timestamp_s": 0.5,
+      "status": "success",
+      "manifest": "frames/000001/manifest.json",
+      "rgb": "frames/000001/rgb_000000.png",
+      "rgb_sha256": "612d1cf7c43676f00106725788e16bcb67c9faee5e44d0349f21d72308d0049b",
+      "instance_mask": "frames/000001/instance_000000.png",
+      "instance_mask_sha256": "d1db1eff5b8dd90f47172485a3dfe99e0e42c86f20a12218cff2702e84822a3a"
+    },
+    {
+      "frame_index": 2,
+      "timestamp_s": 1,
+      "status": "success",
+      "manifest": "frames/000002/manifest.json",
+      "rgb": "frames/000002/rgb_000000.png",
+      "rgb_sha256": "513818aeb720e6fe64866dea818467e3fd489d47773b2f8c60b833cf1c3a4e08",
+      "instance_mask": "frames/000002/instance_000000.png",
+      "instance_mask_sha256": "0324a8988688b6f99dcd336b2ed56a3f81819d0c43e594cd750bc0ee7000e47e"
+    }
+  ],
+  "errors": [],
+  "runtime_exit_code": 0,
+  "truth": "truth.jsonl",
+  "video": {
+    "file": "preview.mp4",
+    "codec": "h264",
+    "encoder": "h264_mf",
+    "hardware_encoding": false,
+    "fps": "2/1",
+    "frame_count": 3,
+    "duration_s": 1.5,
+    "source_start_timestamp_s": 0,
+    "decoded_timestamps_s": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "sha256": "9d600eeebdab130cbd71644dde9f140b5155bcb52b46a6fea86857d444f4c6a2",
+    "ffmpeg_sha256": "ee76bd5b4525289768485bd2db25993046c24127b3a9a332b02d2aca72377f59",
+    "decoded_frame_sha256": [
+      "780d135224d3ff9c1fdfeb5a6dc9177852c5fc8b970d9f3d20909d9f47d57526",
+      "a033881d2052de259e66bacb4ff65eb17e2ac2bb2a1883afc28afdfac8f3380b",
+      "7d2c3f00f6324113b433eb3f21a7081c137de0e361d917f355bb18ccc72d84f5"
+    ],
+    "decoded_dimensions": [
+      512,
+      512
+    ],
+    "ffmpeg_version": "ffmpeg version N-127032-g6ae491a26c-20260930 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "elapsed_seconds": 5.418,
+  "evidence_label": "project-validated",
+  "encoding_failure_status": "failed",
+  "encoding_failure_error": {
+    "code": "video_tool_failed",
+    "location": "{repo}\\Simulation\\outputs\\mp4-proof-20261012\\preview.pending.mp4",
+    "message": "[WinError 4551] 應用程式控制原則已封鎖此檔案。"
+  },
+  "source_supported": [
+    "https://github.com/BtbN/FFmpeg-Builds#targets-variants-and-addins",
+    "https://ffmpeg.org/ffmpeg-formats.html#framehash",
+    "https://ffmpeg.org/legal.html"
+  ],
+  "inference": "Selected software encoder is a Windows deployment candidate; second-machine portability and full release compliance are pending."
+}

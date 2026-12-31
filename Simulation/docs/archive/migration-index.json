@@ -1,0 +1,301 @@
+{
+  "mandatory_documents": [
+    "01_目標與已確認決策.md",
+    "02_架構與資料規格.md",
+    "03_操作驗收與故障處理.md"
+  ],
+  "preserved_documents": [
+    {
+      "source": "README.md",
+      "archive": "Simulation\\docs\\archive\\root\\README.md",
+      "sha256_before": "63880c90c98829ebb9eb8fc80cf23c7facad60541132b458a5338d83455c0ed1"
+    },
+    {
+      "source": "CONTEXT.md",
+      "archive": "Simulation\\docs\\archive\\root\\CONTEXT.md",
+      "sha256_before": "889ca0fa250d48274cef68c75a7b67a0f84910c288c83541b1df87290cc6148b"
+    },
+    {
+      "source": "Simulation\\README.md",
+      "archive": "Simulation\\docs\\archive\\root\\Simulation_README.md",
+      "sha256_before": "74f303c65d31bc8121d1cf58d342bc603a5dc8e129b4602d3cf3ae3aabcce683"
+    },
+    {
+      "source": "Simulation\\docs\\ADR-0001-platform-and-runtime.md",
+      "archive": "Simulation\\docs\\archive\\ADR-0001-platform-and-runtime.md",
+      "sha256_before": "c465eb4b0f23054beb506510deebbfcade524ba649c2c2a5a03e37565147a15e"
+    },
+    {
+      "source": "Simulation\\docs\\ADR-0002-dynamics-worker.md",
+      "archive": "Simulation\\docs\\archive\\ADR-0002-dynamics-worker.md",
+      "sha256_before": "931e00e40b4e0424b804371d55d3d773c01dee11713afcb6da04ca0f7e7779d5"
+    },
+    {
+      "source": "Simulation\\docs\\CONSTELLATION_DESIGN.md",
+      "archive": "Simulation\\docs\\archive\\CONSTELLATION_DESIGN.md",
+      "sha256_before": "71312dea0ebefade7fe1c2b03dbf62f822c627a1fcdcad7d4b6fa0b578c88080"
+    },
+    {
+      "source": "Simulation\\docs\\CURRENT_WORK.md",
+      "archive": "Simulation\\docs\\archive\\CURRENT_WORK.md",
+      "sha256_before": "1f3eaca421d230916aa199d8b610ed3bec4b524a290d6e644815f6b4071a3c1f"
+    },
+    {
+      "source": "Simulation\\docs\\DATASET_METHODS_REVIEW.md",
+      "archive": "Simulation\\docs\\archive\\DATASET_METHODS_REVIEW.md",
+      "sha256_before": "a2e84edade7a1f26629a50e15c88362ca1a179b76a4b9ed4925024325b45917b"
+    },
+    {
+      "source": "Simulation\\docs\\DATA_CONTRACTS.md",
+      "archive": "Simulation\\docs\\archive\\DATA_CONTRACTS.md",
+      "sha256_before": "3721d4c3be07648cae6ffd250b77a102a2a39ef211a121e54b6363a6bf99899e"
+    },
+    {
+      "source": "Simulation\\docs\\DEVELOPMENT.md",
+      "archive": "Simulation\\docs\\archive\\DEVELOPMENT.md",
+      "sha256_before": "0cfe0a61b0d64f0aa57d46e2bd6a7d41a6c4b9ccd4fb1f1ba77a83ec6a7aca98"
+    },
+    {
+      "source": "Simulation\\docs\\DYNAMICS_WORKER.md",
+      "archive": "Simulation\\docs\\archive\\DYNAMICS_WORKER.md",
+      "sha256_before": "cd6038da80ab91592ee39031a80ccf985876a9d5cca09de46ed54c41ab2e1281"
+    },
+    {
+      "source": "Simulation\\docs\\ENVIRONMENT.md",
+      "archive": "Simulation\\docs\\archive\\ENVIRONMENT.md",
+      "sha256_before": "454a27caa1c19ab19c23aea5ffeb000fabc7ba80eb51a4c4bd0abc96eff2d4d8"
+    },
+    {
+      "source": "Simulation\\docs\\ENVIRONMENT_MODELS.md",
+      "archive": "Simulation\\docs\\archive\\ENVIRONMENT_MODELS.md",
+      "sha256_before": "026380f21867a18a560386e1843c1ce36c7f53aa7114b173ebdadcb1bd5bd949"
+    },
+    {
+      "source": "Simulation\\docs\\FAILURE_PLAYBOOK.md",
+      "archive": "Simulation\\docs\\archive\\FAILURE_PLAYBOOK.md",
+      "sha256_before": "0b7ede8172a963550c465de7efd288397d7f4d7103541095b9d264b0bc0fb60b"
+    },
+    {
+      "source": "Simulation\\docs\\FRAME_ANNOTATIONS.md",
+      "archive": "Simulation\\docs\\archive\\FRAME_ANNOTATIONS.md",
+      "sha256_before": "e975fe11b350aa3a135e969efa7d7335a6488f2c7daf5922a474809c88449951"
+    },
+    {
+      "source": "Simulation\\docs\\IMPLEMENTATION_STATUS.md",
+      "archive": "Simulation\\docs\\archive\\IMPLEMENTATION_STATUS.md",
+      "sha256_before": "882e404c3a86c74a53bec79f04911c8048f778f1f3d1002c247ab96c2f3cbb27"
+    },
+    {
+      "source": "Simulation\\docs\\LOCAL_ALPHA.md",
+      "archive": "Simulation\\docs\\archive\\LOCAL_ALPHA.md",
+      "sha256_before": "dbc66af82c4102105c7a87d9b920a5946dc4776b3dfd7b235c1aceb3838763fb"
+    },
+    {
+      "source": "Simulation\\docs\\mcp-connection-verification.md",
+      "archive": "Simulation\\docs\\archive\\mcp-connection-verification.md",
+      "sha256_before": "742f388e4ba7ecee42ee8b58f632ef31f20c2e0bb9a06d37ad1f1fb906e1579f"
+    },
+    {
+      "source": "Simulation\\docs\\NEXT_MILESTONES.md",
+      "archive": "Simulation\\docs\\archive\\NEXT_MILESTONES.md",
+      "sha256_before": "1efb27906b400e0e0d45ff3a5ffd48c376280e207e802008359b8ab317a2c01b"
+    },
+    {
+      "source": "Simulation\\docs\\OBSERVER_AWARE_SKY.md",
+      "archive": "Simulation\\docs\\archive\\OBSERVER_AWARE_SKY.md",
+      "sha256_before": "52c20ef6a0367ba34a00f7045ff940a987fe0d10deb03523af28aa0d209d48b5"
+    },
+    {
+      "source": "Simulation\\docs\\P3_APPEARANCE_RESULTS.md",
+      "archive": "Simulation\\docs\\archive\\P3_APPEARANCE_RESULTS.md",
+      "sha256_before": "d4cf0e96d9577e991786a2911407d6c3259f52513c47434714d38339392c24ad"
+    },
+    {
+      "source": "Simulation\\docs\\P3_LINEAR_HDR_RESULTS.md",
+      "archive": "Simulation\\docs\\archive\\P3_LINEAR_HDR_RESULTS.md",
+      "sha256_before": "ab4075e3a19b48374ee83853b2ecdb5ffe0591176f459d90c3a58f9da3450da9"
+    },
+    {
+      "source": "Simulation\\docs\\P3_SELF_SHADOW_RESULTS.md",
+      "archive": "Simulation\\docs\\archive\\P3_SELF_SHADOW_RESULTS.md",
+      "sha256_before": "c5cb51bb8ecfa6ca1cbc435e66ae6d217eac5f04f278d3a0a4a420db3c9140be"
+    },
+    {
+      "source": "Simulation\\docs\\PHYSICAL_RENDER.md",
+      "archive": "Simulation\\docs\\archive\\PHYSICAL_RENDER.md",
+      "sha256_before": "1659ebed2071f0c91d1aba4adbfa4b9fc3e8e793db8905f93afab665d3023797"
+    },
+    {
+      "source": "Simulation\\docs\\PHYSICAL_TRUTH.md",
+      "archive": "Simulation\\docs\\archive\\PHYSICAL_TRUTH.md",
+      "sha256_before": "388b5330920838a9badd8579e5d494d104a020f733b94b2eaa871a3c809025ef"
+    },
+    {
+      "source": "Simulation\\docs\\PORTABLE_BUNDLE.md",
+      "archive": "Simulation\\docs\\archive\\PORTABLE_BUNDLE.md",
+      "sha256_before": "6453cd9d5230a610e6ed443d9dd73cb04bbd69273c7889fd68596c9025e282ae"
+    },
+    {
+      "source": "Simulation\\docs\\RENDERING_LIMITS.md",
+      "archive": "Simulation\\docs\\archive\\RENDERING_LIMITS.md",
+      "sha256_before": "22ced75b1f012975964645d79cd2426c4d2faa269ac05d2c430ae87c6ec463be"
+    },
+    {
+      "source": "Simulation\\docs\\research-dynamics-deployment.md",
+      "archive": "Simulation\\docs\\archive\\research-dynamics-deployment.md",
+      "sha256_before": "a3c16a1989f4a259841ab1532ffc769846974a537bc8c43e8af132f97dbedd27"
+    },
+    {
+      "source": "Simulation\\docs\\research-earth-starfield.md",
+      "archive": "Simulation\\docs\\archive\\research-earth-starfield.md",
+      "sha256_before": "80ddc237ea61f3a9c2d0e4630a29bfe0e2b18762147b92a4cfdb080ff252833b"
+    },
+    {
+      "source": "Simulation\\docs\\research-environment-assets.md",
+      "archive": "Simulation\\docs\\archive\\research-environment-assets.md",
+      "sha256_before": "e1d4e3ac335a8ad4c21f374a269769899c95d501c3e09d05fe2473f7573516e8"
+    },
+    {
+      "source": "Simulation\\docs\\research-free-model-candidates.md",
+      "archive": "Simulation\\docs\\archive\\research-free-model-candidates.md",
+      "sha256_before": "b827b7788f0dccc950990a8ca54a11b1db4ac034621732a4ad4862abfffd8000"
+    },
+    {
+      "source": "Simulation\\docs\\research-nasa-dataset.md",
+      "archive": "Simulation\\docs\\archive\\research-nasa-dataset.md",
+      "sha256_before": "c0de69bbd893716518de89ed5fc3dd222a16393f605103feec703ec9651708cf"
+    },
+    {
+      "source": "Simulation\\docs\\research-p3-asset-fidelity.md",
+      "archive": "Simulation\\docs\\archive\\research-p3-asset-fidelity.md",
+      "sha256_before": "dceae123b92513fee2969d476866892aae104a7fc0586bcb79046cfc348c1179"
+    },
+    {
+      "source": "Simulation\\docs\\research-p3-camera-stars.md",
+      "archive": "Simulation\\docs\\archive\\research-p3-camera-stars.md",
+      "sha256_before": "6ddc3f9a7d758753c71a0c0b71ccb280b36215d9594e163eef8c75df4813269a"
+    },
+    {
+      "source": "Simulation\\docs\\research-p3-illumination.md",
+      "archive": "Simulation\\docs\\archive\\research-p3-illumination.md",
+      "sha256_before": "2a639902dd19ddfc4f6a3440f44286492878aa56788cad68d828ffeddd3b04ed"
+    },
+    {
+      "source": "Simulation\\docs\\research-p3-self-shadow.md",
+      "archive": "Simulation\\docs\\archive\\research-p3-self-shadow.md",
+      "sha256_before": "3ce51cceb0ebe9c53149c4ad22c49258ef35db4500059998ebe9945e30048094"
+    },
+    {
+      "source": "Simulation\\docs\\research-release-ffmpeg.md",
+      "archive": "Simulation\\docs\\archive\\research-release-ffmpeg.md",
+      "sha256_before": "db7bfc5bb501b8896a43b04d1a2dce709fe6367662500e25f58e395356c4c388"
+    },
+    {
+      "source": "Simulation\\docs\\research-release-vc-runtime.md",
+      "archive": "Simulation\\docs\\archive\\research-release-vc-runtime.md",
+      "sha256_before": "07958a07426c700869b65674565751500d37fa880ab2e8ccf6c06f0c23e23448"
+    },
+    {
+      "source": "Simulation\\docs\\research-runtime-render-proof.md",
+      "archive": "Simulation\\docs\\archive\\research-runtime-render-proof.md",
+      "sha256_before": "8a3e32b82bee364f99565164e75b057bf9fac2176121fadb435ab9da3f6ec07e"
+    },
+    {
+      "source": "Simulation\\docs\\research-speed-ue-cube-dataset.md",
+      "archive": "Simulation\\docs\\archive\\research-speed-ue-cube-dataset.md",
+      "sha256_before": "8e485675c38d1ebf5885b4ab430c06a7faca7f4e592e32a36a96bd6914f5c5be"
+    },
+    {
+      "source": "Simulation\\docs\\research-speedplus-dataset.md",
+      "archive": "Simulation\\docs\\archive\\research-speedplus-dataset.md",
+      "sha256_before": "24cf8dc87dccac21fc8051042ea789bdc10c2e8d8f0ea9f94ab97c353ca99d20"
+    },
+    {
+      "source": "Simulation\\docs\\research-speedplus-swisscube-tools.md",
+      "archive": "Simulation\\docs\\archive\\research-speedplus-swisscube-tools.md",
+      "sha256_before": "a5c096f9c825e797678b8d01a0c8b9bd032bca2e6694feddc944c90569b1a5f5"
+    },
+    {
+      "source": "Simulation\\docs\\research-swisscube-dataset.md",
+      "archive": "Simulation\\docs\\archive\\research-swisscube-dataset.md",
+      "sha256_before": "4e79d6a2cc7d8ea38b8195f070d479a59114947c27090f15df2e089003ee4c46"
+    },
+    {
+      "source": "Simulation\\docs\\research-unreal-mcp-startup.md",
+      "archive": "Simulation\\docs\\archive\\research-unreal-mcp-startup.md",
+      "sha256_before": "5150b0219bbf643c9a0df13543aae4fb22ef7fc92bbb1b65fb2caf8839cc11c0"
+    },
+    {
+      "source": "Simulation\\docs\\research-visual-realism.md",
+      "archive": "Simulation\\docs\\archive\\research-visual-realism.md",
+      "sha256_before": "7fd9ee911fb26ab10ca334837648f0069b1a9b81e9fe153f1ef25b6694215a24"
+    },
+    {
+      "source": "Simulation\\docs\\research-windows-code-integrity.md",
+      "archive": "Simulation\\docs\\archive\\research-windows-code-integrity.md",
+      "sha256_before": "8a0b5fcf51eea40f7ada6e4bec053162dba3c11aa52579b142357bddea4dc81f"
+    },
+    {
+      "source": "Simulation\\docs\\ROADMAP.md",
+      "archive": "Simulation\\docs\\archive\\ROADMAP.md",
+      "sha256_before": "34144383192e41aab2664a5b9d8988be3551ac7562781d881f6f8a080ca7b202"
+    },
+    {
+      "source": "Simulation\\docs\\RUNTIME_PROOF.md",
+      "archive": "Simulation\\docs\\archive\\RUNTIME_PROOF.md",
+      "sha256_before": "15957e36b5ae6f7d393f58c3ead973a6d22bebb6ee23f9a9b78bdf264cd7aa09"
+    },
+    {
+      "source": "Simulation\\docs\\SEQUENCE_REPLAY.md",
+      "archive": "Simulation\\docs\\archive\\SEQUENCE_REPLAY.md",
+      "sha256_before": "74e902bc06e1578764cca1287f24df4916eb4c16531530050aed77baa3727708"
+    },
+    {
+      "source": "Simulation\\docs\\STARGAZE_EVENTS.md",
+      "archive": "Simulation\\docs\\archive\\STARGAZE_EVENTS.md",
+      "sha256_before": "5673d57ae04f6c4ea8841eea9ba3b02b732dc87c95484c3465eac1c485ddb152"
+    },
+    {
+      "source": "Simulation\\docs\\SYNCHRONIZED_OBSERVERS.md",
+      "archive": "Simulation\\docs\\archive\\SYNCHRONIZED_OBSERVERS.md",
+      "sha256_before": "cd282cf8ac0557fa5d0ed9d806935c1a397989844445232a72025c1312e3349e"
+    },
+    {
+      "source": "Simulation\\docs\\TRAINING_DATA_SPEC.md",
+      "archive": "Simulation\\docs\\archive\\TRAINING_DATA_SPEC.md",
+      "sha256_before": "743c020db8aa773708f6f45594e9ddc234874059c693e5f47f0673e0af6737ea"
+    },
+    {
+      "source": "Simulation\\docs\\TRAINING_FORMAT_EVIDENCE.md",
+      "archive": "Simulation\\docs\\archive\\TRAINING_FORMAT_EVIDENCE.md",
+      "sha256_before": "8462005ae95a2cf810b3ab9dddddd0e1cc0cee244dc3759104cd7f012f93a8e1"
+    },
+    {
+      "source": "Simulation\\docs\\VIDEO_EXPORT.md",
+      "archive": "Simulation\\docs\\archive\\VIDEO_EXPORT.md",
+      "sha256_before": "edfb1b0fcd1a80af5904b94cd2ae30f94a65d3a83d0214197e4a5a42fc604551"
+    },
+    {
+      "source": "Simulation\\docs\\WINDOWS_BLOCKS.md",
+      "archive": "Simulation\\docs\\archive\\WINDOWS_BLOCKS.md",
+      "sha256_before": "fe9897fdffff8c94d6a810604312650c0e274efb2b2b41b1d14196dbb1b29e5f"
+    },
+    {
+      "source": "總架構與流程.md",
+      "archive": "Simulation\\docs\\archive\\root\\總架構與流程.md",
+      "sha256_before": "768905d2ce05c8178776e7e5578933906caca5d427007532f50ddb2a0c560da3"
+    },
+    {
+      "source": "研究狀態與參考文件.md",
+      "archive": "Simulation\\docs\\archive\\root\\研究狀態與參考文件.md",
+      "sha256_before": "f99533b1bd23540a53cb42dab6c1c2b0faeee3ceaf46be4a22813751459c86c4"
+    },
+    {
+      "source": "相關研究筆記.md",
+      "archive": "Simulation\\docs\\archive\\root\\相關研究筆記.md",
+      "sha256_before": "e06c89260e6ca9296b1d90c906d83d4a1b9b79471d3c9a0632c39c8fb348f351"
+    }
+  ],
+  "retargeted_current_files": 4,
+  "source_credits_kept": true
+}

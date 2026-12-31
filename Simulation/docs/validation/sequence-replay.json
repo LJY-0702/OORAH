@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "scope": "original 2m axis-aligned cubes, fixed camera, three given truth samples",
+  "frames": [
+    {
+      "frame_index": 0,
+      "histogram": {
+        "0": 242222,
+        "1": 16002,
+        "2": 3920,
+        "3": 0
+      },
+      "mismatches": 0,
+      "interior_errors": 0
+    },
+    {
+      "frame_index": 1,
+      "histogram": {
+        "0": 242862,
+        "1": 16002,
+        "3": 3280,
+        "2": 0
+      },
+      "mismatches": 0,
+      "interior_errors": 0
+    },
+    {
+      "frame_index": 2,
+      "histogram": {
+        "0": 237630,
+        "1": 16674,
+        "3": 5840,
+        "2": 2000
+      },
+      "mismatches": 0,
+      "interior_errors": 0
+    }
+  ],
+  "overwrite_refused": true,
+  "required_failure_status": "failed",
+  "required_failure_exit": 2,
+  "sequence_manifest": {
+    "schema_version": 1,
+    "status": "success",
+    "scope": "sampled frozen local truth replay; no dynamics",
+    "source_scene": "{repo}\\Simulation\\scenarios\\proof-occlusion.json",
+    "source_samples": "{repo}\\Simulation\\scenarios\\proof-sequence.jsonl",
+    "source_scene_sha256": "8f839cb0f09c2bdae3a888c52673ecbc32f915639b9682e468e2173e48c7ab3f",
+    "source_samples_sha256": "593fb01d27ce124a6c05621f74436952af2046dfb453b7295b3f76a19f368b0b",
+    "runtime_sha256": "f70cc63abd5e8caac88c80e67394b56c2556245eb5b23210d60d8f701d215c79",
+    "expected_frame_count": 3,
+    "frames": [
+      {
+        "frame_index": 0,
+        "timestamp_s": 0,
+        "status": "success",
+        "manifest": "frames/000000/manifest.json",
+        "rgb": "frames/000000/rgb_000000.png",
+        "rgb_sha256": "ebbd76b7ae9a1a19ed2f89dd7c698bd0a2a4e6128da069000032d83590616384",
+        "instance_mask": "frames/000000/instance_000000.png",
+        "instance_mask_sha256": "35b8c08e83432cf803d7491fb1af647b3f6c5d19764ad1d1eda94743d5ce5042"
+      },
+      {
+        "frame_index": 1,
+        "timestamp_s": 0.5,
+        "status": "success",
+        "manifest": "frames/000001/manifest.json",
+        "rgb": "frames/000001/rgb_000000.png",
+        "rgb_sha256": "612d1cf7c43676f00106725788e16bcb67c9faee5e44d0349f21d72308d0049b",
+        "instance_mask": "frames/000001/instance_000000.png",
+        "instance_mask_sha256": "d1db1eff5b8dd90f47172485a3dfe99e0e42c86f20a12218cff2702e84822a3a"
+      },
+      {
+        "frame_index": 2,
+        "timestamp_s": 1,
+        "status": "success",
+        "manifest": "frames/000002/manifest.json",
+        "rgb": "frames/000002/rgb_000000.png",
+        "rgb_sha256": "513818aeb720e6fe64866dea818467e3fd489d47773b2f8c60b833cf1c3a4e08",
+        "instance_mask": "frames/000002/instance_000000.png",
+        "instance_mask_sha256": "0324a8988688b6f99dcd336b2ed56a3f81819d0c43e594cd750bc0ee7000e47e"
+      }
+    ],
+    "errors": [],
+    "runtime_exit_code": 0,
+    "truth": "truth.jsonl",
+    "elapsed_seconds": 7.239
+  },
+  "failure_errors": [
+    {
+      "code": "file_unreadable",
+      "location": "{repo}/Simulation/model-packages/nonexistent/package.json",
+      "message": "instance_id=2; scenario objects/1; Cannot read JSON file"
+    },
+    {
+      "code": "file_unreadable",
+      "location": "{repo}/Simulation/model-packages/nonexistent/package.json",
+      "message": "instance_id=2; scenario objects/1; Cannot read JSON file"
+    },
+    {
+      "code": "file_unreadable",
+      "location": "{repo}/Simulation/model-packages/nonexistent/package.json",
+      "message": "instance_id=2; scenario objects/1; Cannot read JSON file"
+    },
+    {
+      "code": "sequence_failed",
+      "location": "{repo}\\Simulation\\outputs\\sequence-missing-proof-20261012",
+      "message": "A required frame failed; inspect frame manifests"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+任務：新增驗收腳本 Simulation/tools/verify_trigger_events.py，可改檔（只新增這一個檔）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T04 要把觸發參數做成 run 設定檔，並證明渲染事件與理想層事件的不一致都能被機械歸類。規格見 05_v1執行計畫.md 的 T04 一節。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report）：Simulation/tools/verify_tracklets_errors.py 與 Simulation/tools/verify_truth_columns.py。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. from tools.run_config import load_run_config
+   load_run_config(path=None, overrides=None) -> (cfg dict, sha256 字串或 None)
+   - path 為 None 時回傳預設值（深拷貝）與 None；否則讀 JSON 檔，sha256 = 檔案位元組的 SHA-256。
+   - overrides 是 dict，鍵用點號，例如 {trigger.pad_frames: 7}，值為 None 的鍵忽略；覆蓋後再檢查。
+   - 格式 bastion.run-config/1：{schema: bastion.run-config/1, trigger: {source: oracle_mask, min_visible_pixels: 整數≥1, pad_frames: 整數≥0, min_lit_frames: 整數≥1}, unclear: {enabled: bool, min_brightness: 數字或 null, min_pixels: 整數或 null}}。
+   - 預設值：trigger = oracle_mask、1、5、2；unclear = false、null、null。預設檔 Simulation/contracts/run-config-default.json；schema 檔 Simulation/contracts/schemas/run-config-1.schema.json（頂層、trigger、unclear 都 additionalProperties false）。
+   - 不合法就 ValueError：未知鍵、source 不是 oracle_mask、整數小於下限、unclear.enabled 為 true 但兩個門檻都是 null。
+B. from tools.unclear_filter import apply as apply_unclear
+   apply_unclear(run_dir, unclear_cfg) -> dict(enabled, kept, rejected, moved（被移動的資料夾，相對 run_dir 的字串清單）)
+   - 事件來自 run_dir/capture/manifest.json 的 events（每筆有 observer_id、directory（絕對路徑）、first_visible_world_frame、last_visible_world_frame）。量測表用 from adapter.measurements import read_measurements 讀 run_dir/capture/measurements（欄位 observer 是 index.json observers 名稱清單的索引，另有 frame、pixels、brightness）。
+   - 事件的列 = observer 相同且 frame 在 [first_visible_world_frame, last_visible_world_frame] 內的列。判定過度不清楚：(min_pixels 不為 null 且這些列的 pixels 最大值 < min_pixels) 或 (min_brightness 不為 null 且 brightness 最大值 < min_brightness)；沒有列也算過度不清楚。
+   - enabled false：什麼都不動，rejected 0。enabled true：把不清楚事件的資料夾移到 run_dir/_rejected/<相對於 run_dir/capture 的路徑>，從 manifest 的 events 拿掉並加到 manifest 的 unclear_rejected 清單；量測表不動；不得刪除任何檔案（移動前後 run_dir 底下的檔案總數相同）。
+C. from adapter.context_events import rendered_pair_events
+   rendered_pair_events(run_dir, min_visible_pixels=1, merge_gap_frames=10) -> list[dict]
+   - 依 CONTEXT 定義每個觀測者 × 每個目標一個事件：量測表中 pixels >= min_visible_pixels 的列；observer 轉成 scenario.json observers 的索引（依 observer_id）；instance_id 用量測表的 instance_id 欄（table_version 2），沒有就用 scenario objects[target-1].instance_id。
+   - 同一 (observer, instance_id) 依 frame 排序，相鄰可見影格差 > merge_gap_frames 就切成新事件（與理想層 EventTracker 相同規則）。
+   - 每筆：observer（索引）、observer_id、instance_id、first_visible_frame、last_visible_frame、visible_frames（可見影格數）、directories（capture/manifest.json 中 observer_id 相同、且 [first_visible_world_frame, last_visible_world_frame] 與本事件可見區間重疊的事件資料夾，相對 run_dir 的字串，可為空清單）。
+D. 渲染 run（tools/run_autonomous_world.py 加 --config 後產生）的輸出：
+   - run_dir/manifest.json：status completed、run_config（生效的完整設定）、run_config_sha256、per_camera_events（整數）、context_events（整數）、unclear_filter（apply_unclear 回傳值）。
+   - run_dir/capture/manifest.json：context_events（C 的清單，用 run_config 的 min_visible_pixels，merge_gap_frames = 2·pad_frames）、context_event_definition（字串）。
+   - capture/manifest.json 的 orbit_usable_filter.rejected_events 每筆有 observer_id、first_frame、last_frame、lit_frames。
+E. from tools.compare_events import compare
+   compare(rendered_run, ideal_run, min_visible_pixels=1, merge_gap_frames=10) -> dict
+   - 理想 run：manifest.json、events.jsonl、ideal/l1-*.npz 與 ideal/truth-*.npz（以 measurement_id 對應，見 Simulation/tools/build_tracklets.py 的 ideal 段）。
+   - 回傳鍵：counts（per_camera_events、orbit_filter_rejected、rendered_pair_events、ideal_events、matched_events、ideal_only_events、rendered_only_events）、mismatched_frames、unclassified_frames、unclassified_events、reasons（原因 → 影格數）、events（每個不一致事件：side ideal_only/rendered_only/matched_partial、observer、instance_id、first/last frame、reasons 清單，最多 200 筆）。
+   - 原因只會是：subpixel、orbit_filter_rejected、earth_shadow、edge_partial、earth_limb、unexplained。unclassified_frames = reasons 中 unexplained 的影格數。
+
+資料（真實）：
+- T01 渲染 run：Simulation/outputs/t01-tracer-20261106b（不可修改，只讀）。它是 T04 之前的 run，沒有 context_events 也沒有 rejected_events 的 first_frame。
+- T04 渲染 run：由 --rendered-run 參數給（必填；不存在就讓需要它的判準 FAIL 並說明，其餘判準照跑）。
+- 理想層：from tools.run_ideal_measurements import run；run(scenario, trajectory_bin, out_dir, duration=600)，out_dir 必須不存在。scenario = <run>/scenario.json，trajectory = <run>/native/trajectory.bin。
+
+判準：
+1. run_config：預設檔讀出的 cfg 等於上面的預設值；load_run_config(None) 也相同且 sha256 為 None；讀預設檔時 sha256 等於腳本自己算的檔案 SHA-256；overrides {trigger.pad_frames: 7, trigger.min_lit_frames: None} 後 pad_frames 7、min_lit_frames 仍是 2；四種不合法設定（未知鍵、source 為 other、pad_frames −1、unclear enabled true 且兩個門檻 null）各自 ValueError；schema 檔三層都有 additionalProperties false。
+2. unclear_filter：在暫存資料夾自己造一個假 run：capture/measurements/（index.json：observers [a, b]、chunks 1、table_version 1；measurements-000001.npz 含 observer（int32）、frame（int64）、pixels（int32）、brightness（float64））與 capture/manifest.json 的 3 個事件（各自的資料夾放一個小檔）：事件 1 最大 pixels 10、brightness 0.5；事件 2 最大 pixels 2、brightness 0.5；事件 3 最大 pixels 10、brightness 0.01。(a) enabled false → rejected 0、檔案全部原地不動；(b) 對另一份副本 enabled true、min_pixels 3、min_brightness 0.1 → 事件 2、3 被移到 _rejected/、事件 1 留下、manifest events 剩 1 筆、unclear_rejected 2 筆、移動前後檔案總數相同、量測表檔案 SHA-256 不變。
+3. rendered_run_manifest：T04 渲染 run 的 manifest status completed；run_config 通過 load_run_config 檢查（寫成暫存檔再讀）；unclear 關閉時 unclear_filter.rejected == 0 且沒有 _rejected/ 資料夾；per_camera_events == len(capture manifest events)；context_events == len(capture manifest context_events) > 0；每筆 context_event 的 directories 都存在；orbit_usable_filter.rejected_events 每筆都有 first_frame、last_frame。
+4. context_events_independent：腳本自己從量測表重算每個 (觀測者, instance_id) 的事件（只用 numpy，不 import C），與 capture manifest 的 context_events 比對 observer、instance_id、first_visible_frame、last_visible_frame、visible_frames 完全相同（排序後比）。
+5. compare_rendered_ideal：對 T04 渲染 run 跑 600 秒理想層，呼叫 compare（min_visible_pixels 與 merge_gap_frames 取自 run_config）；matched_events > 0；unclassified_frames == 0；unclassified_events == 0。回報各 counts 與 reasons。報告另存 compare 的完整結果到 <暫存>/compare-t04.json。
+6. t01_explanation（說明 401 對 175）：對 T01 run 跑 600 秒理想層並呼叫 compare；PASS 條件：compare 跑完、counts.per_camera_events + counts.orbit_filter_rejected == 401（T01 原始每台相機事件數）、ideal_events > 0、reasons 有內容。把 counts、reasons、每小時理想事件數（ideal_events × 6）寫進 value/detail；unclassified 只回報不判定（舊 run 缺 rejected_events 的區間）。完整結果存 <暫存>/compare-t01.json。
+
+報告寫到 Simulation/docs/validation/trigger-events.json（--report 可改），結構同 verify_tracklets_errors.py；暫存放 Simulation/outputs/verify-trigger-events-<時間戳>/；不刪除任何檔案；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

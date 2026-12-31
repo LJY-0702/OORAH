@@ -1,0 +1,196 @@
+{
+ "schema": "bastion.phone-session/1",
+ "phone": {
+  "model": "SM-S9260",
+  "maker": "samsung",
+  "android": "17",
+  "app": "協定 3，8287553",
+  "app_behind": false,
+  "update": [
+   "& \"C:/platform-tools/adb.exe\" uninstall org.bastion.phone",
+   "& \"C:/platform-tools/adb.exe\" install \"C:\\platform-tools\\bastion-phone-protocol-3.apk\""
+  ],
+  "battery_percent": 72
+ },
+ "counts_for_acceptance": true,
+ "input": {
+  "observer": 23,
+  "images": 227,
+  "searched": 203,
+  "camera_hz": 10
+ },
+ "items": {
+  "same": {
+   "ok": true,
+   "problem": null,
+   "tracklets": 2,
+   "judged": 2,
+   "largest": {
+    "time_s": 0.0,
+    "direction_arcsec": 5.1205942612134824e-11,
+    "sigma_relative": 8.881784197001252e-16,
+    "observer_position_m": 1.041250292910165e-09,
+    "observer_velocity_m_s": 4.674873544374865e-10,
+    "candidate_chi2": 2.752642558334628e-11,
+    "candidate_best_chi2": 1.4218954902389669e-09,
+    "candidate_sigma_ratio": 1.0000000870505554,
+    "candidate_missing": 0.0
+   },
+   "other_count": 0,
+   "unfit": {
+    "tracklets": 0,
+    "only_phone": 0,
+    "largest": {
+     "candidate_chi2": 0.0,
+     "candidate_best_chi2": 0.0,
+     "candidate_sigma_ratio": 0.0,
+     "candidate_missing": 0.0
+    }
+   },
+   "seconds": 4.94,
+   "laptop_tracklets": 2,
+   "folder": "same-2",
+   "finished": "2026-12-27T15:02:06+0800",
+   "program": {
+    "commit": "4018c512f558bedc99c7d26c37fedca5834fc330",
+    "dirty": false,
+    "tag": null
+   },
+   "limits": {
+    "time_s": 1e-06,
+    "direction_arcsec": 0.001,
+    "sigma_relative": 1e-06,
+    "observer_position_m": 0.01,
+    "observer_velocity_m_s": 1e-05,
+    "candidate_chi2": 0.001,
+    "candidate_best_chi2": 10,
+    "candidate_sigma_ratio": 2,
+    "candidate_missing": 0
+   },
+   "speed": {
+    "jobs": 1,
+    "images": 227,
+    "searched": 203,
+    "m1_ms_per_image": 20.1,
+    "m1_ms_per_image_slowest_job": 20.1,
+    "m1_ms_per_searched_image": 22.5,
+    "events": 3,
+    "event_s": 1.56,
+    "event_s_slowest": 2.76,
+    "m2_m3_s_per_job": 0.04
+   },
+   "earlier": [
+    {
+     "ok": true,
+     "problem": null,
+     "tracklets": 2,
+     "judged": 2,
+     "largest": {
+      "time_s": 0.0,
+      "direction_arcsec": 5.1205942612134824e-11,
+      "sigma_relative": 8.881784197001252e-16,
+      "observer_position_m": 1.041250292910165e-09,
+      "observer_velocity_m_s": 4.674873544374865e-10,
+      "candidate_chi2": 2.752642558334628e-11,
+      "candidate_best_chi2": 1.4218954902389669e-09,
+      "candidate_sigma_ratio": 1.0000000870505554,
+      "candidate_missing": 0.0
+     },
+     "other_count": 0,
+     "unfit": {
+      "tracklets": 0,
+      "only_phone": 0,
+      "largest": {
+       "candidate_chi2": 0.0,
+       "candidate_best_chi2": 0.0,
+       "candidate_sigma_ratio": 0.0,
+       "candidate_missing": 0.0
+      }
+     },
+     "seconds": 6.41,
+     "laptop_tracklets": 2,
+     "folder": "same-1",
+     "finished": "2026-12-27T14:49:55+0800",
+     "program": {
+      "commit": "4018c512f558bedc99c7d26c37fedca5834fc330",
+      "dirty": false,
+      "tag": null
+     },
+     "limits": {
+      "time_s": 1e-06,
+      "direction_arcsec": 0.001,
+      "sigma_relative": 1e-06,
+      "observer_position_m": 0.01,
+      "observer_velocity_m_s": 1e-05,
+      "candidate_chi2": 0.001,
+      "candidate_best_chi2": 10,
+      "candidate_sigma_ratio": 2,
+      "candidate_missing": 0
+     },
+     "speed": null
+    }
+   ]
+  },
+  "junk": {
+   "ok": true,
+   "problem": "沒有結果",
+   "lines": [
+    "nested",
+    "text",
+    "size",
+    "npz",
+    "cut",
+    "image: damaged",
+    "image: longer than it says",
+    "image: shorter than it says",
+    "image: of another camera",
+    "image: cut"
+   ],
+   "folder": "junk-1",
+   "finished": "2026-12-27T14:50:45+0800",
+   "program": {
+    "commit": "4018c512f558bedc99c7d26c37fedca5834fc330",
+    "dirty": false,
+    "tag": null
+   },
+   "earlier": []
+  },
+  "long": {
+   "ok": true,
+   "problem": "沒有結果",
+   "runs": 122,
+   "minutes": 10.08,
+   "first_s": 4.97,
+   "last_s": 5.71,
+   "slowest_s": 5.71,
+   "temperature_first": 29.0,
+   "temperature_last": 34.1,
+   "temperature_max": 34.2,
+   "folder": "long-1",
+   "finished": "2026-12-27T15:00:52+0800",
+   "program": {
+    "commit": "4018c512f558bedc99c7d26c37fedca5834fc330",
+    "dirty": false,
+    "tag": null
+   },
+   "thermal_status_max": 0,
+   "speed": null,
+   "earlier": []
+  },
+  "cable": {
+   "ok": true,
+   "problem": "沒有結果",
+   "reason": "手機連線中斷",
+   "noticed_s": 0.5,
+   "works_again": true,
+   "folder": "cable-1",
+   "finished": "2026-12-27T15:04:24+0800",
+   "program": {
+    "commit": "4018c512f558bedc99c7d26c37fedca5834fc330",
+    "dirty": false,
+    "tag": null
+   },
+   "earlier": []
+  }
+ }
+}

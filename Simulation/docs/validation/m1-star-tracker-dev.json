@@ -1,0 +1,681 @@
+{
+ "note": "M1 on synthetic frames of designed worlds version 2, seeds 1-3 (development), camera profile star_tracker; no Unreal. as_seen: targets as bright as in the worlds. dimmed: the same frames with targets 0, 1.5 and 3 magnitudes fainter, for the detection limit. Reproduce: score_m1_sensor.py --worlds <folder> --stars <cache> --events 40 [--dim 0 1.5 3]. Paper: Stargaze table 4, per-pass medians 15 arcsec standard deviation and 26 arcsec RMS.",
+ "as_seen": {
+  "params": {
+   "detect_snr": 5.0,
+   "star_core_px": 1.2,
+   "star_excess": 0.3,
+   "star_flux_error": 0.05,
+   "saturated_px": 0.05,
+   "extra_length_px": 4.0,
+   "sigma_floor_px": 0.007,
+   "sigma_blur": 0.01,
+   "long_blur_px": 0.3
+  },
+  "side": "development",
+  "split": {
+   "scenes": [
+    {
+     "seed": 1,
+     "from_frame": 0,
+     "to_frame": 216000
+    },
+    {
+     "seed": 2,
+     "from_frame": 0,
+     "to_frame": 216000
+    },
+    {
+     "seed": 3,
+     "from_frame": 0,
+     "to_frame": 216000
+    }
+   ],
+   "noise_seed": 17,
+   "event_seed": 5
+  },
+  "aperture_m": 0.0133,
+  "star_limit": 8.78,
+  "stars": 72683,
+  "clean": {
+   "frames": 1200,
+   "targets": 1461,
+   "detected_pct": 98.4,
+   "false_alarms_per_frame": 0.0,
+   "stars_per_frame": 333.8,
+   "compose_ms": 56.4,
+   "detect_ms": 111.3,
+   "all": {
+    "n": 1437,
+    "rms": 1.5,
+    "random": 1.5,
+    "track_bias_rms": 0.5,
+    "bias_uv": [
+     -0.02,
+     -0.12
+    ],
+    "p95": 2.6,
+    "pull": 0.92
+   },
+   "bins": [
+    {
+     "mag": [
+      -99,
+      4
+     ],
+     "targets": 160,
+     "detected_pct": 100.0,
+     "error": {
+      "n": 160,
+      "rms": 0.9,
+      "random": 0.2,
+      "track_bias_rms": 0.8,
+      "bias_uv": [
+       -0.06,
+       -0.37
+      ],
+      "p95": 2.2,
+      "pull": 0.75
+     }
+    },
+    {
+     "mag": [
+      4,
+      6
+     ],
+     "targets": 760,
+     "detected_pct": 99.9,
+     "error": {
+      "n": 759,
+      "rms": 0.5,
+      "random": 0.5,
+      "track_bias_rms": 0.3,
+      "bias_uv": [
+       0.01,
+       -0.12
+      ],
+      "p95": 1.1,
+      "pull": 0.9
+     }
+    },
+    {
+     "mag": [
+      6,
+      7
+     ],
+     "targets": 461,
+     "detected_pct": 100.0,
+     "error": {
+      "n": 461,
+      "rms": 1.4,
+      "random": 1.4,
+      "track_bias_rms": 0.5,
+      "bias_uv": [
+       0.01,
+       -0.07
+      ],
+      "p95": 2.8,
+      "pull": 0.96
+     }
+    },
+    {
+     "mag": [
+      7,
+      8
+     ],
+     "targets": 40,
+     "detected_pct": 100.0,
+     "error": {
+      "n": 40,
+      "rms": 4.1,
+      "random": 4.1,
+      "track_bias_rms": 1.2,
+      "bias_uv": [
+       -0.73,
+       -0.23
+      ],
+      "p95": 7.3,
+      "pull": 1.16
+     }
+    },
+    {
+     "mag": [
+      8,
+      9
+     ],
+     "targets": 30,
+     "detected_pct": 56.7,
+     "error": {
+      "n": 17,
+      "rms": 8.6,
+      "random": 9.1,
+      "track_bias_rms": 1.5,
+      "bias_uv": [
+       -0.06,
+       0.69
+      ],
+      "p95": 15.1,
+      "pull": 1.32
+     }
+    },
+    {
+     "mag": [
+      10,
+      11
+     ],
+     "targets": 10,
+     "detected_pct": 0.0,
+     "error": null
+    }
+   ],
+   "per_pass": {
+    "passes": 144,
+    "stddev_uv": [
+     0.57,
+     0.59
+    ],
+    "stddev": 0.8,
+    "rms_uv": [
+     0.65,
+     0.64
+    ],
+    "rms": 0.9
+   },
+   "mag50_targets": 8.5,
+   "mag50_stars": 8.52
+  },
+  "noisy": {
+   "frames": 1200,
+   "targets": 1461,
+   "detected_pct": 93.2,
+   "false_alarms_per_frame": 0.211,
+   "stars_per_frame": 91.6,
+   "compose_ms": 107.8,
+   "detect_ms": 108.3,
+   "all": {
+    "n": 1362,
+    "rms": 5.5,
+    "random": 5.3,
+    "track_bias_rms": 1.8,
+    "bias_uv": [
+     0.07,
+     -0.05
+    ],
+    "p95": 12.2,
+    "pull": 1.0
+   },
+   "bins": [
+    {
+     "mag": [
+      -99,
+      4
+     ],
+     "targets": 160,
+     "detected_pct": 100.0,
+     "error": {
+      "n": 160,
+      "rms": 1.6,
+      "random": 1.3,
+      "track_bias_rms": 1.0,
+      "bias_uv": [
+       0.0,
+       -0.43
+      ],
+      "p95": 3.1,
+      "pull": 0.97
+     }
+    },
+    {
+     "mag": [
+      4,
+      6
+     ],
+     "targets": 760,
+     "detected_pct": 99.9,
+     "error": {
+      "n": 759,
+      "rms": 3.6,
+      "random": 3.6,
+      "track_bias_rms": 1.1,
+      "bias_uv": [
+       -0.16,
+       -0.1
+      ],
+      "p95": 7.5,
+      "pull": 0.99
+     }
+    },
+    {
+     "mag": [
+      6,
+      7
+     ],
+     "targets": 461,
+     "detected_pct": 95.0,
+     "error": {
+      "n": 438,
+      "rms": 8.2,
+      "random": 8.0,
+      "track_bias_rms": 2.8,
+      "bias_uv": [
+       0.35,
+       0.2
+      ],
+      "p95": 16.0,
+      "pull": 1.04
+     }
+    },
+    {
+     "mag": [
+      7,
+      8
+     ],
+     "targets": 40,
+     "detected_pct": 12.5,
+     "error": {
+      "n": 5,
+      "rms": 14.4,
+      "random": null,
+      "track_bias_rms": null,
+      "bias_uv": [
+       13.07,
+       -1.34
+      ],
+      "p95": 26.5,
+      "pull": 1.07
+     }
+    },
+    {
+     "mag": [
+      8,
+      9
+     ],
+     "targets": 30,
+     "detected_pct": 0.0,
+     "error": null
+    },
+    {
+     "mag": [
+      10,
+      11
+     ],
+     "targets": 10,
+     "detected_pct": 0.0,
+     "error": null
+    }
+   ],
+   "per_pass": {
+    "passes": 137,
+    "stddev_uv": [
+     4.1,
+     3.83
+    ],
+    "stddev": 5.52,
+    "rms_uv": [
+     4.05,
+     3.93
+    ],
+    "rms": 5.43
+   },
+   "mag50_targets": 7.1,
+   "mag50_stars": 7.04
+  }
+ },
+ "dimmed": {
+  "params": {
+   "detect_snr": 5.0,
+   "star_core_px": 1.2,
+   "star_excess": 0.3,
+   "star_flux_error": 0.05,
+   "saturated_px": 0.05,
+   "extra_length_px": 4.0,
+   "sigma_floor_px": 0.007,
+   "sigma_blur": 0.01,
+   "long_blur_px": 0.3
+  },
+  "side": "development",
+  "split": {
+   "scenes": [
+    {
+     "seed": 1,
+     "from_frame": 0,
+     "to_frame": 216000
+    },
+    {
+     "seed": 2,
+     "from_frame": 0,
+     "to_frame": 216000
+    },
+    {
+     "seed": 3,
+     "from_frame": 0,
+     "to_frame": 216000
+    }
+   ],
+   "noise_seed": 17,
+   "event_seed": 5
+  },
+  "aperture_m": 0.0133,
+  "star_limit": 8.78,
+  "stars": 72683,
+  "clean": {
+   "frames": 3600,
+   "targets": 4383,
+   "detected_pct": 80.5,
+   "false_alarms_per_frame": 0.0,
+   "stars_per_frame": 333.8,
+   "compose_ms": 53.9,
+   "detect_ms": 107.2,
+   "all": {
+    "n": 3529,
+    "rms": 3.3,
+    "random": 3.3,
+    "track_bias_rms": 1.1,
+    "bias_uv": [
+     -0.0,
+     -0.13
+    ],
+    "p95": 7.2,
+    "pull": 1.0
+   },
+   "bins": [
+    {
+     "mag": [
+      -99,
+      4
+     ],
+     "targets": 200,
+     "detected_pct": 100.0,
+     "error": {
+      "n": 200,
+      "rms": 1.3,
+      "random": 0.2,
+      "track_bias_rms": 1.3,
+      "bias_uv": [
+       -0.24,
+       -0.75
+      ],
+      "p95": 3.9,
+      "pull": 0.8
+     }
+    },
+    {
+     "mag": [
+      4,
+      6
+     ],
+     "targets": 1110,
+     "detected_pct": 99.8,
+     "error": {
+      "n": 1108,
+      "rms": 0.6,
+      "random": 0.5,
+      "track_bias_rms": 0.3,
+      "bias_uv": [
+       0.04,
+       -0.13
+      ],
+      "p95": 1.2,
+      "pull": 0.92
+     }
+    },
+    {
+     "mag": [
+      6,
+      7
+     ],
+     "targets": 962,
+     "detected_pct": 99.9,
+     "error": {
+      "n": 961,
+      "rms": 1.5,
+      "random": 1.5,
+      "track_bias_rms": 0.5,
+      "bias_uv": [
+       0.03,
+       -0.09
+      ],
+      "p95": 3.1,
+      "pull": 0.98
+     }
+    },
+    {
+     "mag": [
+      7,
+      8
+     ],
+     "targets": 804,
+     "detected_pct": 99.8,
+     "error": {
+      "n": 802,
+      "rms": 3.6,
+      "random": 3.7,
+      "track_bias_rms": 1.0,
+      "bias_uv": [
+       -0.01,
+       0.07
+      ],
+      "p95": 7.1,
+      "pull": 1.07
+     }
+    },
+    {
+     "mag": [
+      8,
+      9
+     ],
+     "targets": 706,
+     "detected_pct": 64.9,
+     "error": {
+      "n": 458,
+      "rms": 7.5,
+      "random": 7.5,
+      "track_bias_rms": 2.5,
+      "bias_uv": [
+       -0.04,
+       -0.27
+      ],
+      "p95": 16.4,
+      "pull": 1.18
+     }
+    },
+    {
+     "mag": [
+      9,
+      10
+     ],
+     "targets": 491,
+     "detected_pct": 0.0,
+     "error": null
+    },
+    {
+     "mag": [
+      10,
+      11
+     ],
+     "targets": 60,
+     "detected_pct": 0.0,
+     "error": null
+    },
+    {
+     "mag": [
+      11,
+      99
+     ],
+     "targets": 50,
+     "detected_pct": 0.0,
+     "error": null
+    }
+   ],
+   "per_pass": {
+    "passes": 354,
+    "stddev_uv": [
+     1.34,
+     1.36
+    ],
+    "stddev": 1.92,
+    "rms_uv": [
+     1.38,
+     1.34
+    ],
+    "rms": 2.01
+   },
+   "mag50_targets": 8.5,
+   "mag50_stars": 8.52
+  },
+  "noisy": {
+   "frames": 3600,
+   "targets": 4383,
+   "detected_pct": 52.6,
+   "false_alarms_per_frame": 0.206,
+   "stars_per_frame": 91.5,
+   "compose_ms": 105.1,
+   "detect_ms": 101.8,
+   "all": {
+    "n": 2307,
+    "rms": 6.5,
+    "random": 6.0,
+    "track_bias_rms": 2.3,
+    "bias_uv": [
+     0.01,
+     -0.14
+    ],
+    "p95": 13.9,
+    "pull": 1.02
+   },
+   "bins": [
+    {
+     "mag": [
+      -99,
+      4
+     ],
+     "targets": 200,
+     "detected_pct": 100.0,
+     "error": {
+      "n": 200,
+      "rms": 1.9,
+      "random": 1.3,
+      "track_bias_rms": 1.4,
+      "bias_uv": [
+       -0.23,
+       -0.82
+      ],
+      "p95": 4.0,
+      "pull": 0.93
+     }
+    },
+    {
+     "mag": [
+      4,
+      6
+     ],
+     "targets": 1110,
+     "detected_pct": 99.7,
+     "error": {
+      "n": 1107,
+      "rms": 3.8,
+      "random": 3.8,
+      "track_bias_rms": 1.3,
+      "bias_uv": [
+       -0.17,
+       -0.15
+      ],
+      "p95": 7.8,
+      "pull": 1.0
+     }
+    },
+    {
+     "mag": [
+      6,
+      7
+     ],
+     "targets": 962,
+     "detected_pct": 91.8,
+     "error": {
+      "n": 883,
+      "rms": 8.4,
+      "random": 8.3,
+      "track_bias_rms": 3.0,
+      "bias_uv": [
+       0.29,
+       0.14
+      ],
+      "p95": 16.3,
+      "pull": 1.03
+     }
+    },
+    {
+     "mag": [
+      7,
+      8
+     ],
+     "targets": 804,
+     "detected_pct": 14.6,
+     "error": {
+      "n": 117,
+      "rms": 12.0,
+      "random": 9.8,
+      "track_bias_rms": 4.7,
+      "bias_uv": [
+       -0.06,
+       -0.89
+      ],
+      "p95": 23.1,
+      "pull": 1.23
+     }
+    },
+    {
+     "mag": [
+      8,
+      9
+     ],
+     "targets": 706,
+     "detected_pct": 0.0,
+     "error": null
+    },
+    {
+     "mag": [
+      9,
+      10
+     ],
+     "targets": 491,
+     "detected_pct": 0.0,
+     "error": null
+    },
+    {
+     "mag": [
+      10,
+      11
+     ],
+     "targets": 60,
+     "detected_pct": 0.0,
+     "error": null
+    },
+    {
+     "mag": [
+      11,
+      99
+     ],
+     "targets": 50,
+     "detected_pct": 0.0,
+     "error": null
+    }
+   ],
+   "per_pass": {
+    "passes": 233,
+    "stddev_uv": [
+     4.79,
+     4.62
+    ],
+    "stddev": 7.16,
+    "rms_uv": [
+     4.84,
+     4.74
+    ],
+    "rms": 7.05
+   },
+   "mag50_targets": 7.05,
+   "mag50_stars": 7.04
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "evidence_kind": "project-validated",
+  "passed": true,
+  "source_run": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\streaming-preroll-events-04",
+  "scope": "saved streaming events: mask histograms, synchronized world/camera data, decoded video hash, padding and automatic map; not proof of full-month recall",
+  "scene_initializations": 1,
+  "events": [
+    {
+      "observer_id": "satellite-01",
+      "frame_count": 275,
+      "world_frame_range": [
+        8,
+        282
+      ],
+      "first_visible_world_frame": 23,
+      "boundary_complete": true
+    }
+  ],
+  "automatic_map": true
+}

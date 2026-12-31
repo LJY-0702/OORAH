@@ -1,0 +1,17 @@
+{
+  "ticket": "T17",
+  "what": "PNG compress_level choice for the consumer (run-config storage.png_compress_level)",
+  "commit": "b637be7",
+  "fixture": "Simulation/outputs/autonomous-fixtures/packets-t01-50x500-60s (300 packets, T01 scenario 50x500)",
+  "command": "bench_consumer.py --fixture <fixture> --out <dir> --workers 4 --png-level <L>",
+  "repetitions": 1,
+  "results": [
+    {"png_level": 1, "packets_per_s": 35.5, "png_bytes": 29367069},
+    {"png_level": 3, "packets_per_s": 41.4, "png_bytes": 14261913},
+    {"png_level": 6, "packets_per_s": 34.4, "png_bytes": 10955332}
+  ],
+  "rule": "largest level whose throughput >= 90% of level 1; otherwise keep 1",
+  "chosen": 6,
+  "chosen_ratio_vs_level1": {"throughput": 0.969, "png_bytes": 0.373},
+  "notes": "Single local repetition (local PCs run small checks only). Level 3 being faster than level 1 is within run-to-run noise (inference). The lab benchmark re-measures consumer throughput with this default."
+}

@@ -1,0 +1,37 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "scope": "Windows transient mailbox sharing lock, same frame retried within five seconds",
+  "before": {
+    "evidence_label": "project-validated",
+    "passed": false,
+    "denied_read_duration_s": 0.3,
+    "native_result": {
+      "status": "failed",
+      "completed_frames": 1,
+      "expected_frames": 2,
+      "scene_initializations": 1,
+      "errors": [
+        {
+          "code": "file_unreadable",
+          "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p2-mailbox-lock-before/queue/000001.json",
+          "message": "Cannot read JSON file"
+        }
+      ]
+    },
+    "exit_code": 2
+  },
+  "after": {
+    "evidence_label": "project-validated",
+    "passed": true,
+    "denied_read_duration_s": 0.3,
+    "native_result": {
+      "status": "success",
+      "completed_frames": 2,
+      "expected_frames": 2,
+      "scene_initializations": 1,
+      "errors": []
+    },
+    "exit_code": 0
+  }
+}

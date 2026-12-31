@@ -1,0 +1,11 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "diagnostic_only": true,
+  "solar_disc_bright_pixels": 52,
+  "centroid_xy": [
+    511.5,
+    511.5
+  ],
+  "scope": "Sun-pointed frozen native snapshot, not a radiometric or full sky validation"
+}

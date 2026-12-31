@@ -1,0 +1,22 @@
+{
+  "evidence_label": "project-validated",
+  "hip": 2021,
+  "expected_centroid_xy": [
+    586.3923412556538,
+    472.3212328505242
+  ],
+  "measured_centroid_xy": [
+    586.324093936999,
+    472.29033532798917
+  ],
+  "centroid_error_px": 0.07491564190724746,
+  "gate_px": 0.25,
+  "passed": true,
+  "rendering": "actual Unreal Shipping; existing runtime; isolated unlit stellar spot",
+  "runtime_sha256": "3f8fc5581d3e2bf26ed8c06303fededdc9490adf82facd9d11c4b5ee8f107de0",
+  "rgb": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\BastionSim\\Saved\\Debug\\visual-realism\\star-projection-f07e4a82\\frame\\rgb_000000.png",
+  "limitations": [
+    "one star/one frame; no camera noise, PSF or radiometry calibration",
+    "whole-flow observer-aware sky smoke is separate; this check isolates one star"
+  ]
+}

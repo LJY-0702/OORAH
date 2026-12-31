@@ -1,0 +1,27 @@
+任務:寫一個安全刪除工具和它的測試,可改檔。只新增兩個檔:Simulation/tools/trash.py、Simulation/tools/verify_trash.py(兩個都還不存在,不要去找)。只用 Python 3.13 標準函式庫。
+
+目的:AI 可以清理檔案,但絕不能造成救不回來的損失。做法是搬進「待刪除」區,不是直接刪。
+
+共同規則
+- 主 repo 根目錄 = `git rev-parse --path-format=absolute --git-common-dir` 的上一層(以目標路徑所在的 worktree 查詢)。待刪除區固定是 <主 repo 根>/_待刪除,就算從其他 git worktree 執行也一樣,因為 worktree 之後會被移除。
+- 每批放在 _待刪除/batches/<YYYYMMDDTHHMMSS>-<6 位隨機 hex>/,內有 batch.json 和 files/<相對於該 worktree 根的路徑>。
+- batch.json 欄位:id, created_utc(ISO 8601), reason, kind, items:[{original(絕對路徑字串), stored(相對批次資料夾,正斜線), type(file 或 dir)}]。先寫好 batch.json(暫存檔加 os.replace)再搬檔,中途失敗仍查得到。搬移用 os.rename;跨磁碟(OSError)就停下來報錯,不可退回成複製加刪除。
+- 所有輸出設 UTF-8(sys.stdout.reconfigure)。錯誤印到 stderr 並回傳 2。
+
+子命令
+1. put <路徑...> --reason 文字(必填) [--kind unique|rebuildable] [--dry-run]。kind 預設 unique。rebuildable 只給可以重新產生的東西(驗證輸出、快取、編譯產物)。
+   先檢查全部路徑,任何一個不合格就一個都不搬。拒絕:不存在;不在 git worktree 內;就是 worktree 根或其上層;在 .git 內或包含 .git(檔案或資料夾,遞迴檢查);在 _待刪除 內或包含它;路徑本身是 symlink 或 junction;資料夾裡任何一層含有名為 run.lock 的檔案(仍在執行);在 Simulation/outputs/_records 內或包含它;清單內互相包含或重複。
+   不可以先 resolve() 再檢查 symlink,否則會搬到連結的目標;用 os.path.abspath。
+2. list:列出每批 id、時間、種類、大小(MB)、項目數、原因;最後一行總計。
+3. restore <批次 id> [--dry-run]:全部搬回 original;任何一個原位置已經有東西就整批拒絕。成功後 batch.json 加 restored_utc,保留紀錄。
+4. purge [--days 14] [--apply]:永久刪除。只處理 kind=rebuildable、建立超過 days 天、沒有 restored_utc 的批次;days 小於 14 要拒絕。沒有 --apply 只列出。unique 永遠不處理,並印出「unique 批次請使用者自行刪除」。刪除前確認批次路徑的上一層就是 batches 且不是連結;用 shutil.rmtree(Windows 唯讀檔要處理);刪完把 id、時間、原因追加到 _待刪除/purged.jsonl。batch.json 壞掉或缺少的資料夾一律略過並警告。
+
+測試 verify_trash.py
+- 在 tempfile 建立真的 git repo(git init,user.name/email 用 -c 帶入,一個 commit)和一個 git worktree,用 subprocess 呼叫 trash.py(cwd 設成該 repo)。絕不碰真正的 BASTION。
+- 每項檢查印出 PASS 或 FAIL 加說明,任何失敗回傳 1。最後一行印「N/N passed」。10 秒內跑完。
+- 涵蓋:搬移後還原,內容位元組相同(含中文檔名與空格);worktree 裡的檔案進到主 repo 的待刪除區;上面每一種拒絕各一項,而且同批的合格檔案沒被搬走;restore 遇到原位置有檔案時拒絕且不覆蓋;purge 不處理 unique、不處理 14 天內的、拒絕 --days 1、沒有 --apply 不刪、15 天前的 rebuildable 會刪掉(測試直接改 batch.json 的 created_utc)。junction 用 `cmd /c mklink /J` 建立;非 Windows 用 os.symlink。
+- 結束時測試的暫存資料夾要能清掉(先 git worktree remove)。
+
+不要改測試來遷就程式;規格有矛盾就在回覆列出。
+寫完用專案的 Python 跑一次測試:Simulation/.setup-cache/python313-embed/python.exe -B Simulation/tools/verify_trash.py(不能跑就照實說)。
+輸出格式(繁中,150 字內):新增的檔案、測試結果、不確定的項目。不要貼程式碼。

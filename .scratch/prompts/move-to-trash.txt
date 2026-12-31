@@ -1,0 +1,30 @@
+不要執行任何指令。只用寫檔工具。程式碼裡的指令是給之後執行用的,不要先試跑。
+
+任務:新增一個 Windows PowerShell 5.1 腳本 C:\Users\USER\Desktop\BASTION\.scratch\move_to_trash.ps1(這個檔還不存在,不要去找,直接寫完整檔案)。只准新增這一個檔,不可改其他檔。
+
+背景:專案規則禁止任何刪除指令。要清的資料夾一律搬到 repo 根目錄的 _待刪除\ 資料夾(已 gitignore),並在 _待刪除\清單.md 記錄,由使用者手動刪除。來源與目的地在同一個磁碟,所以用 Move-Item 即可(只是改名,很快)。
+
+參數:
+- -ListFile(必填):文字檔,每行一個相對於 repo 根目錄的路徑,用正斜線,例如:
+  Simulation/outputs/verify-benchmark-20261115T220325
+  Simulation/dist/runtime-autonomous-async-v1
+- -Reason(必填):一行中文理由,寫進清單。
+- -DryRun(switch):只印出會做什麼,不搬動、不寫清單。
+- repo 根目錄 = 腳本所在資料夾的上一層($PSScriptRoot 的父資料夾)。
+
+行為(依序):
+1. 讀 ListFile(UTF-8),略過空行與 # 開頭的行。每一行先檢查:不可是絕對路徑、不可含 ..、必須在 repo 根目錄之下、來源必須存在。任一行不合格就丟例外並列出所有不合格行,一個都不搬。
+2. 目的地 = <repo>\_待刪除\<原相對路徑>(保留原本的資料夾結構,例如 _待刪除\Simulation\outputs\verify-benchmark-20261115T220325)。目的地已存在就丟例外,一個都不搬(在搬之前就全部檢查完)。
+3. 逐一 New-Item 建父資料夾、Move-Item -LiteralPath 搬過去。任何一個失敗就停止並丟例外,錯誤訊息要寫出已搬了哪些。
+4. 搬完後在 _待刪除\清單.md 末尾追加(檔不存在就建立,第一行寫 # 待刪除清單)一段:
+   ## <yyyy-MM-dd HH:mm> — <Reason>
+   然後每個項目一行:- `<原相對路徑>` → `_待刪除/<原相對路徑>`
+   最後一行:共 N 項。
+   寫檔用 [System.IO.File]::AppendAllText 搭配 New-Object System.Text.UTF8Encoding $false(UTF-8 無 BOM),換行用 LF。
+5. 最後印出:搬了幾項、清單路徑。
+
+PowerShell 5.1 限制:不要用 &&、||、?:、??、?. ;$(if ...) 才能當運算式;設 $ErrorActionPreference='Stop';Move-Item 與 Test-Path 一律用 -LiteralPath(路徑有中文與方括號)。
+
+不准:任何刪除(Remove-Item、rm、del 等)、覆寫既有檔、遞迴計算大小(檔案有 25 萬個,很慢)。
+
+輸出格式(繁中,100 字內):檔案路徑、參數、不確定的地方。不要貼檔案內容。

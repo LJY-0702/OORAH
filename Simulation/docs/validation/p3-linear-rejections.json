@@ -1,0 +1,58 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "cases": [
+    {
+      "case": "bad_type",
+      "exit_code": 2,
+      "session": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 2,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "invalid_scenario",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p3-linear-rejections-final/bad_type/queue/000000.json#/render_profile/diagnostic_linear_hdr",
+            "message": "Expected JSON boolean; strings and numbers are not accepted"
+          }
+        ]
+      }
+    },
+    {
+      "case": "bad_number",
+      "exit_code": 2,
+      "session": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 2,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "invalid_scenario",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p3-linear-rejections-final/bad_number/queue/000000.json#/render_profile/diagnostic_linear_hdr",
+            "message": "Expected JSON boolean; strings and numbers are not accepted"
+          }
+        ]
+      }
+    },
+    {
+      "case": "changed_topology",
+      "exit_code": 2,
+      "session": {
+        "status": "failed",
+        "completed_frames": 1,
+        "expected_frames": 2,
+        "scene_initializations": 1,
+        "errors": [
+          {
+            "code": "live_topology_changed",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p3-linear-rejections-final/changed_topology/queue/000001.json",
+            "message": "Persistent run requires fixed dimensions, atmosphere mode and package topology"
+          }
+        ]
+      }
+    }
+  ],
+  "runtime_sha256": "f68817c8c1433b11391083fadd0bf6ae3fc67033806e0129a654d8a716a6abd2"
+}

@@ -1,0 +1,224 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "source_sha256": {
+    "physics.py": "164d5e0d84edb8fbf6a4025b45d5a6273593c5aa49766bb0ca763aca1de928f1",
+    "sequence.py": "3089a9af6793ef429def4ce70ad55a54400e64b8cc82112945da60556fad1cb8",
+    "worker.py": "a067a73385254bcefb2b144d28605b45b2f40632d6c0358b554a52396d6f55d8"
+  },
+  "criteria": "Simulation/docs/PHYSICAL_TRUTH.md acceptance card, fixed before execution",
+  "orbit": [
+    {
+      "inclined": false,
+      "radius_m": 7136635.455699321,
+      "duration_s": 6000,
+      "step_s": 1,
+      "max_position_error_m": 1.0458530927547634e-06,
+      "final_position_error_m": 8.995756847200007e-07,
+      "max_velocity_error_m_s": 1.0103488498160286e-09,
+      "position_limit_m": 0.01
+    },
+    {
+      "inclined": true,
+      "radius_m": 7136635.455699321,
+      "duration_s": 6000,
+      "step_s": 1,
+      "max_position_error_m": 6.818595165464082e-07,
+      "final_position_error_m": 4.420898290150018e-07,
+      "max_velocity_error_m_s": 5.945732488647769e-10,
+      "position_limit_m": 0.01
+    }
+  ],
+  "rotation": [
+    {
+      "inertia_kg_m2": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "initial_omega_rad_s": [
+        0.3,
+        -0.4,
+        0.5
+      ],
+      "duration_s": 10,
+      "step_s": 0.008333333333333333,
+      "analytic": true,
+      "max_angle_error_rad": 4.441771893553799e-12,
+      "max_quaternion_norm_error": 2.220446049250313e-16,
+      "relative_energy_drift": 0.0,
+      "relative_world_momentum_drift": 4.076953003413162e-15,
+      "limits": {
+        "angle_rad": 1e-08,
+        "quaternion_norm": 1e-12,
+        "relative_conservation": 1e-08
+      }
+    },
+    {
+      "inertia_kg_m2": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "initial_omega_rad_s": [
+        0,
+        0,
+        0.7
+      ],
+      "duration_s": 10,
+      "step_s": 0.008333333333333333,
+      "analytic": true,
+      "max_angle_error_rad": 4.218995612302431e-12,
+      "max_quaternion_norm_error": 2.220446049250313e-16,
+      "relative_energy_drift": 0.0,
+      "relative_world_momentum_drift": 3.602968356560567e-15,
+      "limits": {
+        "angle_rad": 1e-08,
+        "quaternion_norm": 1e-12,
+        "relative_conservation": 1e-08
+      }
+    },
+    {
+      "inertia_kg_m2": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "initial_omega_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "duration_s": 10,
+      "step_s": 0.008333333333333333,
+      "analytic": true,
+      "max_angle_error_rad": 0.0,
+      "max_quaternion_norm_error": 0.0,
+      "relative_energy_drift": 0.0,
+      "relative_world_momentum_drift": 0.0,
+      "limits": {
+        "angle_rad": 1e-08,
+        "quaternion_norm": 1e-12,
+        "relative_conservation": 1e-08
+      }
+    },
+    {
+      "inertia_kg_m2": [
+        [
+          2,
+          0.2,
+          0.1
+        ],
+        [
+          0.2,
+          3,
+          0.3
+        ],
+        [
+          0.1,
+          0.3,
+          4
+        ]
+      ],
+      "initial_omega_rad_s": [
+        0.3,
+        -0.4,
+        0.5
+      ],
+      "duration_s": 60,
+      "step_s": 0.008333333333333333,
+      "analytic": false,
+      "max_angle_error_rad": null,
+      "max_quaternion_norm_error": 2.220446049250313e-16,
+      "relative_energy_drift": 1.4866192668765236e-13,
+      "relative_world_momentum_drift": 3.933023839656514e-12,
+      "limits": {
+        "angle_rad": 1e-08,
+        "quaternion_norm": 1e-12,
+        "relative_conservation": 1e-08
+      }
+    }
+  ],
+  "worker": {
+    "records": 300,
+    "observers": 3,
+    "first_time_s": 0,
+    "last_time_s": 9.966666666666667,
+    "physics_step_s": 0.008333333333333333,
+    "reproducible_bytes": true,
+    "relocated_bytes_match": true,
+    "sha256": "b8f5ac38b8dcbd083fbadd34f576dcc2d862eba4af418f985eb0065d18467b18",
+    "analytic_position_max_error_m": 8.38193159320055e-09,
+    "analytic_rotation_max_error_rad": 4.426390624382021e-12,
+    "overwrite_preserved": true,
+    "rejected_cases": [
+      {
+        "case": "singular_gravity",
+        "code": "contract_invalid",
+        "location": "object/1001/initial_state/position_m"
+      },
+      {
+        "case": "calibration_mode",
+        "code": "contract_invalid",
+        "location": "dynamics/mode"
+      },
+      {
+        "case": "missing_model",
+        "code": "contract_invalid",
+        "location": "{output}\\missing\\model.json"
+      },
+      {
+        "case": "unmarked_observer_spin",
+        "code": "contract_invalid",
+        "location": "dynamics/approximations"
+      },
+      {
+        "case": "invalid_inertia",
+        "code": "contract_invalid",
+        "location": "{output}\\invalid-model.json#/inertia_kg_m2"
+      },
+      {
+        "case": "nonobject_document",
+        "code": "contract_invalid",
+        "location": "{output}\\nonobject_document.json"
+      }
+    ]
+  },
+  "elapsed_seconds": 5.465670099947602
+}

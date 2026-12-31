@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-truth-columns-20261115T051142",
+  "checks": {
+    "independent_1000": {
+      "value": "max_angle_diff=0.00e+00, max_rate_rel=0.00e+00, max_mag_diff=0.00e+00, eclipse_identical=True",
+      "threshold": "1000 samples: angle diff < 1e-9 rad, angular_rate rel_diff < 1e-9, apparent_mag diff < 1e-6 (NaNs match), in_eclipse identical",
+      "passed": true,
+      "detail": "1000 items checked: phase_diff=0.00e+00, sun_diff=0.00e+00, limb_diff=0.00e+00, rate_rel=0.00e+00, mag_diff=0.00e+00, eclipse matches 100% (288 in eclipse)"
+    },
+    "hand_cases": {
+      "value": "phase0=0.00e+00, phase90_diff=0.00e+00, eclipse=(True,False,False), limb=0.00e+00, mag_diff=0.00e+00",
+      "threshold": "(a) phase=0, F(0)=2/(3pi); (b) phase=pi/2; (c) night R-1 -> True, R+1 -> False, day dist 0 -> False; (d) limb tangent |limb_angle| < 1e-9; (e) apparent_mag known formula diff < 1e-6",
+      "passed": true,
+      "detail": "all 5 hand cases matched expected values"
+    },
+    "rendered_vs_ideal": {
+      "value": "matched_rows=437, max_rel_diff=0.000e+00",
+      "threshold": "matched_rows > 0; truth columns rel_diff < 1e-6 (in_eclipse identical, apparent_mag NaNs match)",
+      "passed": true,
+      "detail": "matched 437 rows; rel_diffs: in_eclipse=0.00e+00, phase_angle_rad=0.00e+00, sun_angle_rad=0.00e+00, earth_limb_angle_rad=0.00e+00, angular_rate_rad_s=0.00e+00, apparent_mag=0.00e+00, size_m=0.00e+00"
+    },
+    "table_version": {
+      "value": "table_version=2, new_columns_count=8, legacy_rows=1287",
+      "threshold": "augmented index.json table_version == 2; read_measurements reads new columns; un-augmented legacy table without table_version still readable",
+      "passed": true,
+      "detail": "table_version == 2 validated with all new columns; un-augmented legacy table read successfully"
+    },
+    "ideal_truth_columns": {
+      "value": "truth_files=1, total_rows=16301, all_columns_present=True",
+      "threshold": "ideal truth-*.npz has all new columns, shapes match measurement_id, in_eclipse is bool",
+      "passed": true,
+      "detail": "all 1 truth npz files have all new columns with matching shapes and boolean in_eclipse"
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "schema": "bastion.acceptance-report/1",
+  "generated_at_utc": "2026-12-24T19:03:05.315194+00:00",
+  "run_dir": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run",
+  "summary": {
+    "status": "completed",
+    "commit": "5082fe41cf04b9bac4af5601d82349ab1de0e477",
+    "tag": "run-20261224-v1-acceptance-4",
+    "dirty": false,
+    "scenario_id": "v1-acceptance-5x50-3h",
+    "observers": 5,
+    "targets": 50,
+    "duration_s": 10800.0,
+    "wall_s": 15115.909510900266,
+    "speed_ratio": 0.7144790058588263
+  },
+  "data_size": {
+    "categories": {
+      "events_m1": {
+        "bytes": 1607760815,
+        "mb": 1533.28,
+        "ratio_pct": 90.03
+      },
+      "events_full": {
+        "bytes": 39971277,
+        "mb": 38.12,
+        "ratio_pct": 2.24
+      },
+      "measurements": {
+        "bytes": 620580,
+        "mb": 0.59,
+        "ratio_pct": 0.03
+      },
+      "world": {
+        "bytes": 3848692,
+        "mb": 3.67,
+        "ratio_pct": 0.22
+      },
+      "native": {
+        "bytes": 118525545,
+        "mb": 113.03,
+        "ratio_pct": 6.64
+      },
+      "other": {
+        "bytes": 15120418,
+        "mb": 14.42,
+        "ratio_pct": 0.85
+      }
+    },
+    "total": {
+      "bytes": 1785847327,
+      "mb": 1703.12,
+      "ratio_pct": 100.0
+    },
+    "projection": {
+      "bytes_per_m1_frame": 152091.54,
+      "total_event_frames": 10755,
+      "event_frames_per_sim_hour": 3585.0,
+      "projected_m1_bytes_per_sim_hour": 545248178.67,
+      "projected_m1_mb_per_sim_hour": 519.99
+    }
+  },
+  "phase_timing": {
+    "trajectory_precompute_s": 18.1,
+    "native_execution_s": 14787.86,
+    "consumer_drain_s": 0.0,
+    "finalization_s": 328.04,
+    "total_wall_s": 15115.91
+  },
+  "bottleneck": {
+    "bottleneck": "consumer",
+    "judgment_zh": "consumer (CPU／磁碟)",
+    "basis": "最大 backlog 27 ≥ consumer.max_in_flight 的一半 (16.0)",
+    "max_backlog": 27,
+    "backpressure_ticks": 0,
+    "max_in_flight": 32,
+    "threshold_backlog": 16.0,
+    "benchmark_bottleneck": "cpu"
+  },
+  "events": {
+    "by_orbit_class": {
+      "bound": {
+        "context_events": 9,
+        "visible_ge_2": 9,
+        "retained_by_filter": 9
+      },
+      "high_ellipse": {
+        "context_events": 0,
+        "visible_ge_2": 0,
+        "retained_by_filter": 0
+      },
+      "hyperbolic": {
+        "context_events": 113,
+        "visible_ge_2": 113,
+        "retained_by_filter": 113
+      },
+      "comet": {
+        "context_events": 1,
+        "visible_ge_2": 1,
+        "retained_by_filter": 1
+      },
+      "debris": {
+        "context_events": 3,
+        "visible_ge_2": 3,
+        "retained_by_filter": 3
+      }
+    },
+    "per_camera": {
+      "satellite-01": {
+        "kept_events": 99,
+        "rejected_events": 19,
+        "total_events": 118
+      },
+      "satellite-02": {
+        "kept_events": 2,
+        "rejected_events": 4,
+        "total_events": 6
+      },
+      "satellite-03": {
+        "kept_events": 10,
+        "rejected_events": 6,
+        "total_events": 16
+      },
+      "satellite-04": {
+        "kept_events": 286,
+        "rejected_events": 113,
+        "total_events": 399
+      },
+      "satellite-05": {
+        "kept_events": 3,
+        "rejected_events": 25,
+        "total_events": 28
+      }
+    },
+    "totals": {
+      "context_events": 126,
+      "visible_ge_2": 126,
+      "retained_by_filter": 126,
+      "camera_kept": 400,
+      "camera_rejected": 167,
+      "camera_total": 567
+    }
+  },
+  "ideal_comparison": {
+    "ideal_dir": "C:\\LJY\\BASTION\\Simulation\\outputs\\acceptance-20261224-224722-ideal",
+    "max_run_frames": 324000,
+    "by_orbit_class": {
+      "bound": {
+        "ideal_usable": 9,
+        "rendered_usable": 9,
+        "ratio": 1.0,
+        "difference": 0
+      },
+      "high_ellipse": {
+        "ideal_usable": 5,
+        "rendered_usable": 0,
+        "ratio": 0.0,
+        "difference": -5
+      },
+      "hyperbolic": {
+        "ideal_usable": 10,
+        "rendered_usable": 113,
+        "ratio": 11.3,
+        "difference": 103
+      },
+      "comet": {
+        "ideal_usable": 10,
+        "rendered_usable": 1,
+        "ratio": 0.1,
+        "difference": -9
+      },
+      "debris": {
+        "ideal_usable": 2,
+        "rendered_usable": 3,
+        "ratio": 1.5,
+        "difference": 1
+      }
+    },
+    "totals": {
+      "ideal_usable": 36,
+      "rendered_usable": 126,
+      "ratio": 3.5,
+      "difference": 90
+    },
+    "note": "理想層不考慮像素大小，差異的原因可用 tools/compare_events.py 逐影格歸因。"
+  },
+  "bring_back_files": [
+    {
+      "name": "acceptance-report.md",
+      "path": "acceptance-report.md",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run/acceptance-report.md",
+      "description": "驗收報告 Markdown 檔",
+      "exists": true,
+      "size_bytes": 0,
+      "size_formatted": "(本工具產生)"
+    },
+    {
+      "name": "acceptance-report.json",
+      "path": "acceptance-report.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run/acceptance-report.json",
+      "description": "驗收報告結構化 JSON 檔",
+      "exists": true,
+      "size_bytes": 0,
+      "size_formatted": "(本工具產生)"
+    },
+    {
+      "name": "manifest.json",
+      "path": "manifest.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run/manifest.json",
+      "description": "執行摘要與環境紀錄",
+      "exists": true,
+      "size_bytes": 4713,
+      "size_formatted": "4.60 KB"
+    },
+    {
+      "name": "timing.json",
+      "path": "timing.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run/timing.json",
+      "description": "各階段牆鐘計時",
+      "exists": true,
+      "size_bytes": 326,
+      "size_formatted": "326 B"
+    },
+    {
+      "name": "validation.json",
+      "path": "validation.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run/validation.json",
+      "description": "產出資料一致性驗證結果",
+      "exists": true,
+      "size_bytes": 66757,
+      "size_formatted": "65.19 KB"
+    },
+    {
+      "name": "run-config.json",
+      "path": "run-config.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/acceptance-20261224-224722-run/run-config.json",
+      "description": "執行設定檔複本",
+      "exists": true,
+      "size_bytes": 522,
+      "size_formatted": "522 B"
+    },
+    {
+      "name": "benchmark.json",
+      "path": "Simulation/outputs/bench-20261224-170835/benchmark.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/outputs/bench-20261224-170835/benchmark.json",
+      "description": "硬體跑分結果",
+      "exists": true,
+      "size_bytes": 4537,
+      "size_formatted": "4.43 KB"
+    },
+    {
+      "name": "environment-check.json",
+      "path": "Simulation/.setup-cache/environment-check.json",
+      "absolute_path": "C:/LJY/BASTION/Simulation/.setup-cache/environment-check.json",
+      "description": "實驗室環境檢查紀錄（若存在）",
+      "exists": true,
+      "size_bytes": 3039,
+      "size_formatted": "2.97 KB"
+    }
+  ]
+}

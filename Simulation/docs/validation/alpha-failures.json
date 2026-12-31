@@ -1,0 +1,57 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "scope": "M20 failure contract; tiny diagnostic fixtures, no policy changes",
+  "cases": {
+    "independent_cases": {
+      "statuses": [
+        "failed",
+        "failed",
+        "completed"
+      ],
+      "suite_status": "failed",
+      "later_valid_case_completed": true
+    },
+    "missing-encoder": {
+      "status": "failed",
+      "error": {
+        "code": "contract_invalid",
+        "location": "ffmpeg",
+        "cause": "Encoder missing; run Setup-VideoEncoder.ps1 first.",
+        "fix": "Correct the indicated contract field; do not relabel legacy coordinates as GCRF."
+      },
+      "rendered_frames": {}
+    },
+    "encoding-failure": {
+      "status": "failed",
+      "error": {
+        "code": "invalid_encoded_video",
+        "location": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\alpha-fault-encoding-failure\\rendered\\observer-1\\preview.pending.mp4",
+        "cause": "Encoded input is not identified as H.264",
+        "fix": "Correct the indicated input/output issue; inspect nested renderer manifests."
+      },
+      "rendered_frames": {
+        "observer-1": 0
+      }
+    },
+    "missing-frame": {
+      "status": "failed",
+      "error": {
+        "code": "input_unreadable",
+        "location": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\alpha-fault-missing-frame\\rendered\\observer-1\\frames\\000000\\manifest.json",
+        "cause": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\LJY\\\\Desktop\\\\BASTION\\\\Simulation\\\\outputs\\\\alpha-fault-missing-frame\\\\rendered\\\\observer-1\\\\frames\\\\000000\\\\manifest.json'",
+        "fix": "Correct the indicated input/output issue; inspect nested renderer manifests."
+      },
+      "rendered_frames": {
+        "observer-1": 0
+      }
+    },
+    "output_unavailable": {
+      "failed": true,
+      "existing_output_unchanged": true,
+      "cause": "[WinError 183] \u7576\u6a94\u6848\u5df2\u5b58\u5728\u6642\uff0c\u7121\u6cd5\u5efa\u7acb\u8a72\u6a94\u6848\u3002: 'C:\\\\Users\\\\LJY\\\\Desktop\\\\BASTION\\\\Simulation\\\\outputs\\\\alpha-fault-existing-output'",
+      "persistence": "output is a file; error is available to caller/suite, no writable run manifest can exist there"
+    }
+  },
+  "injection": "missing-frame case intercepts only renderer subprocess and emits no files; other failures use actual code paths"
+}

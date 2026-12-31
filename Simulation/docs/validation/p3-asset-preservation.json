@@ -1,0 +1,10 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "target_primitives": 17,
+  "geometry_max_delta_m": 0.0,
+  "source_images": 0,
+  "source_normal_primitives": 17,
+  "source_materials_retained": true,
+  "limitation": "Validates asset fidelity, not measured BRDF or renderer support of all extensions"
+}

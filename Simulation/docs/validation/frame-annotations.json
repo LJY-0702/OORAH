@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "scope": "proof-local static camera poses, original cubes",
+  "frames": [
+    {
+      "frame_index": 0,
+      "boxes": [
+        [
+          161,
+          193,
+          288,
+          319
+        ],
+        [
+          288,
+          216,
+          337,
+          296
+        ],
+        null
+      ]
+    },
+    {
+      "frame_index": 1,
+      "boxes": [
+        [
+          224,
+          193,
+          351,
+          319
+        ],
+        null,
+        [
+          183,
+          216,
+          224,
+          296
+        ]
+      ]
+    },
+    {
+      "frame_index": 2,
+      "boxes": [
+        [
+          281,
+          193,
+          414,
+          319
+        ],
+        [
+          256,
+          216,
+          281,
+          296
+        ],
+        [
+          183,
+          216,
+          256,
+          296
+        ]
+      ]
+    }
+  ],
+  "rotated_camera_position_m": [
+    7,
+    8,
+    9
+  ],
+  "rotated_camera_rotation_deg": [
+    0,
+    90,
+    0
+  ],
+  "camera_position_max_error_m": 2.220446049250313e-16,
+  "all_rotated_masks_identical": true,
+  "analytic_pitch_yaw_roll_checks": true,
+  "baseline_annotations_sha256": "237ae7ffb5fa33fc2c754e67c5bf11bf83c62a4762a2bf63a3ad43ad0803e89a",
+  "analytic_full_axis_matrices": true,
+  "final_annotations_sha256": "f7d27215543bcbdff0054f6dc3a1c883fc5665532f0305a04227e3392306de5a",
+  "final_video_sha256": "9d600eeebdab130cbd71644dde9f140b5155bcb52b46a6fea86857d444f4c6a2",
+  "evidence_label": "project-validated"
+}

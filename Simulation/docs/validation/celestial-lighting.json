@@ -1,0 +1,81 @@
+{
+  "evidence_label": "project-validated",
+  "geometric_vectors": {
+    "sun": {
+      "horizons_position_m": [
+        -141767328600.3203,
+        -43056834200.95026,
+        -18663794980.12337
+      ],
+      "local_de440s_position_m": [
+        -141767328600.3674,
+        -43056834200.8441,
+        -18663794980.07611
+      ],
+      "residual_m": 0.12537878967230429,
+      "gate_m": 10000,
+      "passed": true,
+      "source_sha256": "6abf5ef050ab56097c92fc687b7b953ab38e95f2668963cefe077b0f248c60c7",
+      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27500%40399%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-10-12%2000%3A00%3A00%27&STOP_TIME=%272026-10-12%2000%3A01%3A00%27&STEP_SIZE=%271%20m%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_CORR=%27NONE%27&TIME_TYPE=%27UT%27&OUT_UNITS=%27KM-S%27&CSV_FORMAT=%27YES%27&VEC_TABLE=%272%27",
+      "source_location": "$$SOE first row: UTC 2026-10-12 00:00:00; ICRF FRAME; geocentric; VEC_CORR=NONE; KM-S"
+    },
+    "moon": {
+      "horizons_position_m": [
+        -323753543.20799184,
+        -189273621.5650552,
+        -116820338.6423839
+      ],
+      "local_de440s_position_m": [
+        -323753544.42453384,
+        -189273619.81006712,
+        -116820337.77876198
+      ],
+      "residual_m": 2.30343231146251,
+      "gate_m": 1000,
+      "passed": true,
+      "source_sha256": "2cc9f1f85361e4ae647c861060c2bea8da7476ce5f98646c5d808b5d0fd8e2f7",
+      "request": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&CENTER=%27500%40399%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-10-12%2000%3A00%3A00%27&STOP_TIME=%272026-10-12%2000%3A01%3A00%27&STEP_SIZE=%271%20m%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_CORR=%27NONE%27&TIME_TYPE=%27UT%27&OUT_UNITS=%27KM-S%27&CSV_FORMAT=%27YES%27&VEC_TABLE=%272%27",
+      "source_location": "$$SOE first row: UTC 2026-10-12 00:00:00; ICRF FRAME; geocentric; VEC_CORR=NONE; KM-S"
+    }
+  },
+  "illumination_profile": {
+    "exposure_bias_ev": 0,
+    "sun_intensity": 5,
+    "moon_intensity": 3.306767182423718e-08,
+    "moon_rotation_deg": [
+      17.596869109224702,
+      -30.559783930888887,
+      0
+    ],
+    "atmosphere_enabled": true,
+    "atmosphere_center_m": [
+      6581293.392424476,
+      -1998836.129751247,
+      0.0
+    ],
+    "atmosphere_radius_km": 6356.0
+  },
+  "lunar_phase_angle_rad": 2.845645647460453,
+  "lunar_lambert_flux_ratio": 6.613534364847436e-09,
+  "rgb_file": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\realistic-daylight-preview-final\\rendered\\observer-1\\frames\\000000\\rgb_000000.png",
+  "rgb_sha256": "9d920918745ce27394e65b7be03c31812e9e1166f3457669d481f5698345577d",
+  "runtime_sha256": "d3b044aff6950a842a6804638c18b6588b60ead47acbeea7ce5438bf254cc823",
+  "exact_mask_palette": true,
+  "light_update_diagnosis": {
+    "cause": "RGB captured in same tick as light proxy rotation update",
+    "fix": "movable lights and two frozen scene ticks before RGB",
+    "sun_facing_rgb_sha256": "a9405ba4b71acdc547fe02f142e626ebcf74d4d8ebe11ab4939d2ca6ed671124",
+    "opposite_rgb_sha256": "ff466502245688901d5ab5eaab6974d02975927f9ccb4b99072e04e94fd12e42"
+  },
+  "atmosphere_diagnosis": {
+    "cause": "sphere ground above ellipsoid/tessellated surface blocks per-pixel transmittance",
+    "fix": "scattering ground radius 6356 km; WGS84 physical geometry unchanged"
+  },
+  "limitations": [
+    "DE440s vs Horizons DE441; gates check time/frame/units, not independent solar-system truth",
+    "single daytime frame; Moon/Sun discs outside this camera may not be visible",
+    "nominal relative Lambert lunar flux; no ROLO or lux/radiometric calibration",
+    "spherical atmosphere and historical baked clouds; no current-weather or eclipse attenuation truth"
+  ],
+  "passed": true
+}

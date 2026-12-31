@@ -1,0 +1,23 @@
+任務：T03 第 1 片（schema、軌跡預算、GMAT 日月引力），可改檔。只改下列 4 個檔：
+- Simulation/contracts/schemas/scenario-1.schema.json
+- Simulation/contracts/schemas/worldstate-1.schema.json
+- Simulation/dynamics/gmat_orbits.py
+- Simulation/adapter/trajectory.py
+不可碰其他檔。設計依據：05_v1執行計畫.md 的 T03 設計第 1、2、3 點（請讀）。
+
+背景：scenario 物體目前長這樣（JSON 片段，真實資料）：
+{instance_id: 10001, model_id: nasa-landsat7, required: true, initial_state: {position_m: [x,y,z], velocity_m_s: [vx,vy,vz], quaternion_body_to_world_xyzw: [...], angular_velocity_body_rad_s: [...]}}
+dynamics 目前是 {mode, integrator, gravity_mu_m3_s2, physics_steps_per_frame, approximations}，兩個 schema 的 dynamics 都是 additionalProperties false。
+
+要做的事：
+1. 兩個 schema 的 dynamics 都加選填 force_model，enum 為 point_mass、j2、full。scenario-1 的 objects 每一項加選填 orbit_class（enum：bound、high_ellipse、hyperbolic、comet、debris）與選填 debris_cloud_id（string，1 到 64 字元）。其他欄位不動，舊情境必須仍然通過。
+2. gmat_orbits.py：GmatOrbits.__init__(self, bodies, epoch, mu, third_body=False)。third_body 為 True 時，力模型除了現有的地球 PointMassForce，再加兩個 PointMassForce，BodyName 分別是 Sun 和 Luna（用法見 Simulation/.setup-cache/gmat/R2026a/api/Ex_R2020a_CompleteForceModel.py：gmat.Construct(PointMassForce, 名稱)、SetField(BodyName, Luna)、fm.AddForce）。物件名稱要和第一個力模型不衝突（例如 BastionSunGravity、BastionMoonGravity）。其他行為不變。注意建構時會呼叫 g.Clear()，所以同一時間只能有一個 GmatOrbits；用完一組再建下一組。
+3. trajectory.py 的 build()：
+   a. force_model = s[dynamics].get(force_model, point_mass)。若是 j2 或 full，丟 NotImplementedError，訊息必須含英文 not implemented，例如：force_model j2 is not implemented in v1 (尚未實作)；在任何 GMAT 計算之前就檢查。
+   b. 移除只接受束縛軌道的限制。每個實體的上界改成對任何圓錐曲線都成立：h=|r×v|，e 為偏心率向量長度（e_vec = ((v·v - mu/|r|) r - (r·v) v)/mu），q = h²/(mu(1+e))，vmax = sqrt(mu(1+e)/q)，acc = mu/q²，fourth 公式不變。有日月引力的實體，vmax、acc、hermite 上界都乘安全係數 THIRD_BODY_SAFETY = 1.5（模組常數，註解標 inference）。任一實體的 hermite_position_error_bound_m 超過 0.01 就丟 ValueError，訊息含 instance 索引與數值。bounds 每項多記 e、q_m、third_body。
+   c. 分組：物體（objects）中 orbit_class 為 hyperbolic 或 comet 的要有日月引力，其餘物體與所有觀測者沒有。build() 依「有沒有日月引力」分成最多兩組；每組各建一個 GmatOrbits（third_body 對應），把整段時間跑完再換下一組。輸出的 trajectory.bin 格式、標頭、實體順序（objects、observers、太陽、月球）完全不變：先寫標頭，再用 np.memmap（mode r+，dtype <f8，offset HEADER.size，shape (count, n+2, 6)）把每組結果寫進對應的實體欄；太陽與月球兩欄用現有的 SolarSystem 計算方式另外填。第 0 個樣本照舊用初始狀態。
+   d. 進度：保留現有的 progress.json 寫法，trajectory_percent 改成以「已完成的組×樣本」對「總組×樣本」計算，另外加 group 與 groups 欄位。
+   e. manifest.json 多記：force_model；third_body_entities（有日月引力的實體索引清單）；forces（字串：earth point mass；hyperbolic/comet objects add Sun and Luna point masses (GMAT built-in ephemeris)）；groups（每組實體數與用時秒數）。
+4. 只有 point_mass 的情境（沒有任何 hyperbolic/comet）必須只有一組，數值結果和改動前完全相同。
+5. 不要執行任何 shell 指令（會被拒絕），也不要寫測試或自我檢查；檢查由呼叫者負責。
+輸出格式（繁中，150 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

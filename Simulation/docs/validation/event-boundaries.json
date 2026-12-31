@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "evidence_kind": "project-validated",
+  "scope": "boundary state machine; synthetic frame sink, not Unreal/encoder/month coverage",
+  "checks": {
+    "dark_target_occlusion_and_half_second_padding": true,
+    "geometry_cannot_start_recording": true,
+    "return_during_postroll_and_separate_event": true,
+    "simulation_edges_never_claim_complete_events": true,
+    "missing_frame_rejected": true
+  }
+}

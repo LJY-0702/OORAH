@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-orbit-generator-20261115T043036",
+  "checks": {
+    "kepler_hyperbolic": {
+      "value": 0.0068,
+      "threshold": 1.0,
+      "passed": true,
+      "detail": "family=hyperbolic, samples=5401, objects=2"
+    },
+    "kepler_high_ellipse": {
+      "value": 0.0061,
+      "threshold": 1.0,
+      "passed": true,
+      "detail": "family=high_ellipse, samples=5401, objects=2"
+    },
+    "comet_third_body": {
+      "value": 0.0252,
+      "threshold": 100.0,
+      "passed": true,
+      "detail": "rk4_vs_traj_max_m=0.0252, twobody_vs_traj_max_m=487.1409, third_body_active=True"
+    },
+    "debris_breakup": {
+      "value": 0.0,
+      "threshold": 1.0,
+      "passed": true,
+      "detail": "cloud_groups=1, max_pairwise_dist_m=0.0"
+    },
+    "class_energy": {
+      "value": "{\"bound\": {\"min\": -28727787.14, \"max\": -25829907.484}, \"high_ellipse\": {\"min\": -5092870.169, \"max\": -4626032.885}, \"hyperbolic\": {\"min\": 6990052.102, \"max\": 12196594.648}, \"comet\": {\"min\": 470073553.637, \"max\": 470073553.637}, \"debris\": {\"min\": -27810353.195, \"max\": -27480684.605}}",
+      "threshold": "hyperbolic>0, bound<0",
+      "passed": true,
+      "detail": "failures=[], energy_summary={'bound': {'min': -28727787.14, 'max': -25829907.484}, 'high_ellipse': {'min': -5092870.169, 'max': -4626032.885}, 'hyperbolic': {'min': 6990052.102, 'max': 12196594.648}, 'comet': {'min': 470073553.637, 'max': 470073553.637}, 'debris': {'min': -27810353.195, 'max': -27480684.605}}"
+    },
+    "same_seed": {
+      "value": "same_seed_match=True, diff_seed_differs=True",
+      "threshold": "SHA-256 identical for same seed, different for different seed",
+      "passed": true,
+      "detail": "hash_a=a1ad94b6addb…, hash_b=a1ad94b6addb…, hash_c=e1d2e1c7900e…"
+    },
+    "special_orbits_ideal": {
+      "value": "{\"hyperbolic\": 2, \"high_ellipse\": 2, \"comet\": 2, \"debris\": 6}",
+      "threshold": "each class >= 1 orbit-usable event",
+      "passed": true,
+      "detail": "class_counts={'hyperbolic': 2, 'high_ellipse': 2, 'comet': 2, 'debris': 6}, missing=[]"
+    },
+    "scale_50x30000": {
+      "value": "{\"build_scenario_s\": 2.67, \"build_trajectory_s\": 42.49, \"run_ideal_s\": 8.16, \"total_s\": 53.32, \"peak_memory_mb\": 6595.9}",
+      "threshold": "complete without error",
+      "passed": true,
+      "detail": "times={'build_scenario_s': 2.67, 'build_trajectory_s': 42.49, 'run_ideal_s': 8.16, 'total_s': 53.32}, peak_memory_bytes=6916268032"
+    },
+    "not_implemented": {
+      "value": "tested=['j2','full'], failures=0",
+      "threshold": "NotImplementedError with 'not implemented' in message",
+      "passed": true,
+      "detail": "both j2 and full raised NotImplementedError with correct message"
+    },
+    "breakup_after_epoch": {
+      "value": "ValueError raised: debris_cloud: breakup_time_s=60 > 0 is not supported in v1. Only breakups at or before epoch (breakup_time_s <= 0) are s",
+      "threshold": "ValueError when breakup_time_s > 0",
+      "passed": true,
+      "detail": "correct exception: debris_cloud: breakup_time_s=60 > 0 is not supported in v1. Only breakups at or before epoch (breakup_time_s <= 0) are supported. Mid-simulation breakups require a future file-format change (see 01_目標與要求.md D2)."
+    }
+  }
+}

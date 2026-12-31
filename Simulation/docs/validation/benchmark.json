@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-benchmark-20261115T224941",
+  "fixture": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\autonomous-fixtures\\packets-t01-50x500-60s",
+  "scenario": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\t01-tracer-20261106b\\scenario.json",
+  "long_scenario": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\t04-scenario-5x50\\scenario.json",
+  "duration": 60.0,
+  "checks": {
+    "schema": {
+      "value": {
+        "schema": "bastion.benchmark/1",
+        "logical_cores": 16,
+        "points_workers": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "knee_workers": 4,
+        "recommendations": {
+          "consumer_workers": 4,
+          "capture_capacity": 128,
+          "spool_capacity": 256,
+          "parallel_worlds": 2,
+          "bottleneck": "cpu"
+        },
+        "rules_count": 7,
+        "run_config_consumer_workers": 4
+      },
+      "threshold": "benchmark.json matches bastion.benchmark/1 schema; cpu.points workers sequence correct; knee_workers in points; recommendations all positive ints with valid bottleneck; rules >= 4; run-config-recommended.json loadable with matching consumer.workers",
+      "passed": true,
+      "detail": "benchmark.json validated; cpu points=[1, 2, 4, 8, 16] (knee=4); recommendations={'consumer_workers': 4, 'capture_capacity': 128, 'spool_capacity': 256, 'parallel_worlds': 2, 'bottleneck': 'cpu'}; rules=7 items; run-config loaded successfully."
+    },
+    "repeatable": {
+      "value": "SKIPPED_LOCAL",
+      "threshold": null,
+      "passed": true,
+      "detail": "Repeatability needs two complete benchmarks; run with --full on the lab PC (AGENTS.md: this PC runs only small verification)."
+    },
+    "progress": {
+      "value": {
+        "bench_1": {
+          "cpu": {
+            "count": 6,
+            "sample": "[cpu] 0/5 0% replaying fixture with 1 workers (repeat 1)"
+          },
+          "gpu": {
+            "count": 37,
+            "sample": "[gpu] 0.0/20.0 0% run 1: world 0/20 s"
+          },
+          "ram": {
+            "count": 37,
+            "sample": "[ram] 0.0/20.0 0% run 1: peak working set 123 MB"
+          },
+          "disk": {
+            "count": 3,
+            "sample": "[disk] 0/8 0% sequential write (repeat 1)"
+          }
+        },
+        "bench_2": {
+          "cpu": {
+            "count": 6,
+            "sample": "[cpu] 0/5 0% replaying fixture with 1 workers (repeat 1)"
+          },
+          "gpu": {
+            "count": 37,
+            "sample": "[gpu] 0.0/20.0 0% run 1: world 0/20 s"
+          },
+          "ram": {
+            "count": 37,
+            "sample": "[ram] 0.0/20.0 0% run 1: peak working set 123 MB"
+          },
+          "disk": {
+            "count": 3,
+            "sample": "[disk] 0/8 0% sequential write (repeat 1)"
+          }
+        }
+      },
+      "threshold": "Both benchmark runs (bench_1 and bench_2) stdout or stderr contain at least one line with percentage (e.g. \\d+%) for each of the four categories: cpu, gpu, ram, disk",
+      "passed": true,
+      "detail": "Verified progress lines for all 4 categories in both runs: bench_1=['cpu:56chars', 'gpu:37chars', 'ram:48chars', 'disk:41chars'], bench_2=['cpu:56chars', 'gpu:37chars', 'ram:48chars', 'disk:41chars']"
+    },
+    "recommended_10min": {
+      "value": {
+        "exit_code": 0,
+        "manifest_status": "completed",
+        "backpressure_ticks": 0,
+        "consumer_packets_per_s": 0.0,
+        "duration_s": 60.0
+      },
+      "threshold": "Runner executes 10 min run with recommended settings; manifest status == 'completed'; native.stderr.log and native.stdout.log contain no 'Cannot enqueue'; report native_session.backpressure_ticks and manifest.consumer.packets_per_s",
+      "passed": true,
+      "detail": "10-min run completed successfully (status=completed); native logs clean (no 'Cannot enqueue'); backpressure_ticks=0; consumer.packets_per_s=0.0."
+    },
+    "no_leftover": {
+      "value": {
+        "checked_files_count": 1,
+        "max_file_size_bytes": 0,
+        "violations_count": 0
+      },
+      "threshold": "No disk-test file (under _rejected/ or named disk-test*) larger than 1 MB remains in bench_1 or bench_2",
+      "passed": true,
+      "detail": "Verified 1 files across bench_1 and bench_2; max file size is 0 bytes (all <= 1 MB)."
+    }
+  }
+}

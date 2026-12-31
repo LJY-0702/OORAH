@@ -1,0 +1,24 @@
+任務：新增驗收腳本 Simulation/tools/verify_special_unreal.py，可改檔（只新增這一個檔）。被測程式還沒改（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T08 讓特殊軌道（雙曲、彗星、高橢圓、碎片群）在 Unreal 實跑，並依 D3 把模型等比例縮放到 size_m。規格見 05_v1執行計畫.md 的 T08 一節與第 4 節 D3。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report）：Simulation/tools/verify_trigger_events.py。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. 縮放：渲染 run 的 native/scene.json 的 objects[i]（i = 目標索引）在目標有 size_m 時多一個 scale_xyz = [k, k, k]，k = size_m / hypot(*dimensions_m)（dimensions_m 來自該目標 model_id 的模型 model.json；run 內的模型在 native/packages/<model_id>/ 底下，或照 scenario.json 的 model_packages 路徑找）；沒有 size_m 時沒有 scale_xyz。native/world.json 的 motion[i] 多一個 scale = k，radius_m = hypot(*dimensions_m)/2·k + hypot(*body_from_asset.translation_m)·k（沒有 size_m 時 k = 1）。
+B. 理想層的加速度上界：from blocks.ideal_geometry import IdealGeometry；IdealGeometry(scenario, reader) 有屬性 acc_bound（長度 = objects 數 + observers 數 的 numpy 陣列），值等於 trajectory 旁 manifest.json 的 bounds[i].max_acceleration_m_s2（reader 用 from blocks.trajectory_reader import TrajectoryReader 開 <run>/native/trajectory.bin，manifest 是 <run>/native/manifest.json）；屬性 acc_bound_source 為 trajectory_manifest。
+C. 比對：from tools.compare_events import compare（T04 已有）；目標有 size_m 時半徑 = size_m/2，最小邊長 = min(dimensions_m)·k。
+D. 渲染 run：python Simulation/tools/run_autonomous_world.py --scenario <scenario> --output <run> --duration 600 --config Simulation/contracts/run-config-default.json（既有）；預設 runtime 為 dist/runtime-autonomous-async-v7。
+E. 理想層：from tools.run_ideal_measurements import run；run(scenario, trajectory_bin, out_dir, duration=600)，out_dir 必須不存在。
+
+資料（真實）：
+- 渲染 run：--rendered-run 參數（必填；不存在就讓需要它的判準 FAIL 並說明，其餘照跑）。它的 scenario.json 由 spec Simulation/scenarios/specs/v1-special-orbits.json 產生；objects 有 orbit_class（hyperbolic、comet、high_ellipse、debris）、size_m、model_id、instance_id。
+- 量測表：from adapter.measurements import read_measurements（observer 為 index.json observers 名稱索引；frame、target（mask value = 目標索引 + 1）、pixels；table_version 2 有 instance_id）。capture/manifest.json 有 events（observer_id、directory、boundary_complete、first/last_visible_world_frame、frames）與 context_events（observer、observer_id、instance_id、first_visible_frame、last_visible_frame、visible_frames、directories）。
+
+判準：
+1. scaling：照 A 逐個目標比對 scene.json 的 scale_xyz 與 world.json motion 的 scale、radius_m（相對差 < 1e-9）；至少一個目標有 size_m。
+2. ideal_acceleration_bound：照 B 檢查 acc_bound 與 manifest 逐項相同；再做獨立暴力檢查：對渲染 run 的 scenario 與 trajectory，在 600 秒內每一幀（frame/fps）、每個觀測者、每個目標，用與 IdealGeometry.evaluate 相同的公式（Cameras(observers).pose、投影 u, v、在影像內 = z > 0 且 0 ≤ u < width 且 0 ≤ v < height、受光、未被地球擋）算可見列（分批向量化，不要逐列迴圈），與理想層 run 的 l1 + truth 列（以 measurement_id 對應 instance_id）比對：暴力可見的 (frame, observer, instance_id) 必須全部出現在理想層（篩選不得漏列）。回報兩邊列數。
+3. families_in_unreal：渲染 run 的 manifest status completed；對 hyperbolic、comet、high_ellipse、debris 四類，各至少有一個 context_event：其目標屬於該類、visible_frames ≥ 2、directories 中至少一個事件資料夾在 capture manifest 的 events 裡且該事件 boundary_complete 為 true。回報每類的事件數。
+4. compare_unclassified：對同一 scenario 與 trajectory 跑 600 秒理想層，compare(渲染 run, 理想 run, min_visible_pixels, merge_gap_frames = 2·pad_frames（取自 run 的 manifest run_config）)，unclassified_frames == 0 且 unclassified_events == 0。回報 counts 與 reasons。完整結果存到暫存資料夾的 compare-special.json。
+5. debris_separate_masks：量測表中同一 (觀測者, frame) 有 ≥ 2 個碎片目標（orbit_class debris）pixels > 0 的影格至少 1 個；這些影格中每個碎片的 target 值都不同、每個 (觀測者, frame, target) 只有一列、instance_id 與 scenario 一致。回報這種影格數與同時出現的最多碎片數。
+6. validation：渲染 run 的 validation.json 通過（passed 為 true）。
+
+報告寫到 Simulation/docs/validation/special-unreal.json（--report 可改），結構同 verify_trigger_events.py；暫存放 Simulation/outputs/verify-special-unreal-<時間戳>/；不刪除任何檔案；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

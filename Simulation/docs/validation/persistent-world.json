@@ -1,0 +1,52 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "frame_count": 300,
+  "fps": 30,
+  "video_dimensions": [
+    1024,
+    1024
+  ],
+  "video_duration_s": 10.0,
+  "scene_initializations": 1,
+  "actual_persistent_ids": {
+    "scene_actor_ids": [
+      34108,
+      34115,
+      34597,
+      34603,
+      34609
+    ],
+    "rgb_capture_actor_id": 34613,
+    "mask_capture_actor_id": 34616,
+    "rgb_render_target_id": 34640,
+    "mask_render_target_id": 34641
+  },
+  "no_pbr_material_replacement": true,
+  "one_frame_backpressure": true,
+  "first_video_frame_before_last_state": true,
+  "body_fixed_observer_camera": true,
+  "max_persistent_star_projection_error_px": 0.00037323661121945335,
+  "checked_visual_frames": [
+    {
+      "frame_index": 0,
+      "target_pixels": 7168,
+      "background_nonblack_pixels": 364041,
+      "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p2-persistent-m2x-300-v3\\rendered\\observer-1\\frames\\000000\\rgb_000000.png"
+    },
+    {
+      "frame_index": 150,
+      "target_pixels": 8153,
+      "background_nonblack_pixels": 357705,
+      "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p2-persistent-m2x-300-v3\\rendered\\observer-1\\frames\\000150\\rgb_000000.png"
+    },
+    {
+      "frame_index": 299,
+      "target_pixels": 8866,
+      "background_nonblack_pixels": 352740,
+      "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p2-persistent-m2x-300-v3\\rendered\\observer-1\\frames\\000299\\rgb_000000.png"
+    }
+  ],
+  "runtime_sha256": "e0295e59579aa8c0bfa150d9b405a91f1fe2fe4cd632119e0784798b0080a96f",
+  "scope": "P1/P2 bounded Earth-neighborhood run; does not accept P3 physical lighting, planetary orientations, eight-planet visuals, GUI or 50 observers"
+}

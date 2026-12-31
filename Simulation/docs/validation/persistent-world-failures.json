@@ -1,0 +1,57 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "cases": [
+    {
+      "case": "wrong_timestamp",
+      "exit_code": 2,
+      "native": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 1,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "live_time_mismatch",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p2-live-failures/wrong_timestamp/queue/000000.json",
+            "message": "Index, snapshot ID and timestamp must match the session clock"
+          }
+        ]
+      }
+    },
+    {
+      "case": "wrong_snapshot",
+      "exit_code": 2,
+      "native": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 1,
+        "scene_initializations": 0,
+        "errors": [
+          {
+            "code": "live_time_mismatch",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p2-live-failures/wrong_snapshot/queue/000000.json",
+            "message": "Index, snapshot ID and timestamp must match the session clock"
+          }
+        ]
+      }
+    },
+    {
+      "case": "missing_required_model",
+      "exit_code": 2,
+      "native": {
+        "status": "failed",
+        "completed_frames": 0,
+        "expected_frames": 1,
+        "scene_initializations": 1,
+        "errors": [
+          {
+            "code": "file_unreadable",
+            "location": "C:/Users/USER/Desktop/BASTION/Simulation/outputs/p2-live-failures/missing_required_model/missing-package.json",
+            "message": "instance_id=1; scenario objects/0; Cannot read JSON file"
+          }
+        ]
+      }
+    }
+  ]
+}

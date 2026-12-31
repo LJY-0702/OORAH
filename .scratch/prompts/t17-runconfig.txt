@@ -1,0 +1,14 @@
+不要執行任何指令。只用讀檔與寫檔工具。不要跑測試自我檢查。
+
+任務:run-config 新增了選填鍵 storage.png_compress_level(整數 0–9,預設檔 Simulation\contracts\run-config-default.json 的值是 6;schema 已加好)。Python 端的設定檢查還不認得它,要補上。只准改下面 3 個檔:
+
+1. Simulation\tools\run_config.py
+   - 第 13–18 行 DEFAULT_STORAGE 在 "seed": 0 之後加 "png_compress_level": 6。
+   - 第 117–119 行:目前要求 storage 的鍵集合完全等於 {mode, full_event_fraction, min_full_events, seed}。改成:這 4 個必須都有,另外只允許選填的 png_compress_level;有其他鍵仍要報錯(訊息列出必要鍵與選填鍵)。
+   - 在 storage 其他欄位檢查旁邊加:若有 png_compress_level,必須是嚴格整數(用既有的 _is_strict_int)且 0 <= 值 <= 9,否則 raise ValueError。
+2. Simulation\tools\verify_trigger_events.py 第 50 行起的 EXPECTED_DEFAULT_CONFIG:storage 裡加 "png_compress_level": 6。
+3. Simulation\tools\verify_consumer_storage.py 第 58 行起的 EXPECTED_DEFAULT_STORAGE:加 "png_compress_level": 6。
+
+這是規格刻意改的預設值(05_v1執行計畫.md 的 T17 一節),只改期望值,不准改這兩支驗收的比較方式,不准用特殊物件繞過比較。UTF-8、LF。
+
+輸出格式(繁中,60 字內):每檔一行改了什麼。不要貼檔案內容。

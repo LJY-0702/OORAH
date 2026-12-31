@@ -1,0 +1,21 @@
+任務：新增驗收腳本 Simulation/tools/verify_camera_profiles.py，可改檔（只新增這一個檔）。被測功能還沒實作，所以現在執行會失敗，這是預期的；不要去找還不存在的檔案，讀完參考檔後直接寫出完整檔案。
+背景：T11 要給目標加 size_m（特徵直徑，m）與 albedo（0 到 1），並新增兩個相機設定檔。規格見 05_v1執行計畫.md 的 T11 一節（請讀）。參考寫法：Simulation/tools/verify_orbit_generator.py（輸出資料夾、報告、進度、例外處理的寫法照抄它）。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口：
+A. from tools.build_scenario import build as build_scenario；build_scenario(spec_dict, output_dir, check=False) 寫 output_dir/scenario.json、elements.json、build-manifest.json；output_dir 必須還不存在（不要先建立）。spec 範例（真實檔案）：Simulation/scenarios/specs/v1-5x50.json，頂層有 scenario_id, seed, epoch_utc, duration_s, fps, force_model, camera_profile, target_model, observers {count, source}, targets [{family, count, …}]。
+B. 相機設定檔：Simulation/contracts/camera-profiles/wide.json 與 star_tracker.json，欄位 profile, horizontal_fov_deg, width, height, exposure_s, fps, aperture_m, source。
+C. 產生的 scenario.json：每個物體多 size_m（> 0）與 albedo（0..1）；每個觀測者的 camera 多 profile、exposure_s、aperture_m，且 horizontal_fov_deg、width、height 等於設定檔的值。現有 camera 片段長這樣：{projection: pinhole, width: 1024, height: 1024, horizontal_fov_deg: 30, exposure_ev100: 0, body_from_camera: {...}, pointing: {mode: body_fixed}}。
+D. 驗證 schema：from contracts.validate import validate；validate(scenario_dict, 名稱字串, scenario 所在資料夾 Path, True)，不合法時丟例外。
+E. 軌跡與理想層：from adapter.trajectory import build as build_trajectory；build_trajectory(scenario_path, out_dir/native, 60, step=2)（要先建立 out_dir/world 資料夾）；from tools.run_ideal_measurements import run；run(scenario_path, out_dir/native/trajectory.bin, out_dir/ideal, duration=60)，out_dir/ideal 必須還不存在；回傳的 manifest（也寫在 out_dir/ideal/manifest.json）。
+
+判準（每項記錄數值、門檻、PASS/FAIL；某項丟例外就記 FAIL 並繼續）：
+1. profiles_files：兩個設定檔存在、欄位齊全、數值合理（fov > 0、寬高 > 0、exposure_s > 0、aperture_m > 0、fps 1..120），source 欄位非空字串。
+2. generate_wide 與 generate_star_tracker：讀 v1-5x50.json，把 camera_profile 設成 wide 或 star_tracker、fps 設成該設定檔的 fps，duration_s 設 60，targets 每項 count 縮小成原本的 1/5（至少 1），check=False 產生情境；檢查 C 的所有欄位，schema 驗證通過。
+3. fps_mismatch：spec 的 fps 和設定檔 fps 不同時，build_scenario 丟 ValueError。
+4. ideal_60s：對上一步兩個情境各跑 60 秒軌跡與理想層，都完成；manifest 有 camera_profile（設定檔全文 dict，含 profile 欄）與 target_physical（含 size_m 與 albedo 的 min、max、median），而且這些摘要等於腳本自己從 scenario.json 算出的值（相對差 < 1e-12）。
+5. size_albedo_by_family：產生 v1-5x50（check=False、duration 60）情境，依 elements.json 的 family 分組，每組 size_m 都落在 spec 或產生器預設的範圍內（從 build-manifest.json 的 size_albedo_defaults 欄位讀範圍：{family: {size_m: [min,max], albedo: [min,max]}}），albedo 在 0..1。
+6. old_scenarios：Simulation/scenarios/ 底下所有 .json（不含子資料夾）中，contract 為 bastion.scenario 的檔案都仍通過 validate（其餘的跳過並記錄檔名）。
+7. same_seed：同一 spec 產生兩次，scenario.json 的 SHA-256 相同。
+
+報告寫到 Simulation/docs/validation/camera-profiles.json（--report 可改），結構同 verify_orbit_generator.py；有 FAIL 就 sys.exit(1)。暫存放 Simulation/outputs/verify-camera-profiles-<時間戳>/，不刪除任何檔案。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

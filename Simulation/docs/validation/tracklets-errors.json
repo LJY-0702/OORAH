@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-tracklets-errors-20261115T172312",
+  "checks": {
+    "all_off_identical": {
+      "value": "arrays_checked=20, bitwise_identical=True",
+      "threshold": "build(..., 'ideal') vs build(..., 'ideal', errors=all_off): tracklets.npz, truth.npz, measurements.npz identical bitwise (shape, dtype, np.array_equal)",
+      "passed": true,
+      "detail": "all 3 npz files and 20 arrays matched identically (shape, dtype, np.array_equal)"
+    },
+    "rendered_vs_ideal": {
+      "value": "matched_rows=16, median_px=0.2939, p95_px=0.6982, max_px=0.7913",
+      "threshold": "point-like rows (mask pixels <= 4) paired > 0; their angular distance (LOS vectors) <= 1 px angle (= radians(horizontal_fov_deg)/width); extended targets reported only",
+      "passed": true,
+      "detail": "matched 16 rows; LOS angular distances in pixels: median=0.2939 px, p95=0.6982 px, max=0.7913 px (1 px = 5.1133e-04 rad); all point-like <= 1 px. Extended targets (report only, mask centroid vs reference point): 5-20 px: n=0; 21-200 px: n=195, median=2.919, p95=5.262, max=5.487; 201-2000 px: n=110, median=4.413, p95=15.635, max=17.899; 2001-inf px: n=116, median=22.659, p95=31.971, max=33.181"
+    },
+    "error_injection": {
+      "value": "angle_std=(2.01,2.01)\", missed_p=0.101, fa_mean=0.500, t_std=0.0010s, pos_range=[0.23,4.98]m, att_ratio=0.9994",
+      "threshold": "Each of 6 errors tested isolated with fixed seed (sample size >= 10,000): (a) angle_noise: tangential std in 2 arcsec +-5%; (b) missed_detection: missed fraction diff from 0.1 <= 3*sqrt(0.1*0.9/n); (c) false_alarm: mean fa per frame diff from 0.5 <= 3*sqrt(0.5/(N_obs*N_frames)); (d) timestamp: dt std in 0.001s +-5%, |mean(dt)| <= 3*0.001/sqrt(n); (e) observer_position: all |dp| in [0.085, 5] m; (f) attitude: mean(actual_sq_offset) / mean(expected_sq_offset) in 1 +- 0.05",
+      "passed": true,
+      "detail": "all 6 errors passed isolated tests (n >= 10,000 each): angle_noise: std=(2.011,2.012)\"; missed_detection: missed_ratio=0.1013 (diff=1.3435e-03 <= 7.0491e-03); false_alarm: fa_mean=0.4995 (diff=4.5000e-04 <= 2.2361e-03); timestamp: std_dt=0.00100s, mean_dt=-1.60e-05s; observer_position: norm_dp in [0.229, 4.980]m; attitude: ratio=0.9994"
+    },
+    "truth_unchanged": {
+      "value": "files_checked=2, all_hashes_identical=True",
+      "threshold": "SHA-256 of ideal/truth-*.npz and tracklets/truth.npz unchanged before and after all error builds",
+      "passed": true,
+      "detail": "verified SHA-256 for all 2 truth npz files: hashes unchanged before/after error injection"
+    },
+    "min_frames_and_rates": {
+      "value": "total_tracklets=30, min_count=9, checked_count_ge_10=29, max_rel_diff=0.00e+00",
+      "threshold": "tracklets.npz count >= 2 for all rows; for count >= 10, polyfit ra_rate (unwrapped) and dec_rate rel_diff < 1e-9",
+      "passed": true,
+      "detail": "all 30 tracklets have count >= 2 (min=9); 29 tracklets (count >= 10) matched polyfit linear rates: max_rel_ra=0.00e+00, max_rel_dec=0.00e+00"
+    },
+    "existing_folder": {
+      "value": "FileExistsError",
+      "threshold": "build(run_dir, 'ideal') raises FileExistsError when run_dir/tracklets already exists",
+      "passed": true,
+      "detail": "correctly raised FileExistsError: Target folder already exists: C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-tracklets-errors-20261115T172312\\ideal_run\\tracklets"
+    }
+  }
+}

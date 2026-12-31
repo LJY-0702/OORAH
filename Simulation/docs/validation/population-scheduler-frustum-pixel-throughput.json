@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "GMAT and frustum/current-pixel scheduler only; no native captures or active events",
+  "duration_s": 60,
+  "steps": 1799,
+  "candidate_captures": 1735,
+  "wall_s": 32.336308799996914
+}

@@ -1,0 +1,95 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "checkpoint": "D local functional alpha",
+  "output": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2",
+  "total_observer_frames": 2100,
+  "scene_count": 5,
+  "runtime_sha256": "3f8fc5581d3e2bf26ed8c06303fededdc9490adf82facd9d11c4b5ee8f107de0",
+  "results": {
+    "rotation-alpha": {
+      "frames_per_observer": 300,
+      "observer_ids": [
+        "observer-1",
+        "observer-2",
+        "observer-3"
+      ],
+      "videos": {
+        "observer-1": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\01-rotation-alpha\\rendered\\observer-1\\preview.mp4",
+        "observer-2": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\01-rotation-alpha\\rendered\\observer-2\\preview.mp4",
+        "observer-3": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\01-rotation-alpha\\rendered\\observer-3\\preview.mp4"
+      },
+      "replay_seconds": {
+        "observer-1": 380.555,
+        "observer-2": 344.124,
+        "observer-3": 365.701
+      },
+      "attitude_changed": true
+    },
+    "crossing-alpha": {
+      "frames_per_observer": 300,
+      "observer_ids": [
+        "observer-1"
+      ],
+      "videos": {
+        "observer-1": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\02-crossing-alpha\\rendered\\observer-1\\preview.mp4"
+      },
+      "replay_seconds": {
+        "observer-1": 351.372
+      },
+      "projected_order_reversed": true,
+      "min_world_separation_m": 5.999866757850153
+    },
+    "partial-occlusion-alpha": {
+      "frames_per_observer": 300,
+      "observer_ids": [
+        "observer-1"
+      ],
+      "videos": {
+        "observer-1": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\03-partial-occlusion-alpha\\rendered\\observer-1\\preview.mp4"
+      },
+      "replay_seconds": {
+        "observer-1": 348.494
+      },
+      "min_visible_pixels": 1378,
+      "max_visible_pixels": 2931,
+      "visibility_decreased_without_disappearing": true
+    },
+    "occlusion-reappearance-alpha": {
+      "frames_per_observer": 300,
+      "observer_ids": [
+        "observer-1"
+      ],
+      "videos": {
+        "observer-1": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\04-occlusion-reappearance-alpha\\rendered\\observer-1\\preview.mp4"
+      },
+      "replay_seconds": {
+        "observer-1": 343.759
+      },
+      "longest_invisible_streak": 33,
+      "same_id_reappeared": true,
+      "reason_basis": "frustum and mask inference, not an amodal silhouette measurement"
+    },
+    "fov-return-alpha": {
+      "frames_per_observer": 300,
+      "observer_ids": [
+        "observer-1"
+      ],
+      "videos": {
+        "observer-1": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\local-alpha-m18-m20-v2\\05-fov-return-alpha\\rendered\\observer-1\\preview.mp4"
+      },
+      "replay_seconds": {
+        "observer-1": 335.966
+      },
+      "longest_invisible_streak": 247,
+      "same_id_returned": true,
+      "pointing": "body_fixed"
+    }
+  },
+  "failure_contract_report": "Simulation/docs/validation/alpha-failures.json",
+  "limitations": [
+    "portable single entry/second Windows machine/release still M21\u2013M24, not completed",
+    "existing dynamics/environment/radiometric approximations and Hipparcos NC data condition retained",
+    "occlusion explanation from projected bounds and exact visible mask is explicitly inference-labelled"
+  ]
+}
