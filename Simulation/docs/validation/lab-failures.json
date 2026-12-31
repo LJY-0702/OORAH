@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "platform": "win32",
+  "checks": {
+    "workers": {
+      "status": "PASS",
+      "detail": "most worker processes with 61, 64 and 128 cores = 60 (limit 60)"
+    },
+    "runner_startup": {
+      "status": "PASS",
+      "detail": "exit 1, lab-reports/startup-run/BUG.md has 9 fields, manifest status failed"
+    },
+    "resume_startup": {
+      "status": "PASS",
+      "detail": "exit 1, BUG.md has 9 fields, completed manifest unchanged"
+    },
+    "refused_start": {
+      "status": "PASS",
+      "detail": "resume, launched, prepared, prepared, dirty tree: 7 earlier files unchanged, 4 refusals reported under new names"
+    },
+    "step_reports": {
+      "status": "PASS",
+      "detail": "scenario, benchmark and an empty log: 9 fields each, unknown fields say 不明"
+    },
+    "file_format": {
+      "status": "PASS",
+      "detail": "Lab-Menu.ps1 UTF-8 with BOM, Setup.cmd without, CRLF only"
+    },
+    "package_without_identity": {
+      "status": "PASS",
+      "detail": "remote lab/20261225-v1-acceptance has 4 files under lab-reports, log tail 200 lines (limit 200), author BASTION Lab <lab@bastion.invalid>"
+    },
+    "existing_identity": {
+      "status": "PASS",
+      "detail": "commit author Lab User <user@example.invalid>, pushed as lab/20261225-v1-acceptance-3 next to 2 earlier branches of today"
+    },
+    "package_failures": {
+      "status": "PASS",
+      "detail": "index locked, commit, push, branch missing after push: 0 remote branches, no success text, red text; all 4 succeed on retry"
+    },
+    "retry_next_day": {
+      "status": "PASS",
+      "detail": "BUG.md arrived, checkout still on 79337a2"
+    },
+    "retry_after_update": {
+      "status": "PASS",
+      "detail": "BUG.md arrived after option 7, remote branches: 1"
+    },
+    "pending_branch": {
+      "status": "PASS",
+      "detail": "options 3 and 4 refused on lab/old; option 6 reports the unpushed branch in red, then delivers it"
+    },
+    "preflight": {
+      "status": "PASS",
+      "detail": "options 3 and 4 stop for low disk, a running world and 2 changed files (listed, kept); benchmark starts = 0; clean control starts = 1"
+    },
+    "menu_scenario_failure": {
+      "status": "PASS",
+      "detail": "scenario-20261225-041156: 9 fields, first error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    },
+    "menu_benchmark_failure": {
+      "status": "PASS",
+      "detail": "benchmark-20261225-041158: 9 fields, first error: RuntimeError: injected benchmark failure"
+    },
+    "menu_startup_failure": {
+      "status": "PASS",
+      "detail": "acceptance-20261225-041200-run: 9 fields, first error: ValueError: Config root keys must be {'c...; option 4 says it never started, no Traceback"
+    }
+  }
+}

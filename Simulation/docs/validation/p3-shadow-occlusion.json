@@ -1,0 +1,21 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "before": {
+    "shadow_roi_mean": 208.25520833333334,
+    "clear_roi_mean": 205.16145833333334,
+    "shadow_to_clear_ratio": 1.0150795867076237
+  },
+  "after": {
+    "shadow_roi_mean": 0.09375,
+    "clear_roi_mean": 205.38541666666666,
+    "shadow_to_clear_ratio": 0.00045645889334077193
+  },
+  "masks_identical": true,
+  "scope": "known geometry cast shadow; not measured BRDF or real-sensor radiometry",
+  "moved": {
+    "shadow_roi_mean": 208.55208333333331,
+    "clear_roi_mean": 208.46354166666666,
+    "shadow_to_clear_ratio": 1.0004247345409119
+  }
+}

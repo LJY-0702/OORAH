@@ -1,0 +1,26 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "frames": [
+    {
+      "frame_index": 0,
+      "target_pixels": 7168,
+      "masks_identical": true,
+      "hdr_target_mean": 0.37492069602012634,
+      "hdr_maximum": 1.5546875,
+      "target_display_mean_delta": 0.0,
+      "default_has_no_extra_hdr_file": true
+    },
+    {
+      "frame_index": 1,
+      "target_pixels": 7168,
+      "masks_identical": true,
+      "hdr_target_mean": 0.37480100989341736,
+      "hdr_maximum": 1.5546875,
+      "target_display_mean_delta": 0.0,
+      "default_has_no_extra_hdr_file": true
+    }
+  ],
+  "scope": "two frozen actual-world frames; target/Earth/Sun/star/Moon with same geometry, not a physical trajectory or absolute sensor calibration",
+  "runtime_sha256": "f68817c8c1433b11391083fadd0bf6ae3fc67033806e0129a654d8a716a6abd2"
+}

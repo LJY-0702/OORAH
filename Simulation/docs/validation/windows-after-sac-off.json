@@ -1,0 +1,202 @@
+{
+  "evidence_label": "project-validated",
+  "scope": "Read-only state and short actual launch/import probes; no security setting changed",
+  "checked_at_utc": "2026-10-12T17:01:08.0866738Z",
+  "smart_app_control_state": 0,
+  "state_meaning": "0=off,1=enforced,2=evaluation per Microsoft testing guide",
+  "process_is_administrator": false,
+  "code_integrity_log_status": "read",
+  "probes": [
+    {
+      "name": "worker",
+      "file": "dist\\checkpoint-b-release\\runtime\\python.exe",
+      "sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f",
+      "signature": "Valid",
+      "exit_code": 0,
+      "status": "passed",
+      "stdout": "{\"status\": \"worker_ready\", \"worker_version\": \"0.2.0\", \"backend\": \"python_standard_library\", \"python\": \"3.13.16\", \"isolated_runtime\": true, \"propagation_available\": true, \"capabilities\": [\"contract_validation\", \"initial_state_export\", \"two_body_torque_free_RK4\"], \"network_required\": false}\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "ffmpeg",
+      "file": ".setup-cache\\ffmpeg\\ffmpeg-N-127032-g6ae491a26c-win64-lgpl\\bin\\ffmpeg.exe",
+      "sha256": "ee76bd5b4525289768485bd2db25993046c24127b3a9a332b02d2aca72377f59",
+      "signature": "NotSigned",
+      "exit_code": 0,
+      "status": "passed",
+      "stdout": "ffmpeg version N-127032-g6ae491a26c-20260930 Copyright (c) 2000-2026 the FFmpeg developers\r\nbuilt with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)\r\nconfiguration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32 --enable-version3 --disable-debug --disable-w32threads --enable-pthreads --enable-iconv --enable-zlib --enable-libxml2 --enable-libvmaf --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --disable-libxcb --disable-xlib --disable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --disable-avisynth --enable-chromaprint --disable-libdavs2 --disable-libdvdread --disable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --disable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libcurl --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --disable-librubberband --enable-schannel --enable-sdl2 --enable-libsnappy --enable-libsoxr --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --disable-libdrm --enable-vaapi --disable-libvidstab --enable-libvvenc --disable-whisper --disable-libx264 --disable-libx265 --disable-libxavs2 --disable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs=-lgomp --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-w64-mingw32-gcc --cxx=x86_64-w64-mingw32-g++ --ar=x86_64-w64-mingw32-gcc-ar --ranlib=x86_64-w64-mingw32-gcc-ranlib --nm=x86_64-w64-mingw32-gcc-nm --extra-version=20260930\r\nlibavutil      61. 10.100 / 61. 10.100\r\nlibavcodec     63. 15.100 / 63. 15.100\r\nlibavformat    63.  7.100 / 63.  7.100\r\nlibavdevice    63.  2.100 / 63.  2.100\r\nlibavfilter    12.  4.100 / 12.  4.100\r\nlibswscale     10.  2.100 / 10.  2.100\r\nlibswresample   7.  3.101 /  7.  3.101\r\n\r\nExiting with exit code 0\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "basilisk_import",
+      "file": ".setup-cache\\python313-embed\\python.exe",
+      "sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f",
+      "signature": "Valid",
+      "exit_code": 0,
+      "status": "passed",
+      "stdout": "BASILISK_IMPORT_OK\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "ffprobe",
+      "file": ".setup-cache\\ffmpeg\\ffmpeg-N-127032-g6ae491a26c-win64-lgpl\\bin\\ffprobe.exe",
+      "sha256": "31c13090727a07c25af1b31fd9fcf3c464cea91243cce56ecdcd208e805eb2f0",
+      "signature": "NotSigned",
+      "exit_code": 0,
+      "status": "passed",
+      "stdout": "ffprobe version N-127032-g6ae491a26c-20260930 Copyright (c) 2007-2026 the FFmpeg developers\r\nbuilt with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)\r\nconfiguration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32 --enable-version3 --disable-debug --disable-w32threads --enable-pthreads --enable-iconv --enable-zlib --enable-libxml2 --enable-libvmaf --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --disable-libxcb --disable-xlib --disable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --disable-avisynth --enable-chromaprint --disable-libdavs2 --disable-libdvdread --disable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --disable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libcurl --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --disable-librubberband --enable-schannel --enable-sdl2 --enable-libsnappy --enable-libsoxr --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --disable-libdrm --enable-vaapi --disable-libvidstab --enable-libvvenc --disable-whisper --disable-libx264 --disable-libx265 --disable-libxavs2 --disable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs=-lgomp --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-w64-mingw32-gcc --cxx=x86_64-w64-mingw32-g++ --ar=x86_64-w64-mingw32-gcc-ar --ranlib=x86_64-w64-mingw32-gcc-ranlib --nm=x86_64-w64-mingw32-gcc-nm --extra-version=20260930\r\nlibavutil      61. 10.100 / 61. 10.100\r\nlibavcodec     63. 15.100 / 63. 15.100\r\nlibavformat    63.  7.100 / 63.  7.100\r\nlibavdevice    63.  2.100 / 63.  2.100\r\nlibavfilter    12.  4.100 / 12.  4.100\r\nlibswscale     10.  2.100 / 10.  2.100\r\nlibswresample   7.  3.101 /  7.  3.101\r\n",
+      "stderr": ""
+    }
+  ],
+  "editor": {
+    "status": "not_probed",
+    "reason": "Editor startup/DLL loading needs a separate minimal Editor process; an exe signature alone is insufficient.",
+    "signature": "NotSigned",
+    "sha256": "0cd77913cb8f7cd6593e8c044c9707389c6ec815b52f6413baf36ea929d90801",
+    "prior_matching_blocks": 0
+  },
+  "recent_blocks": [
+    {
+      "time_utc": "2026-10-12T16:51:38.1920144Z",
+      "event_id": 3077,
+      "record_id": 2853,
+      "file": "Simulation/.setup-cache/python313-embed/Lib/site-packages/Basilisk/architecture/messaging/_ArrayMotorTorqueMsgPayload.pyd",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "80A294720B50DDD5AB74637F7C8B270FA2E081D878861C1E9B1B0CD4CEFB8912"
+    },
+    {
+      "time_utc": "2026-10-12T15:49:03.0053547Z",
+      "event_id": 3077,
+      "record_id": 2848,
+      "file": "Simulation/.setup-cache/python313-embed/Lib/site-packages/Basilisk/architecture/messaging/_messagingSupport.pyd",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "D5DC79F35CE312599350FFBF598CBA9CB2AADE2F7CA86B910D43452BFB212BDE"
+    },
+    {
+      "time_utc": "2026-10-12T07:17:55.5899241Z",
+      "event_id": 3077,
+      "record_id": 2843,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127032-g6ae491a26c-win64-lgpl/bin/ffprobe.exe",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "31C13090727A07C25AF1B31FD9FCF3C464CEA91243CCE56ECDCD208E805EB2F0"
+    },
+    {
+      "time_utc": "2026-10-12T07:16:18.1852917Z",
+      "event_id": 3077,
+      "record_id": 2838,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127032-g6ae491a26c-win64-lgpl/bin/ffmpeg.exe",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "EE76BD5B4525289768485BD2DB25993046C24127B3A9A332B02D2ACA72377F59"
+    },
+    {
+      "time_utc": "2026-10-12T07:13:12.6210258Z",
+      "event_id": 3077,
+      "record_id": 2833,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-12T07:13:12.2403398Z",
+      "event_id": 3077,
+      "record_id": 2828,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-12T07:13:11.9190864Z",
+      "event_id": 3077,
+      "record_id": 2823,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-12T07:13:11.5949528Z",
+      "event_id": 3077,
+      "record_id": 2818,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-12T07:12:00.0803657Z",
+      "event_id": 3077,
+      "record_id": 2813,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-12T07:11:59.7378253Z",
+      "event_id": 3077,
+      "record_id": 2808,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-12T07:11:55.9224171Z",
+      "event_id": 3077,
+      "record_id": 2803,
+      "file": "Simulation/.setup-cache/ffmpeg/ffmpeg-N-127021-ge0c94b2d1c-win64-lgpl-shared/bin/avutil-61.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "E88A419C336F555BD44471A93E31E0A202DBBFC43258498673B516447B1FB40D"
+    },
+    {
+      "time_utc": "2026-10-11T18:28:01.0486504Z",
+      "event_id": 3077,
+      "record_id": 2798,
+      "file": "Simulation/BastionSim/Binaries/Win64/UnrealEditor-BastionSim.dll",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "B8D92613ACD1D3F16568D0885F838233B9E1A23EB79A271AB31A0515DFF5AF00"
+    },
+    {
+      "time_utc": "2026-10-11T02:15:46.0552239Z",
+      "event_id": 3077,
+      "record_id": 2793,
+      "file": "Simulation/.setup-cache/python313-embed/Lib/site-packages/Basilisk/architecture/messaging/_messagingSupport.pyd",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "D5DC79F35CE312599350FFBF598CBA9CB2AADE2F7CA86B910D43452BFB212BDE"
+    },
+    {
+      "time_utc": "2026-10-11T02:15:18.630785Z",
+      "event_id": 3077,
+      "record_id": 2788,
+      "file": "Simulation/.setup-cache/python313-embed/Lib/site-packages/Basilisk/architecture/messaging/_messagingSupport.pyd",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "D5DC79F35CE312599350FFBF598CBA9CB2AADE2F7CA86B910D43452BFB212BDE"
+    },
+    {
+      "time_utc": "2026-10-11T02:14:14.3345883Z",
+      "event_id": 3077,
+      "record_id": 2783,
+      "file": "Simulation/.setup-cache/python313-embed/Lib/site-packages/Basilisk/architecture/messaging/_messagingSupport.pyd",
+      "policy": "VerifiedAndReputableDesktop",
+      "policy_guid": "{0283ac0f-fff1-49ae-ada1-8a933130cad6}",
+      "file_sha256": "D5DC79F35CE312599350FFBF598CBA9CB2AADE2F7CA86B910D43452BFB212BDE"
+    }
+  ],
+  "all_selected_probes_passed": true,
+  "limitation": "A historical block/signature does not predict future reputation or every dynamically loaded DLL. Probe the exact dependency before long work.",
+  "defender": {
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true
+  }
+}

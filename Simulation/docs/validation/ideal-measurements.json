@@ -1,0 +1,155 @@
+{
+ "test": "v1 ideal measurement layer",
+ "passed": true,
+ "checks": [
+  {
+   "check": "boresight object at image centre, range 10 km",
+   "passed": true,
+   "detail": {
+    "u": [
+     512.0
+    ],
+    "v": [
+     511.9999999999996
+    ]
+   }
+  },
+  {
+   "check": "world +Z maps to image up",
+   "passed": true,
+   "detail": {
+    "v": [
+     129.8379973049465
+    ],
+    "expected": 129.8379973049469
+   }
+  },
+  {
+   "check": "object behind camera not reported",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "object behind Earth flagged occluded and in shadow",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "unoccluded sunlit object",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "RA/Dec of +Y line of sight",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "screening finds every in-image row (brute force equal)",
+   "passed": true,
+   "detail": {
+    "screened": 911,
+    "brute": 911,
+    "fast_crossing_rows": 11
+   }
+  },
+  {
+   "check": "fast 10 km/s crossing at 2 km captured",
+   "passed": true,
+   "detail": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     29,
+     30,
+     31
+    ]
+   }
+  },
+  {
+   "check": "camera pose equals adapter.geometry.camera_pose (spinning observer)",
+   "passed": true,
+   "detail": {
+    "max_abs_diff": 4.440892098500626e-16
+   }
+  },
+  {
+   "check": "spin quaternion equals monitor_population.spin",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "check": "events: gap<=10 merged, start truncated, windows +-5",
+   "passed": true,
+   "detail": [
+    {
+     "observer": 0,
+     "instance_id": 7,
+     "first_visible_frame": 2,
+     "last_visible_frame": 29,
+     "window_start_frame": 0,
+     "window_end_frame": 34,
+     "start_truncated": true,
+     "end_truncated": false
+    },
+    {
+     "observer": 0,
+     "instance_id": 7,
+     "first_visible_frame": 80,
+     "last_visible_frame": 82,
+     "window_start_frame": 75,
+     "window_end_frame": 87,
+     "start_truncated": false,
+     "end_truncated": false
+    }
+   ]
+  },
+  {
+   "check": "l1 has no instance_id (data boundary)",
+   "passed": true,
+   "detail": [
+    "dec_rad",
+    "frame",
+    "measurement_id",
+    "observer",
+    "ra_rad",
+    "u_px",
+    "v_px"
+   ]
+  },
+  {
+   "check": "truth tracklets built (>=10 frames)",
+   "passed": true,
+   "detail": {
+    "status": "completed",
+    "min_frames": 10,
+    "tracklets": 2,
+    "visible_measurements": 611,
+    "in_tracklets": 600,
+    "rule": "consecutive visible frames of one object in one camera; any missing frame splits"
+   }
+  },
+  {
+   "check": "crash then resume equals uninterrupted run (l1 rows, events, counts)",
+   "passed": true,
+   "detail": {
+    "crashed": true,
+    "resumes": 1,
+    "same_l1": true,
+    "events": 4,
+    "same_counts": true
+   }
+  },
+  {
+   "check": "--resume on a completed run returns the existing manifest without re-running",
+   "passed": true,
+   "detail": null
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "Host process and HTTP launch verification; not completed five-day simulation",
+  "verified_utc": "2026-10-14T14:28:23.1410337Z",
+  "run": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\population-five-day-autonomous-20261014",
+  "parent_pid": 3780,
+  "parent_alive": true,
+  "server_pid": 2968,
+  "server_alive": true,
+  "progress": {
+    "elapsed_s": 0,
+    "total_s": 432000.0,
+    "percent": 0.0,
+    "map_ready": false,
+    "status": "precomputing",
+    "phase": "GMAT trajectory",
+    "trajectory_percent": 42.638888888888886,
+    "capture_inactive_speed_x": null,
+    "captures": 0,
+    "consumed_captures": 0,
+    "error": ""
+  },
+  "stderr_bytes": 0,
+  "unreal_started": false
+}

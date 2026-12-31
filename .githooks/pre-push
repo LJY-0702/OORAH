@@ -1,0 +1,17 @@
+#!/bin/sh
+
+refs=$(cat)
+
+printf '%s\n' "$refs" | while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$local_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/main" ]; then
+        printf '%s\n' 'Direct pushes to main are blocked. Push a work branch and use a pull request.' >&2
+        exit 1
+    fi
+done
+
+if [ "$?" -ne 0 ]; then
+    exit 1
+fi
+
+# Preserve Git LFS uploads while enforcing the main-branch guard.
+printf '%s\n' "$refs" | git lfs pre-push "$@"

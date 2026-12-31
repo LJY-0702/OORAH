@@ -1,0 +1,40 @@
+任務：新增驗收腳本 Simulation/tools/verify_consumer_storage.py，並修改 Simulation/tools/verify_trigger_events.py 的一處（見最後）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T05 把 consumer 改成多程序（工作程序做解封包、PNG 編碼、量測列；主程序依序提交），並把事件儲存改成 M1 子集（少量完整事件抽查）。規格見 05_v1執行計畫.md 的 T05 一節。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report）：Simulation/tools/verify_trigger_events.py。Python 3.13，只用 numpy、Pillow 與標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. from tools.run_config import load_run_config（既有，T04）。T05 在設定裡加兩段，預設值：storage = {mode: m1_subset, full_event_fraction: 0.02, min_full_events: 3, seed: 0}；consumer = {workers: null, max_in_flight: 32}。mode 只能是 m1_subset 或 full；full_event_fraction 在 [0,1]；min_full_events 整數 ≥ 0；seed 整數；workers 為 null 或整數 ≥ 0（0 = 主程序內處理，null = 預設值）；max_in_flight 整數 ≥ 1。不合法就 ValueError。舊設定檔沒有這兩段時自動補預設值。
+B. from tools.bench_consumer import replay
+   replay(fixture_dir, out_dir, workers, storage=None) -> dict(packets, wall_s, packets_per_s, root（輸出 run 資料夾路徑字串）, manifest（capture/manifest.json 的內容）)
+   - fixture_dir 內有 scenario.json、native/trajectory.bin、packets/000000000.pkt 起連號的封包、fixture.json。out_dir 必須不存在；replay 在 out_dir 建一個和真實 run 相同結構的資料夾（capture/、world/），用與 run_autonomous_world 相同的 consumer 處理所有封包（封包會先複製到暫存 spool，不動 fixture），最後呼叫 finish。storage 為 None 時用預設 storage。
+C. 事件資料夾（capture/rendered/fleet/events/<observer>/event-NNNNNN/）的內容依儲存模式：
+   - capture/manifest.json 的每個事件多一個欄位 storage：m1_subset 或 full。
+   - m1_subset：rgb/、instance/、labels.jsonl、manifest.json。沒有 unoccluded/、annotations.jsonl、capture-links.jsonl、worldstate.jsonl、preview.mp4；事件 manifest 的 video 為 null。
+   - full：現在的全部內容（rgb/、instance/、unoccluded/、annotations.jsonl、capture-links.jsonl、worldstate.jsonl、preview.mp4），另外也有 labels.jsonl。
+   - labels.jsonl：事件的每一幀一行：{world_frame_index, targets: [{mask_value, instance_id, bbox_xyxy（x0,y0,x1,y1，右下為開區間）, centroid_uv（像素中心為 +0.5 的平均座標）, pixels}]}，只列該幀主 mask 有像素的目標，依 mask_value 排序。
+   - 完整事件的選法：依事件開始順序（first_visible_world_frame，再依 observer_id）的前 min_full_events 個，加上其餘事件中 sha256(f'{seed}:{observer_id}:{事件序號}') 前 8 個十六進位字換成 [0,1) 小於 full_event_fraction 的。storage.mode 為 full 時全部都是 full。
+D. 渲染 run（run_autonomous_world.py，T05 後）：manifest.json 有 run_config（含 storage、consumer）、consumer（dict：workers 實際值、packets、consumer_wall_s、packets_per_s）。native.stderr.log 與 native.stdout.log 不得有 Cannot enqueue。
+E. from tools.project_storage import project
+   project(run_dir, scenario_path, hours=3.0, work_dir=None) -> dict(bytes_per_m1_frame, bytes_per_full_frame, measurement_bytes_per_row, ideal_events, ideal_event_frames, full_event_fraction, projected_bytes, projected_gb, assumptions（字串清單）)
+   - run_dir 是一個完成的小批次渲染 run（量每幀位元組）；scenario_path 是要推估的情境；project 自己在 work_dir 建 hours 小時的軌跡並跑理想層取得事件。
+
+資料（真實）：
+- 封包 fixture：--fixture 參數，預設 Simulation/outputs/autonomous-fixtures/packets-t01-50x500-60s。
+- T05 渲染 run（5×50、10 分鐘、預設設定）：--rendered-run 參數（必填；不存在就讓需要它的判準 FAIL 並說明，其餘照跑）。
+- T04 基準 run（改動前、單程序、舊儲存）：--baseline-run，預設 Simulation/outputs/t04-trigger-5x50。
+- T01 run：--t01-run，預設 Simulation/outputs/t01-tracer-20261106b（只讀）；它的情境 scenario.json 是 50×500。
+- 理想層：from tools.run_ideal_measurements import run；run(scenario, trajectory_bin, out_dir, duration=600)，out_dir 必須不存在；ideal/l1-*.npz 有 measurement_id, frame, observer, u_px, v_px；ideal/truth-*.npz 有 measurement_id, instance_id（照 Simulation/tools/build_tracklets.py 的 ideal 段以 measurement_id 對應）。
+- 量測表：from adapter.measurements import read_measurements（欄位 observer（index.json observers 名稱索引）、frame、target、u、v、pixels、aux_pixels、bbox、table_version 2 時有 instance_id）。
+
+判準：
+1. run_config_storage：load_run_config(None) 的 storage、consumer 等於上面預設值；讀 Simulation/contracts/run-config-default.json 也相同；只有 schema/trigger/unclear 的舊設定檔（寫成暫存檔）讀出後也補上預設值；四種不合法（mode other、full_event_fraction 1.5、workers −1、max_in_flight 0）各自 ValueError。
+2. multi_equals_single：用 fixture 各跑 replay：workers 0 與 workers 4，storage 都是預設（m1_subset）。比對：capture manifest events 的數量與每筆（去掉 directory、video、frames 中的 source_* 與絕對路徑欄位後）相同；量測表每個欄位 np.array_equal；兩邊所有事件資料夾的相對檔名清單相同、每個檔的 SHA-256 相同（preview.mp4 除外）。再用 storage mode full 跑 workers 0 與 workers 4 做同樣比對（preview.mp4 只比檔案存在）。回報兩種模式各自的 packets_per_s。
+3. storage_modes：在判準 2 的 m1_subset、workers 4 輸出上：每個事件 storage 是 m1_subset 或 full，full 的數量 = 照 C 的規則腳本自己算出的數量（且 ≥ min(3, 事件總數)）；m1_subset 事件只有 C 列的檔案、full 事件有全部檔案；隨機抽 ≥ 20 幀（不足就全部），從 instance/ 的 PNG（mask 值 = R + 256·G）自己算每個 mask_value 的像素數、bbox、centroid_uv，與 labels.jsonl 完全一致（centroid 容許 1e-9）；instance_id 等於 scenario objects[mask_value−1].instance_id。m1 與 full 兩次 replay 的量測表逐欄相同（量測表永遠完整）。
+4. centroid_accuracy：對 T05 渲染 run 與 T01 run 各跑 600 秒理想層，量測表與理想層依（observer 轉成 scenario 觀測者索引、frame、instance_id）配對；只取完整在畫面內且沒被遮擋的列：pixels == aux_pixels 且 bbox x0 > 0、y0 > 0、x1 < width、y1 < height。誤差 = 量測 (u, v) 與理想 (u_px, v_px) 的距離（px）。點狀目標（pixels ≤ 4，使用者對 T13 的決定沿用：延展目標的重心對參考點偏差歸 T15）：兩個 run 合計列數 > 0 且第 99 百分位 < 1 px。延展目標（pixels > 4）：依像素數分桶（5–20、21–200、201–2000、> 2000）回報列數、中位數、第 95 百分位、最大值，原因標為 extended target: mask centroid vs reference point (T15)，不判 FAIL。分別回報兩個 run 的點狀列數與統計。
+5. storage_projection：project(T05 渲染 run, T05 渲染 run 的 scenario.json, 3) 的 projected_gb < 400；再對 T01 的 scenario.json（50×500）推估一次，只回報不判定。兩個結果都寫進 value/detail，完整結果存到暫存資料夾的 projection-5x50.json、projection-50x500.json。
+6. no_backpressure_errors：T05 渲染 run 的 manifest status completed、run_config 有 storage 與 consumer、manifest.consumer.workers ≥ 1；兩個 native log 都沒有 Cannot enqueue；回報 T05 與基準 run 的 native_session.backpressure_ticks、captures、consumer 吞吐量（T05 用 manifest.consumer.packets_per_s；基準 run 沒有這欄就用 native_session.captures ÷（consumer_drained_at_wall_s − trajectory_precompute_wall_s）並註明是推算）。
+7. bench_throughput：判準 2 已量的 m1_subset workers 0 與 workers 4 的 packets_per_s，加上用預設 workers（傳 None，交給 replay 決定）再跑一次；回報三者與加速比；PASS 條件是三次都跑完且封包數相同（加速比只回報）。
+
+報告寫到 Simulation/docs/validation/consumer-storage.json（--report 可改），結構同 verify_trigger_events.py；暫存放 Simulation/outputs/verify-consumer-storage-<時間戳>/；不刪除任何檔案；有 FAIL 就 sys.exit(1)。
+
+另外修改 Simulation/tools/verify_trigger_events.py：判準 1 中預設值的期望 dict 要包含 storage 與 consumer 兩段（值同上），其餘不變。
+輸出格式（繁中，120 字內）：新增/修改的檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

@@ -1,0 +1,2434 @@
+{
+ "ticket": "V2-13",
+ "evidence_label": "project-validated (synthetic frames only, no Unreal)",
+ "worlds": "designed development worlds 1-3; seeds 101-103 not used",
+ "units": "arcsec per axis at 107.9 arcsec/px; bias_uv = mean error in u, v",
+ "main": {
+  "args": {
+   "seeds": "1,2,3",
+   "events": "40",
+   "frames": "10",
+   "sigma": "0.7",
+   "star_limit": "6",
+   "catalogue_limit": "6",
+   "readouts": "0,1,2,3,4",
+   "noise_seed": "13",
+   "workers": "4"
+  },
+  "camera": {
+   "zero_flux": 8460000000.0,
+   "aperture_m": 0.05,
+   "exposure_s": 0.0333,
+   "efficiency": 0.5,
+   "horizontal_fov_deg": 30.0,
+   "width": 1024,
+   "height": 1024,
+   "sigma_px": 0.7,
+   "read_e": 5.0,
+   "sky_mag": 22.5
+  },
+  "frames": 1200,
+  "sky_electrons": 3.22,
+  "compose_ms_median": 9.3,
+  "readouts": {
+   "8-bit linear, clean": {
+    "all": {
+     "n": 618,
+     "rms": 8.9,
+     "random": 8.6,
+     "event_bias_rms": 3.8,
+     "bias_uv": [
+      -0.7,
+      -0.4
+     ],
+     "p95": 21.9
+    },
+    "false_alarms_per_frame": 0.0,
+    "bins": [
+     {
+      "mag": [
+       -9,
+       4
+      ],
+      "targets": 150,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 150,
+       "rms": 0.8,
+       "random": 0.7,
+       "event_bias_rms": 0.5,
+       "bias_uv": [
+        0.2,
+        -0.2
+       ],
+       "p95": 1.7
+      }
+     },
+     {
+      "mag": [
+       4,
+       6
+      ],
+      "targets": 170,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 170,
+       "rms": 2.6,
+       "random": 2.6,
+       "event_bias_rms": 1.0,
+       "bias_uv": [
+        -0.1,
+        0.2
+       ],
+       "p95": 5.5
+      }
+     },
+     {
+      "mag": [
+       6,
+       7
+      ],
+      "targets": 140,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 140,
+       "rms": 7.0,
+       "random": 6.9,
+       "event_bias_rms": 2.5,
+       "bias_uv": [
+        -1.6,
+        0.1
+       ],
+       "p95": 13.5
+      }
+     },
+     {
+      "mag": [
+       7,
+       8
+      ],
+      "targets": 130,
+      "detected_pct": 93.1,
+      "error": {
+       "n": 121,
+       "rms": 12.4,
+       "random": 11.4,
+       "event_bias_rms": 6.5,
+       "bias_uv": [
+        -0.6,
+        -2.4
+       ],
+       "p95": 24.9
+      }
+     },
+     {
+      "mag": [
+       8,
+       9
+      ],
+      "targets": 120,
+      "detected_pct": 30.8,
+      "error": {
+       "n": 37,
+       "rms": 24.4,
+       "random": 24.8,
+       "event_bias_rms": 8.3,
+       "bias_uv": [
+        -3.7,
+        1.3
+       ],
+       "p95": 41.3
+      }
+     },
+     {
+      "mag": [
+       9,
+       10
+      ],
+      "targets": 100,
+      "detected_pct": 0.0,
+      "error": null
+     },
+     {
+      "mag": [
+       10,
+       11
+      ],
+      "targets": 80,
+      "detected_pct": 0.0,
+      "error": null
+     },
+     {
+      "mag": [
+       11,
+       99
+      ],
+      "targets": 350,
+      "detected_pct": 0.0,
+      "error": null
+     }
+    ],
+    "detected_pct": 49.8
+   },
+   "8-bit linear, noisy": {
+    "all": {
+     "n": 662,
+     "rms": 14.2,
+     "random": 13.2,
+     "event_bias_rms": 3.3,
+     "bias_uv": [
+      -0.2,
+      -0.6
+     ],
+     "p95": 31.8
+    },
+    "false_alarms_per_frame": 0.392,
+    "bins": [
+     {
+      "mag": [
+       -9,
+       4
+      ],
+      "targets": 150,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 150,
+       "rms": 1.2,
+       "random": 1.1,
+       "event_bias_rms": 0.5,
+       "bias_uv": [
+        0.2,
+        -0.2
+       ],
+       "p95": 2.4
+      }
+     },
+     {
+      "mag": [
+       4,
+       6
+      ],
+      "targets": 170,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 170,
+       "rms": 3.7,
+       "random": 3.7,
+       "event_bias_rms": 1.2,
+       "bias_uv": [
+        -0.3,
+        0.1
+       ],
+       "p95": 7.8
+      }
+     },
+     {
+      "mag": [
+       6,
+       7
+      ],
+      "targets": 140,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 140,
+       "rms": 8.2,
+       "random": 8.2,
+       "event_bias_rms": 2.6,
+       "bias_uv": [
+        0.3,
+        -0.1
+       ],
+       "p95": 16.1
+      }
+     },
+     {
+      "mag": [
+       7,
+       8
+      ],
+      "targets": 130,
+      "detected_pct": 97.7,
+      "error": {
+       "n": 127,
+       "rms": 19.8,
+       "random": 20.4,
+       "event_bias_rms": 4.2,
+       "bias_uv": [
+        -0.8,
+        -0.5
+       ],
+       "p95": 37.8
+      }
+     },
+     {
+      "mag": [
+       8,
+       9
+      ],
+      "targets": 120,
+      "detected_pct": 61.7,
+      "error": {
+       "n": 74,
+       "rms": 30.9,
+       "random": 29.8,
+       "event_bias_rms": 7.9,
+       "bias_uv": [
+        -1.0,
+        -3.6
+       ],
+       "p95": 55.6
+      }
+     },
+     {
+      "mag": [
+       9,
+       10
+      ],
+      "targets": 100,
+      "detected_pct": 1.0,
+      "error": null
+     },
+     {
+      "mag": [
+       10,
+       11
+      ],
+      "targets": 80,
+      "detected_pct": 0.0,
+      "error": null
+     },
+     {
+      "mag": [
+       11,
+       99
+      ],
+      "targets": 350,
+      "detected_pct": 0.0,
+      "error": null
+     }
+    ],
+    "detected_pct": 53.4
+   },
+   "8-bit sRGB, clean": {
+    "all": {
+     "n": 881,
+     "rms": 5.8,
+     "random": 6.0,
+     "event_bias_rms": 1.6,
+     "bias_uv": [
+      0.2,
+      -0.0
+     ],
+     "p95": 12.6
+    },
+    "false_alarms_per_frame": 0.0,
+    "bins": [
+     {
+      "mag": [
+       -9,
+       4
+      ],
+      "targets": 150,
+      "detected_pct": 99.3,
+      "error": {
+       "n": 149,
+       "rms": 0.5,
+       "random": 0.3,
+       "event_bias_rms": 0.4,
+       "bias_uv": [
+        0.1,
+        -0.2
+       ],
+       "p95": 1.0
+      }
+     },
+     {
+      "mag": [
+       4,
+       6
+      ],
+      "targets": 170,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 170,
+       "rms": 0.7,
+       "random": 0.6,
+       "event_bias_rms": 0.4,
+       "bias_uv": [
+        0.1,
+        -0.1
+       ],
+       "p95": 1.3
+      }
+     },
+     {
+      "mag": [
+       6,
+       7
+      ],
+      "targets": 140,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 140,
+       "rms": 1.0,
+       "random": 1.1,
+       "event_bias_rms": 0.3,
+       "bias_uv": [
+        -0.2,
+        0.1
+       ],
+       "p95": 2.1
+      }
+     },
+     {
+      "mag": [
+       7,
+       8
+      ],
+      "targets": 130,
+      "detected_pct": 97.7,
+      "error": {
+       "n": 127,
+       "rms": 1.8,
+       "random": 1.7,
+       "event_bias_rms": 0.8,
+       "bias_uv": [
+        -0.0,
+        -0.0
+       ],
+       "p95": 3.3
+      }
+     },
+     {
+      "mag": [
+       8,
+       9
+      ],
+      "targets": 120,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 120,
+       "rms": 3.0,
+       "random": 3.1,
+       "event_bias_rms": 0.8,
+       "bias_uv": [
+        0.1,
+        0.0
+       ],
+       "p95": 5.7
+      }
+     },
+     {
+      "mag": [
+       9,
+       10
+      ],
+      "targets": 100,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 100,
+       "rms": 7.8,
+       "random": 7.7,
+       "event_bias_rms": 2.8,
+       "bias_uv": [
+        1.3,
+        0.6
+       ],
+       "p95": 14.9
+      }
+     },
+     {
+      "mag": [
+       10,
+       11
+      ],
+      "targets": 80,
+      "detected_pct": 93.8,
+      "error": {
+       "n": 75,
+       "rms": 17.2,
+       "random": 17.8,
+       "event_bias_rms": 4.1,
+       "bias_uv": [
+        0.4,
+        -0.6
+       ],
+       "p95": 35.6
+      }
+     },
+     {
+      "mag": [
+       11,
+       99
+      ],
+      "targets": 350,
+      "detected_pct": 0.0,
+      "error": null
+     }
+    ],
+    "detected_pct": 71.0
+   },
+   "16-bit linear, clean": {
+    "all": {
+     "n": 921,
+     "rms": 6.1,
+     "random": 6.1,
+     "event_bias_rms": 1.8,
+     "bias_uv": [
+      -0.0,
+      0.4
+     ],
+     "p95": 11.4
+    },
+    "false_alarms_per_frame": 0.0,
+    "bins": [
+     {
+      "mag": [
+       -9,
+       4
+      ],
+      "targets": 150,
+      "detected_pct": 98.0,
+      "error": {
+       "n": 147,
+       "rms": 0.4,
+       "random": 0.0,
+       "event_bias_rms": 0.4,
+       "bias_uv": [
+        0.2,
+        -0.2
+       ],
+       "p95": 0.9
+      }
+     },
+     {
+      "mag": [
+       4,
+       6
+      ],
+      "targets": 170,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 170,
+       "rms": 0.4,
+       "random": 0.2,
+       "event_bias_rms": 0.3,
+       "bias_uv": [
+        0.0,
+        -0.0
+       ],
+       "p95": 0.7
+      }
+     },
+     {
+      "mag": [
+       6,
+       7
+      ],
+      "targets": 140,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 140,
+       "rms": 0.6,
+       "random": 0.6,
+       "event_bias_rms": 0.3,
+       "bias_uv": [
+        -0.1,
+        0.2
+       ],
+       "p95": 1.3
+      }
+     },
+     {
+      "mag": [
+       7,
+       8
+      ],
+      "targets": 130,
+      "detected_pct": 97.7,
+      "error": {
+       "n": 127,
+       "rms": 1.2,
+       "random": 1.2,
+       "event_bias_rms": 0.5,
+       "bias_uv": [
+        0.1,
+        0.3
+       ],
+       "p95": 2.4
+      }
+     },
+     {
+      "mag": [
+       8,
+       9
+      ],
+      "targets": 120,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 120,
+       "rms": 1.9,
+       "random": 1.9,
+       "event_bias_rms": 0.5,
+       "bias_uv": [
+        0.3,
+        -0.3
+       ],
+       "p95": 3.7
+      }
+     },
+     {
+      "mag": [
+       9,
+       10
+      ],
+      "targets": 100,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 100,
+       "rms": 5.3,
+       "random": 5.4,
+       "event_bias_rms": 1.5,
+       "bias_uv": [
+        -0.8,
+        1.0
+       ],
+       "p95": 10.8
+      }
+     },
+     {
+      "mag": [
+       10,
+       11
+      ],
+      "targets": 80,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 80,
+       "rms": 11.2,
+       "random": 11.1,
+       "event_bias_rms": 3.9,
+       "bias_uv": [
+        0.2,
+        2.3
+       ],
+       "p95": 22.6
+      }
+     },
+     {
+      "mag": [
+       11,
+       99
+      ],
+      "targets": 350,
+      "detected_pct": 10.6,
+      "error": {
+       "n": 37,
+       "rms": 23.4,
+       "random": 26.4,
+       "event_bias_rms": 5.9,
+       "bias_uv": [
+        -1.4,
+        1.7
+       ],
+       "p95": 42.2
+      }
+     }
+    ],
+    "detected_pct": 74.3
+   },
+   "16-bit linear, noisy": {
+    "all": {
+     "n": 666,
+     "rms": 14.1,
+     "random": 12.6,
+     "event_bias_rms": 4.6,
+     "bias_uv": [
+      -0.6,
+      -1.0
+     ],
+     "p95": 32.5
+    },
+    "false_alarms_per_frame": 0.647,
+    "bins": [
+     {
+      "mag": [
+       -9,
+       4
+      ],
+      "targets": 150,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 150,
+       "rms": 1.0,
+       "random": 0.9,
+       "event_bias_rms": 0.5,
+       "bias_uv": [
+        0.2,
+        -0.2
+       ],
+       "p95": 2.1
+      }
+     },
+     {
+      "mag": [
+       4,
+       6
+      ],
+      "targets": 170,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 170,
+       "rms": 3.4,
+       "random": 3.3,
+       "event_bias_rms": 1.1,
+       "bias_uv": [
+        -0.1,
+        -0.1
+       ],
+       "p95": 6.9
+      }
+     },
+     {
+      "mag": [
+       6,
+       7
+      ],
+      "targets": 140,
+      "detected_pct": 100.0,
+      "error": {
+       "n": 140,
+       "rms": 7.3,
+       "random": 7.3,
+       "event_bias_rms": 2.4,
+       "bias_uv": [
+        0.2,
+        0.0
+       ],
+       "p95": 14.6
+      }
+     },
+     {
+      "mag": [
+       7,
+       8
+      ],
+      "targets": 130,
+      "detected_pct": 97.7,
+      "error": {
+       "n": 127,
+       "rms": 18.0,
+       "random": 18.1,
+       "event_bias_rms": 5.8,
+       "bias_uv": [
+        -2.0,
+        -0.5
+       ],
+       "p95": 35.9
+      }
+     },
+     {
+      "mag": [
+       8,
+       9
+      ],
+      "targets": 120,
+      "detected_pct": 64.2,
+      "error": {
+       "n": 77,
+       "rms": 31.0,
+       "random": 29.3,
+       "event_bias_rms": 11.1,
+       "bias_uv": [
+        -2.3,
+        -5.2
+       ],
+       "p95": 55.6
+      }
+     },
+     {
+      "mag": [
+       9,
+       10
+      ],
+      "targets": 100,
+      "detected_pct": 2.0,
+      "error": null
+     },
+     {
+      "mag": [
+       10,
+       11
+      ],
+      "targets": 80,
+      "detected_pct": 0.0,
+      "error": null
+     },
+     {
+      "mag": [
+       11,
+       99
+      ],
+      "targets": 350,
+      "detected_pct": 0.0,
+      "error": null
+     }
+    ],
+    "detected_pct": 53.7
+   }
+  }
+ },
+ "sensitivity": {
+  "base20": {
+   "args": {
+    "seeds": "1,2,3",
+    "events": "20",
+    "frames": "10",
+    "sigma": "0.7",
+    "star_limit": "6",
+    "catalogue_limit": "6",
+    "readouts": "3,4",
+    "noise_seed": "13",
+    "workers": "4"
+   },
+   "camera": {
+    "zero_flux": 8460000000.0,
+    "aperture_m": 0.05,
+    "exposure_s": 0.0333,
+    "efficiency": 0.5,
+    "horizontal_fov_deg": 30.0,
+    "width": 1024,
+    "height": 1024,
+    "sigma_px": 0.7,
+    "read_e": 5.0,
+    "sky_mag": 22.5
+   },
+   "frames": 600,
+   "sky_electrons": 3.22,
+   "compose_ms_median": 8.8,
+   "readouts": {
+    "16-bit linear, clean": {
+     "all": {
+      "n": 522,
+      "rms": 6.5,
+      "random": 6.6,
+      "event_bias_rms": 1.8,
+      "bias_uv": [
+       -0.2,
+       -0.5
+      ],
+      "p95": 17.2
+     },
+     "false_alarms_per_frame": 0.0,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 0.6,
+        "random": 0.0,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.3,
+         -0.5
+        ],
+        "p95": 1.2
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 0.3,
+        "random": 0.2,
+        "event_bias_rms": 0.2,
+        "bias_uv": [
+         -0.0,
+         0.0
+        ],
+        "p95": 0.6
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 88.6,
+       "error": {
+        "n": 62,
+        "rms": 0.6,
+        "random": 0.6,
+        "event_bias_rms": 0.3,
+        "bias_uv": [
+         -0.1,
+         0.0
+        ],
+        "p95": 1.3
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 1.0,
+        "random": 1.0,
+        "event_bias_rms": 0.4,
+        "bias_uv": [
+         0.1,
+         -0.1
+        ],
+        "p95": 1.8
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 30,
+        "rms": 1.9,
+        "random": 1.9,
+        "event_bias_rms": 0.5,
+        "bias_uv": [
+         0.3,
+         -0.2
+        ],
+        "p95": 3.1
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 40,
+        "rms": 5.6,
+        "random": 5.5,
+        "event_bias_rms": 2.1,
+        "bias_uv": [
+         -2.0,
+         -0.1
+        ],
+        "p95": 10.7
+       }
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 50,
+        "rms": 12.8,
+        "random": 12.9,
+        "event_bias_rms": 3.7,
+        "bias_uv": [
+         -1.5,
+         -2.9
+        ],
+        "p95": 26.4
+       }
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 28.6,
+       "error": {
+        "n": 40,
+        "rms": 17.8,
+        "random": 18.2,
+        "event_bias_rms": 4.5,
+        "bias_uv": [
+         1.2,
+         -2.2
+        ],
+        "p95": 31.2
+       }
+      }
+     ],
+     "detected_pct": 82.9
+    },
+    "16-bit linear, noisy": {
+     "all": {
+      "n": 386,
+      "rms": 8.9,
+      "random": 7.9,
+      "event_bias_rms": 3.1,
+      "bias_uv": [
+       -0.4,
+       -0.6
+      ],
+      "p95": 15.0
+     },
+     "false_alarms_per_frame": 0.588,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 1.0,
+        "random": 0.9,
+        "event_bias_rms": 0.4,
+        "bias_uv": [
+         -0.2,
+         -0.3
+        ],
+        "p95": 2.0
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 3.3,
+        "random": 3.3,
+        "event_bias_rms": 0.9,
+        "bias_uv": [
+         -0.0,
+         0.0
+        ],
+        "p95": 6.9
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 91.4,
+       "error": {
+        "n": 64,
+        "rms": 6.9,
+        "random": 6.7,
+        "event_bias_rms": 2.9,
+        "bias_uv": [
+         1.2,
+         -1.1
+        ],
+        "p95": 13.8
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 14.7,
+        "random": 15.1,
+        "event_bias_rms": 3.3,
+        "bias_uv": [
+         -0.1,
+         -2.7
+        ],
+        "p95": 23.6
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 70.0,
+       "error": {
+        "n": 21,
+        "rms": 26.3,
+        "random": 26.5,
+        "event_bias_rms": 9.8,
+        "bias_uv": [
+         -9.7,
+         0.8
+        ],
+        "p95": 50.0
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 2.5,
+       "error": null
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 0.0,
+       "error": null
+      }
+     ],
+     "detected_pct": 61.3
+    }
+   }
+  },
+  "sigma05": {
+   "args": {
+    "seeds": "1,2,3",
+    "events": "20",
+    "frames": "10",
+    "sigma": "0.5",
+    "star_limit": "6",
+    "catalogue_limit": "6",
+    "readouts": "3,4",
+    "noise_seed": "13",
+    "workers": "4"
+   },
+   "camera": {
+    "zero_flux": 8460000000.0,
+    "aperture_m": 0.05,
+    "exposure_s": 0.0333,
+    "efficiency": 0.5,
+    "horizontal_fov_deg": 30.0,
+    "width": 1024,
+    "height": 1024,
+    "sigma_px": 0.5,
+    "read_e": 5.0,
+    "sky_mag": 22.5
+   },
+   "frames": 600,
+   "sky_electrons": 3.22,
+   "compose_ms_median": 8.3,
+   "readouts": {
+    "16-bit linear, clean": {
+     "all": {
+      "n": 532,
+      "rms": 5.1,
+      "random": 5.2,
+      "event_bias_rms": 1.3,
+      "bias_uv": [
+       -0.1,
+       -0.1
+      ],
+      "p95": 12.2
+     },
+     "false_alarms_per_frame": 0.0,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 0.6,
+        "random": 0.1,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.3,
+         -0.5
+        ],
+        "p95": 1.2
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 0.3,
+        "random": 0.2,
+        "event_bias_rms": 0.2,
+        "bias_uv": [
+         -0.1,
+         0.0
+        ],
+        "p95": 0.5
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 91.4,
+       "error": {
+        "n": 64,
+        "rms": 0.5,
+        "random": 0.4,
+        "event_bias_rms": 0.3,
+        "bias_uv": [
+         -0.0,
+         0.1
+        ],
+        "p95": 1.0
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 0.7,
+        "random": 0.7,
+        "event_bias_rms": 0.1,
+        "bias_uv": [
+         -0.1,
+         -0.0
+        ],
+        "p95": 1.3
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 30,
+        "rms": 1.4,
+        "random": 1.4,
+        "event_bias_rms": 0.4,
+        "bias_uv": [
+         0.2,
+         -0.1
+        ],
+        "p95": 2.7
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 40,
+        "rms": 4.9,
+        "random": 4.6,
+        "event_bias_rms": 2.1,
+        "bias_uv": [
+         2.0,
+         -0.5
+        ],
+        "p95": 9.9
+       }
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 50,
+        "rms": 9.7,
+        "random": 10.0,
+        "event_bias_rms": 1.7,
+        "bias_uv": [
+         -1.1,
+         -1.1
+        ],
+        "p95": 18.5
+       }
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 34.3,
+       "error": {
+        "n": 48,
+        "rms": 13.1,
+        "random": 13.4,
+        "event_bias_rms": 3.4,
+        "bias_uv": [
+         -1.1,
+         0.5
+        ],
+        "p95": 24.8
+       }
+      }
+     ],
+     "detected_pct": 84.4
+    },
+    "16-bit linear, noisy": {
+     "all": {
+      "n": 395,
+      "rms": 6.7,
+      "random": 6.8,
+      "event_bias_rms": 2.0,
+      "bias_uv": [
+       0.0,
+       0.5
+      ],
+      "p95": 12.3
+     },
+     "false_alarms_per_frame": 0.617,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 0.9,
+        "random": 0.7,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.4,
+         -0.4
+        ],
+        "p95": 1.8
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 2.5,
+        "random": 2.5,
+        "event_bias_rms": 0.9,
+        "bias_uv": [
+         0.2,
+         0.1
+        ],
+        "p95": 5.4
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 94.3,
+       "error": {
+        "n": 66,
+        "rms": 5.7,
+        "random": 5.7,
+        "event_bias_rms": 2.0,
+        "bias_uv": [
+         1.1,
+         0.0
+        ],
+        "p95": 11.7
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 8.8,
+        "random": 8.8,
+        "event_bias_rms": 2.6,
+        "bias_uv": [
+         -0.3,
+         2.7
+        ],
+        "p95": 15.7
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 96.7,
+       "error": {
+        "n": 29,
+        "rms": 20.9,
+        "random": 21.3,
+        "event_bias_rms": 5.5,
+        "bias_uv": [
+         -2.6,
+         4.1
+        ],
+        "p95": 44.7
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 0.0,
+       "error": null
+      }
+     ],
+     "detected_pct": 62.7
+    }
+   }
+  },
+  "sigma10": {
+   "args": {
+    "seeds": "1,2,3",
+    "events": "20",
+    "frames": "10",
+    "sigma": "1.0",
+    "star_limit": "6",
+    "catalogue_limit": "6",
+    "readouts": "3,4",
+    "noise_seed": "13",
+    "workers": "4"
+   },
+   "camera": {
+    "zero_flux": 8460000000.0,
+    "aperture_m": 0.05,
+    "exposure_s": 0.0333,
+    "efficiency": 0.5,
+    "horizontal_fov_deg": 30.0,
+    "width": 1024,
+    "height": 1024,
+    "sigma_px": 1.0,
+    "read_e": 5.0,
+    "sky_mag": 22.5
+   },
+   "frames": 600,
+   "sky_electrons": 3.22,
+   "compose_ms_median": 9.2,
+   "readouts": {
+    "16-bit linear, clean": {
+     "all": {
+      "n": 467,
+      "rms": 6.5,
+      "random": 6.4,
+      "event_bias_rms": 1.6,
+      "bias_uv": [
+       -0.3,
+       -0.3
+      ],
+      "p95": 14.3
+     },
+     "false_alarms_per_frame": 0.005,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 0.6,
+        "random": 0.1,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.3,
+         -0.4
+        ],
+        "p95": 1.2
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 99.1,
+       "error": {
+        "n": 218,
+        "rms": 0.4,
+        "random": 0.3,
+        "event_bias_rms": 0.2,
+        "bias_uv": [
+         -0.0,
+         0.0
+        ],
+        "p95": 0.8
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 87.1,
+       "error": {
+        "n": 61,
+        "rms": 0.8,
+        "random": 0.8,
+        "event_bias_rms": 0.3,
+        "bias_uv": [
+         0.1,
+         0.0
+        ],
+        "p95": 1.6
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 1.7,
+        "random": 1.7,
+        "event_bias_rms": 0.3,
+        "bias_uv": [
+         -0.1,
+         -0.2
+        ],
+        "p95": 3.1
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 30,
+        "rms": 3.7,
+        "random": 3.4,
+        "event_bias_rms": 1.8,
+        "bias_uv": [
+         -1.5,
+         -0.4
+        ],
+        "p95": 8.0
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 40,
+        "rms": 10.1,
+        "random": 10.4,
+        "event_bias_rms": 2.0,
+        "bias_uv": [
+         -1.4,
+         -0.5
+        ],
+        "p95": 18.8
+       }
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 72.0,
+       "error": {
+        "n": 36,
+        "rms": 20.2,
+        "random": 20.8,
+        "event_bias_rms": 4.9,
+        "bias_uv": [
+         0.6,
+         -1.9
+        ],
+        "p95": 41.1
+       }
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 1.4,
+       "error": null
+      }
+     ],
+     "detected_pct": 74.1
+    },
+    "16-bit linear, noisy": {
+     "all": {
+      "n": 369,
+      "rms": 11.2,
+      "random": 8.1,
+      "event_bias_rms": 2.3,
+      "bias_uv": [
+       0.0,
+       -0.1
+      ],
+      "p95": 19.4
+     },
+     "false_alarms_per_frame": 0.607,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 1.1,
+        "random": 1.0,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.3,
+         -0.5
+        ],
+        "p95": 2.1
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 4.6,
+        "random": 4.6,
+        "event_bias_rms": 1.4,
+        "bias_uv": [
+         0.4,
+         0.5
+        ],
+        "p95": 9.6
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 91.4,
+       "error": {
+        "n": 64,
+        "rms": 11.6,
+        "random": 11.9,
+        "event_bias_rms": 3.6,
+        "bias_uv": [
+         -0.3,
+         -3.4
+        ],
+        "p95": 23.7
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 22.5,
+        "random": 22.9,
+        "event_bias_rms": 5.8,
+        "bias_uv": [
+         -1.0,
+         6.1
+        ],
+        "p95": 41.6
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 16.7,
+       "error": {
+        "n": 5,
+        "rms": 67.6,
+        "random": null,
+        "event_bias_rms": null,
+        "bias_uv": [
+         -6.6,
+         -3.6
+        ],
+        "p95": 97.5
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 0.0,
+       "error": null
+      }
+     ],
+     "detected_pct": 58.6
+    }
+   }
+  },
+  "seed2": {
+   "args": {
+    "seeds": "1,2,3",
+    "events": "20",
+    "frames": "10",
+    "sigma": "0.7",
+    "star_limit": "6",
+    "catalogue_limit": "6",
+    "readouts": "3,4",
+    "noise_seed": "14",
+    "workers": "4"
+   },
+   "camera": {
+    "zero_flux": 8460000000.0,
+    "aperture_m": 0.05,
+    "exposure_s": 0.0333,
+    "efficiency": 0.5,
+    "horizontal_fov_deg": 30.0,
+    "width": 1024,
+    "height": 1024,
+    "sigma_px": 0.7,
+    "read_e": 5.0,
+    "sky_mag": 22.5
+   },
+   "frames": 600,
+   "sky_electrons": 3.22,
+   "compose_ms_median": 8.2,
+   "readouts": {
+    "16-bit linear, clean": {
+     "all": {
+      "n": 522,
+      "rms": 6.5,
+      "random": 6.6,
+      "event_bias_rms": 1.8,
+      "bias_uv": [
+       -0.2,
+       -0.5
+      ],
+      "p95": 17.2
+     },
+     "false_alarms_per_frame": 0.0,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 0.6,
+        "random": 0.0,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.3,
+         -0.5
+        ],
+        "p95": 1.2
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 0.3,
+        "random": 0.2,
+        "event_bias_rms": 0.2,
+        "bias_uv": [
+         -0.0,
+         0.0
+        ],
+        "p95": 0.6
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 88.6,
+       "error": {
+        "n": 62,
+        "rms": 0.6,
+        "random": 0.6,
+        "event_bias_rms": 0.3,
+        "bias_uv": [
+         -0.1,
+         0.0
+        ],
+        "p95": 1.3
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 1.0,
+        "random": 1.0,
+        "event_bias_rms": 0.4,
+        "bias_uv": [
+         0.1,
+         -0.1
+        ],
+        "p95": 1.8
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 30,
+        "rms": 1.9,
+        "random": 1.9,
+        "event_bias_rms": 0.5,
+        "bias_uv": [
+         0.3,
+         -0.2
+        ],
+        "p95": 3.1
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 40,
+        "rms": 5.6,
+        "random": 5.5,
+        "event_bias_rms": 2.1,
+        "bias_uv": [
+         -2.0,
+         -0.1
+        ],
+        "p95": 10.7
+       }
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 50,
+        "rms": 12.8,
+        "random": 12.9,
+        "event_bias_rms": 3.7,
+        "bias_uv": [
+         -1.5,
+         -2.9
+        ],
+        "p95": 26.4
+       }
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 28.6,
+       "error": {
+        "n": 40,
+        "rms": 17.8,
+        "random": 18.2,
+        "event_bias_rms": 4.5,
+        "bias_uv": [
+         1.2,
+         -2.2
+        ],
+        "p95": 31.2
+       }
+      }
+     ],
+     "detected_pct": 82.9
+    },
+    "16-bit linear, noisy": {
+     "all": {
+      "n": 380,
+      "rms": 6.7,
+      "random": 6.6,
+      "event_bias_rms": 2.4,
+      "bias_uv": [
+       -0.2,
+       -0.5
+      ],
+      "p95": 12.0
+     },
+     "false_alarms_per_frame": 0.733,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 60,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 60,
+        "rms": 0.9,
+        "random": 0.7,
+        "event_bias_rms": 0.6,
+        "bias_uv": [
+         -0.4,
+         -0.5
+        ],
+        "p95": 1.8
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 220,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 220,
+        "rms": 3.2,
+        "random": 3.1,
+        "event_bias_rms": 1.2,
+        "bias_uv": [
+         -0.2,
+         -0.3
+        ],
+        "p95": 5.9
+       }
+      },
+      {
+       "mag": [
+        6,
+        7
+       ],
+       "targets": 70,
+       "detected_pct": 91.4,
+       "error": {
+        "n": 64,
+        "rms": 7.0,
+        "random": 6.9,
+        "event_bias_rms": 2.7,
+        "bias_uv": [
+         0.8,
+         1.2
+        ],
+        "p95": 12.0
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 20,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 20,
+        "rms": 12.2,
+        "random": 12.5,
+        "event_bias_rms": 3.1,
+        "bias_uv": [
+         -0.6,
+         -2.5
+        ],
+        "p95": 21.6
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 30,
+       "detected_pct": 53.3,
+       "error": {
+        "n": 16,
+        "rms": 23.2,
+        "random": 23.3,
+        "event_bias_rms": 7.7,
+        "bias_uv": [
+         -3.8,
+         -7.7
+        ],
+        "p95": 39.6
+       }
+      },
+      {
+       "mag": [
+        9,
+        10
+       ],
+       "targets": 40,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 50,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 140,
+       "detected_pct": 0.0,
+       "error": null
+      }
+     ],
+     "detected_pct": 60.3
+    }
+   }
+  },
+  "deep6": {
+   "args": {
+    "seeds": "1,2,3",
+    "events": "5",
+    "frames": "6",
+    "sigma": "0.7",
+    "star_limit": "9.0",
+    "catalogue_limit": "6.0",
+    "readouts": "4",
+    "noise_seed": "13",
+    "workers": "4"
+   },
+   "camera": {
+    "zero_flux": 8460000000.0,
+    "aperture_m": 0.05,
+    "exposure_s": 0.0333,
+    "efficiency": 0.5,
+    "horizontal_fov_deg": 30.0,
+    "width": 1024,
+    "height": 1024,
+    "sigma_px": 0.7,
+    "read_e": 5.0,
+    "sky_mag": 22.5
+   },
+   "frames": 90,
+   "sky_electrons": 3.22,
+   "compose_ms_median": 83.1,
+   "readouts": {
+    "16-bit linear, noisy": {
+     "all": {
+      "n": 37,
+      "rms": 18.7,
+      "random": 14.7,
+      "event_bias_rms": 7.8,
+      "bias_uv": [
+       4.8,
+       -0.9
+      ],
+      "p95": 50.1
+     },
+     "false_alarms_per_frame": 938.111,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 6,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 6,
+        "rms": 1.2,
+        "random": 1.0,
+        "event_bias_rms": 0.7,
+        "bias_uv": [
+         1.0,
+         0.2
+        ],
+        "p95": 2.3
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 30,
+       "detected_pct": 73.3,
+       "error": {
+        "n": 22,
+        "rms": 11.6,
+        "random": 11.0,
+        "event_bias_rms": 6.1,
+        "bias_uv": [
+         -3.0,
+         1.6
+        ],
+        "p95": 5.6
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 6,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 6,
+        "rms": 29.3,
+        "random": 27.8,
+        "event_bias_rms": 14.7,
+        "bias_uv": [
+         20.7,
+         -2.0
+        ],
+        "p95": 56.9
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 12,
+       "detected_pct": 25.0,
+       "error": null
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 12,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 24,
+       "detected_pct": 0.0,
+       "error": null
+      }
+     ],
+     "detected_pct": 41.1
+    }
+   }
+  },
+  "deep9": {
+   "args": {
+    "seeds": "1,2,3",
+    "events": "5",
+    "frames": "6",
+    "sigma": "0.7",
+    "star_limit": "9.0",
+    "catalogue_limit": "9.0",
+    "readouts": "4",
+    "noise_seed": "13",
+    "workers": "4"
+   },
+   "camera": {
+    "zero_flux": 8460000000.0,
+    "aperture_m": 0.05,
+    "exposure_s": 0.0333,
+    "efficiency": 0.5,
+    "horizontal_fov_deg": 30.0,
+    "width": 1024,
+    "height": 1024,
+    "sigma_px": 0.7,
+    "read_e": 5.0,
+    "sky_mag": 22.5
+   },
+   "frames": 90,
+   "sky_electrons": 3.22,
+   "compose_ms_median": 68.7,
+   "readouts": {
+    "16-bit linear, noisy": {
+     "all": {
+      "n": 44,
+      "rms": 14.4,
+      "random": 10.7,
+      "event_bias_rms": 5.7,
+      "bias_uv": [
+       4.4,
+       -0.9
+      ],
+      "p95": 30.7
+     },
+     "false_alarms_per_frame": 0.589,
+     "bins": [
+      {
+       "mag": [
+        -9,
+        4
+       ],
+       "targets": 6,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 6,
+        "rms": 1.2,
+        "random": 1.0,
+        "event_bias_rms": 0.7,
+        "bias_uv": [
+         1.0,
+         0.2
+        ],
+        "p95": 2.3
+       }
+      },
+      {
+       "mag": [
+        4,
+        6
+       ],
+       "targets": 30,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 30,
+        "rms": 2.3,
+        "random": 2.0,
+        "event_bias_rms": 1.4,
+        "bias_uv": [
+         -0.6,
+         -0.2
+        ],
+        "p95": 4.5
+       }
+      },
+      {
+       "mag": [
+        7,
+        8
+       ],
+       "targets": 6,
+       "detected_pct": 100.0,
+       "error": {
+        "n": 6,
+        "rms": 29.3,
+        "random": 27.8,
+        "event_bias_rms": 14.7,
+        "bias_uv": [
+         20.7,
+         -2.0
+        ],
+        "p95": 56.9
+       }
+      },
+      {
+       "mag": [
+        8,
+        9
+       ],
+       "targets": 12,
+       "detected_pct": 16.7,
+       "error": null
+      },
+      {
+       "mag": [
+        10,
+        11
+       ],
+       "targets": 12,
+       "detected_pct": 0.0,
+       "error": null
+      },
+      {
+       "mag": [
+        11,
+        99
+       ],
+       "targets": 24,
+       "detected_pct": 0.0,
+       "error": null
+      }
+     ],
+     "detected_pct": 48.9
+    }
+   }
+  }
+ },
+ "objects_still_meeting_3_events_10s_2_observers": {
+  "magnitude limit": [
+   "none",
+   12,
+   11,
+   10,
+   9,
+   8.5,
+   8,
+   7
+  ],
+  "world 1": [
+   65,
+   49,
+   40,
+   33,
+   28,
+   27,
+   23,
+   19
+  ],
+  "world 2": [
+   65,
+   49,
+   44,
+   34,
+   28,
+   27,
+   26,
+   17
+  ],
+  "world 3": [
+   65,
+   51,
+   44,
+   35,
+   29,
+   26,
+   23,
+   21
+  ]
+ },
+ "star_cube_seam": {
+  "false_alarms": 62,
+  "directions": 4,
+  "directions_with_star_on_opposite_edge_of_same_face": 4
+ }
+}

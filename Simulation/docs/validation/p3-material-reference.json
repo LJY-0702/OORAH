@@ -1,0 +1,20 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "smooth": {
+    "mean": 10.548841612831366,
+    "maximum": 255.0,
+    "pixels_above_4": 2881,
+    "pixels_above_half_peak": 557,
+    "target_pixels": 17956
+  },
+  "rough": {
+    "mean": 154.4452736318408,
+    "maximum": 159.0,
+    "pixels_above_4": 17956,
+    "pixels_above_half_peak": 17956,
+    "target_pixels": 17956
+  },
+  "masks_identical": true,
+  "scope": "same geometry, normal, view, Sun and metal baseColor; roughness0 versus1 broadens reflection; LDR not linear radiometry or measured satellite BRDF"
+}

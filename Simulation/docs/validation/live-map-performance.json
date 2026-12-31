@@ -1,0 +1,50 @@
+{
+  "processes": [
+    {
+      "IDProcess": 15004,
+      "PercentProcessorTime": 232,
+      "IOWriteBytesPersec": 0,
+      "WorkingSetPrivate": 8060973056
+    },
+    {
+      "IDProcess": 34536,
+      "PercentProcessorTime": 100,
+      "IOWriteBytesPersec": 6000482,
+      "WorkingSetPrivate": 338366464
+    }
+  ],
+  "captured_utc": "2026-10-14T18:37:19.1497741Z",
+  "progress": {
+    "elapsed_s": 257.3666666666667,
+    "total_s": 432000.0,
+    "percent": 0.05957561728395062,
+    "map_ready": false,
+    "status": "recording_backpressure",
+    "phase": "autonomous Unreal world",
+    "trajectory_percent": null,
+    "capture_inactive_speed_x": 32.124944624181325,
+    "captures": 13858,
+    "consumed_captures": 13807,
+    "gpu_readbacks_pending": 0,
+    "packet_writes_pending": 0,
+    "consumer_backlog": 64,
+    "error": ""
+  },
+  "disk": [
+    {
+      "Name": "0 C:",
+      "PercentDiskTime": 6,
+      "CurrentDiskQueueLength": 1
+    },
+    {
+      "Name": "_Total",
+      "PercentDiskTime": 6,
+      "CurrentDiskQueueLength": 1
+    }
+  ],
+  "gpu": [
+    "name, utilization.gpu [%], utilization.memory [%], memory.used [MiB], memory.total [MiB]",
+    "NVIDIA GeForce RTX 5060 Laptop GPU, 6 %, 1 %, 2784 MiB, 8151 MiB"
+  ],
+  "interpretation": "Consumer backlog at capacity with one-core Python usage and low sampled GPU/disk utilization; consumer CPU work is the leading bottleneck. Exact split of PNG/truth/encoding awaits profiling."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "evidence_kind": "project-validated",
+  "scope": "T01 python layer; synthetic frames, not Unreal",
+  "checks": {
+    "five_frames_before_and_after": true,
+    "padding_s_float_safe": true,
+    "edge_truncation_marked": true,
+    "centroid_pixels_brightness": true,
+    "table_rebuilds_event_list": true,
+    "sha256_commit_dirty_refusal": true,
+    "progress_bar_percent": true,
+    "orbit_usable_filter_two_lit_frames_1px_ok": true,
+    "wired_modules_compile": true
+  }
+}

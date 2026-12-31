@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-trigger-events-20261115T175243",
+  "rendered_run": "outputs\\t04-trigger-5x50",
+  "checks": {
+    "run_config": {
+      "value": "default_ok=True, overrides_ok=True, 4_invalids_rejected=True, schema_additional_props_false=True",
+      "threshold": "default cfg matches spec; load_run_config(None) has sha256=None; default file sha256 matches; overrides work; 4 invalid configs raise ValueError; schema has additionalProperties: false in 3 layers",
+      "passed": true,
+      "detail": "load_run_config defaults match spec; SHA-256 matches; overrides applied correctly; unknown key, non-oracle source, negative pad_frames, and unclear with null thresholds all raised ValueError; schema verifies additionalProperties: false across all 3 layers."
+    },
+    "unclear_filter": {
+      "value": "enabled_false_untouched=True, enabled_true_rejected=2, files_count_preserved=True, meas_hashes_preserved=True",
+      "threshold": "apply_unclear: enabled=False keeps all 3 events untouched; enabled=True with min_pixels=3, min_brightness=0.1 moves events 2 & 3 to _rejected/, keeps event 1, manifest events count=1, unclear_rejected=2, total files unchanged, measurements SHA-256 unchanged",
+      "passed": true,
+      "detail": "unclear_filter disabled leaves all 3 events untouched; enabled moves events 2 & 3 to _rejected/, retains event 1, updates manifest correctly, maintains identical total file count, and preserves measurement hashes."
+    },
+    "rendered_run_manifest": {
+      "value": "status=completed, per_cam_events=2, context_events=2, rejected_events_checked=0",
+      "threshold": "manifest status completed; run_config valid via load_run_config; unclear off -> rejected=0 and no _rejected/; per_camera_events == len(events); context_events == len(context_events) > 0; all directories exist; orbit_usable_filter.rejected_events have first_frame and last_frame",
+      "passed": true,
+      "detail": "T04 run manifest is completed; run_config verified against load_run_config; unclear off verified; per_camera_events and context_events match capture manifest; all 2 context_events directories exist; all 0 rejected_events have first_frame and last_frame."
+    },
+    "context_events_independent": {
+      "value": "calculated_events=2, manifest_events=2, matched_identically=True",
+      "threshold": "independent calculation from measurements table (numpy only) matches capture manifest context_events identically: observer, instance_id, first_visible_frame, last_visible_frame, visible_frames",
+      "passed": true,
+      "detail": "All 2 context events independently recalculated from measurements table match capture manifest context_events identically across observer, instance_id, first_visible_frame, last_visible_frame, and visible_frames."
+    },
+    "compare_rendered_ideal": {
+      "value": "matched=1, unclassified_frames=0, unclassified_events=0",
+      "threshold": "matched_events > 0, unclassified_frames == 0, unclassified_events == 0",
+      "passed": true,
+      "detail": "counts={'per_camera_events': 2, 'orbit_filter_rejected': 0, 'rendered_pair_events': 2, 'ideal_events': 1, 'matched_events': 1, 'ideal_only_events': 0, 'rendered_only_events': 1}, reasons={'earth_shadow': 21}, full_result_saved=C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-trigger-events-20261115T175243\\compare-t04.json"
+    },
+    "t01_explanation": {
+      "value": "per_cam+orbit_rej=401 (==401), ideal_events=30, ideal_events_per_hour=180, reasons_types=3",
+      "threshold": "compare completed without error; per_camera_events + orbit_filter_rejected == 401; ideal_events > 0; reasons is non-empty; unclassified reported only",
+      "passed": true,
+      "detail": "counts={'per_camera_events': 161, 'orbit_filter_rejected': 240, 'rendered_pair_events': 67, 'ideal_events': 30, 'matched_events': 16, 'ideal_only_events': 14, 'rendered_only_events': 51}, reasons={'subpixel': 15864, 'earth_shadow': 836, 'edge_partial': 14}, ideal_events_per_hour=180, unclassified_frames=0 (reported only), full_result_saved=C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-trigger-events-20261115T175243\\compare-t01.json"
+    }
+  }
+}

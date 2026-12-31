@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "GMAT and scheduler throughput only; native renderer omitted; no event dataset",
+  "duration_s": 60,
+  "steps": 1799,
+  "candidate_captures": 7698,
+  "wall_s": 48.47948790000373
+}

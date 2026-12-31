@@ -1,0 +1,72 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "world_frames": 300,
+  "observer_count": 50,
+  "unknown_target_count": 10,
+  "camera_frame_checks": 15000,
+  "independent_unknown_orbits": 10,
+  "independent_unknown_speeds": 10,
+  "fleet_altitude_range_m": [
+    549999.9999999776,
+    550000.000000013
+  ],
+  "fleet_speed_range_m_s": [
+    7585.088535158741,
+    7585.088535158787
+  ],
+  "max_two_body_energy_relative_error": 8.93548024724511e-15,
+  "max_analytic_orbit_position_error_m": 3.6300679338531424e-08,
+  "saved_camera_ids": [
+    "satellite-01"
+  ],
+  "no_video_camera_count": 49,
+  "detected_target_ids": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010
+  ],
+  "clips": [
+    {
+      "observer_id": "satellite-01",
+      "world_frame_range": [
+        17,
+        272
+      ],
+      "first_detection_frame": 23,
+      "video_frames": 256,
+      "visible_target_ids": [
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010
+      ],
+      "detected_target_ids": [
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010
+      ]
+    }
+  ],
+  "scope": "synthetic LEO optical event workflow; truth/mask/brightness trigger, not real Starlink TLEs or calibrated Stargaze hardware; batch event rendering"
+}

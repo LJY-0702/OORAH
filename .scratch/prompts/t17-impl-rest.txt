@@ -1,0 +1,10 @@
+不要執行任何指令。只用讀檔與寫檔工具。不要跑測試自我檢查。
+
+任務:完成票 T17 實作剩下的 4 處(前一個代理已做完其餘部分,不要改其他檔)。規格在 C:\Users\USER\Desktop\BASTION\05_v1執行計畫.md 的「### T17 儲存瘦身」。
+
+1. Simulation\tools\build_tracklets.py:新增模組層級函式 def _save_npz(path, **arrays): np.savez_compressed(path, **arrays)。第 298、382、395 行的三處 np.savez(...) 改成 _save_npz(...),參數不變。
+2. Simulation\contracts\schemas\run-config-1.schema.json:storage 物件(約第 75 行,additionalProperties 為 false)的 properties 加 "png_compress_level": {"type": "integer", "minimum": 0, "maximum": 9};不要加進 required。
+3. Simulation\contracts\run-config-default.json:storage 物件在 "seed": 0 之後加 "png_compress_level": 1(保持 2 格縮排的 JSON 格式)。
+4. Simulation\tools\verify_all.py 的 main():在最後回傳之前,若這次跑的 tier 是 all(讀 main 確認變數名稱),呼叫 from tools.output_hygiene import retire;retire(outputs_dir=<Simulation 根>/outputs, trash_root=<repo 根>/_待刪除, keep=1, apply=True),印出「已把 N 個舊的 verify 輸出移到 _待刪除」;用 try/except Exception 包住,失敗只印警告,不改變回傳碼。先讀 Simulation\tools\output_hygiene.py 確認 retire 的參數與回傳鍵(moved)。
+
+檔案用 UTF-8、LF 換行。輸出格式(繁中,80 字內):每處一行改了什麼。不要貼檔案內容。

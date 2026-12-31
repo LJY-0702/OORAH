@@ -1,0 +1,7 @@
+{
+  "evidence_kind": "project-validated",
+  "passed": true,
+  "scope": "real exclusive Windows file lock, delayed acknowledgement read, bounded permanent lock failure, strict duplicate-key rejection",
+  "lock_wait_s": 0.256715700001223,
+  "permanent_lock_timeout_s": 0.10066850000293925
+}

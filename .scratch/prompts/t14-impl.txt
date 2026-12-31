@@ -1,0 +1,29 @@
+任務：實作 T14（runner 失敗時自動產生 BUG.md）的 Python 與 PowerShell 部分，可改檔。Unreal 的 native@S 故障注入已由呼叫者在 C++ 做好（runtime v8，錯誤訊息 BASTION_FAULT injected native failure at …，寫進 native-world.json 的 error，runner 既有程式會以此訊息丟 RuntimeError）。只能新增或修改下列檔：
+- Simulation/tools/write_bug_report.py（新增）
+- Simulation/adapter/autonomous_world.py（只在 PacketConsumer 提交 capture 的地方加 consumer@N 與 vanish@N 故障注入）
+- Simulation/tools/run_autonomous_world.py
+- Simulation/tools/run_autonomous_worlds.py
+- Simulation/tools/Start-AutonomousWorld.ps1
+不可碰其他檔（不得修改任何 verify_*.py），不得刪除任何檔案，不要寫測試或自我檢查，不要執行任何 shell 指令（會被拒絕），只用讀檔與寫檔工具。不准用特殊物件、改寫比較方式或任何手段繞過驗收檢查；若覺得驗收期望與規格不符，在回覆中列出。
+規格：05_v1執行計畫.md 的 T14 一節；BUG.md 格式見 03_操作與除錯.md 第 4 節。驗收測試：Simulation/tools/verify_bug_report.py（接口 A–C 在檔頭；提示詞原文 .scratch/prompts/t14-verify.txt），請先讀並讓它通過。以下是驗收腳本沒寫到的實作細節：
+
+1. 預設 runtime 改成 Simulation/dist/runtime-autonomous-async-v8/…/BastionSim-Win64-Shipping.exe（run_autonomous_world.py 與 Start-AutonomousWorld.ps1）。
+2. write_bug_report.py 的內容來源：
+   - tag / commit：from adapter.provenance import git_state（另把 run manifest 的 program_version 一併寫上，若有）。
+   - 指令：run 內 command.json（見第 4 點）的完整指令列與 BASTION_FAULT；沒有就寫「未記錄」並列出 launch.json 內容。
+   - 電腦：CPU 名稱與邏輯核心數（platform.processor()、os.cpu_count()；Windows 可用 wmic 以外的方式：讀登錄檔 HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0 的 ProcessorNameString，用 winreg）、GPU（winreg 讀 HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000 的 DriverDesc，失敗就寫未知）、RAM（ctypes GlobalMemoryStatusEx）、run 所在磁碟剩餘空間（shutil.disk_usage）。
+   - 失敗時進度：world/progress.json 的 elapsed_s / total_s 與 wall_s；沒有就用 native/progress.json；都沒有寫 0 / ? 並註明。
+   - 第一個錯誤：依序找 (a) run 內 runner-error.txt（見第 4 點）中第一個 Traceback 區塊的最後一行例外（XxxError: 訊息），(b) native/native-world.json 的 error，(c) native.stderr.log 中第一行含 error/fatal/exception（不分大小寫）的行，(d) runner 的 stderr 檔（<run>.stderr.log、<run>/stderr.log 或 <run>/runner.stderr.log）中第一個 Traceback 的例外行，(e) 都沒有時寫「runner 結束但沒有寫出 manifest.json（程序被終止或直接結束）」。注意是第一個錯誤，不是最後一個。
+   - 最後 30 行日誌：runner stderr（去掉 \r 進度列，只留最後 30 行有內容的行），沒有就用 native.stderr.log；放在 ``` 區塊內，整份 BUG.md 超過 1 MB 時截短日誌。
+   - 相關檔案：manifest.json、world/progress.json、pipeline-observations.jsonl、native-world.json、runner-error.txt 的絕對路徑（存在的才列）。
+   - 已嘗試過的處理：留空。
+   - 能否重現：寫「是（未驗證）」加一個 ``` 區塊，內容是一行 PowerShell：若有 BASTION_FAULT 則以 $env:BASTION_FAULT='<值>'; 開頭，接著原指令，但 --output 換成 <原輸出>-repro-<時間戳>，--duration 換成 min(原時長, ceil(失敗時已模擬秒數) + 10)（至少 10）；--resume 的指令照原樣。
+   - 寫完印出：git switch -c lab/<run-id>、git add lab-reports/<run-id>/BUG.md、git commit -m … && git push -u origin lab/<run-id>（三行，只印不執行）。
+3. 故障注入（環境變數 BASTION_FAULT，只在設定時生效）：consumer@N、vanish@N 在 PacketConsumer 提交 capture 序號 N（從 0 起的 capture_index）時觸發；consumer 丟 RuntimeError('BASTION_FAULT injected consumer failure at capture N')；vanish 先 flush stderr 再 os._exit(3)。
+4. run_autonomous_world.py：
+   - 新增 --bug-report-dir（預設 repo 根目錄 lab-reports/）。
+   - 輸出目錄建立後立刻寫 <run>/command.json：argv（sys.executable 加 sys.argv 的完整清單）、cwd、BASTION_FAULT（環境變數值或 None）、start_utc。
+   - 既有的 except 區塊中：把 traceback.format_exc() 寫入 <run>/runner-error.txt，然後呼叫 write_report(root, out_root=bug_report_dir)（包在 try 中，產生報告失敗不得蓋掉原本的例外），再照舊 raise。
+5. run_autonomous_worlds.py：新增 --duration（有給就傳 --duration 給子世界，取代 --days）、--bug-report-dir（傳給子世界），子世界都加 --allow-dirty 與 --config 透傳（新增 --config 參數，可省略）。子世界非 0 結束且 <bug-report-dir>/<子世界 run-id>/BUG.md 不存在時呼叫 write_report。
+6. Start-AutonomousWorld.ps1：新增 [switch]$Wait 與 [string]$BugReportDir（傳給 runner 的 --bug-report-dir）。-Wait 時 Wait-Process 等 Python 程序結束；之後若 <Output>/manifest.json 不存在或 status 不是 completed，且 <BugReportDir 或預設 lab-reports>/<run-id>/BUG.md 不存在，就用同一個 Python 執行 write_bug_report.py --run <Output> --out-root <該目錄>。runner 的 stderr 照既有方式導到檔案（write_bug_report 要能找到它，見第 2 點 (d)）。
+輸出格式（繁中，200 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

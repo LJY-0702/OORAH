@@ -1,0 +1,36 @@
+GOAL
+Build one self-contained HTML page that prototypes what the audience sees on a projector during a 10-minute student project talk. It is a throwaway prototype (step 05), so the user can click through and say yes or no. All on-screen text is Traditional Chinese (Taiwan). Offline: no network, no CDN, no external fonts. It must open by double-clicking (file://).
+
+FILES YOU MAY CREATE (nothing else may change; no git commands)
+  Simulation/prototypes/stage-demo/build_page.py   reads results, writes stage-demo.html (data embedded as JSON, target < 6 MB)
+  Simulation/prototypes/stage-demo/page_template.html  HTML/CSS/JS template with one data placeholder
+  Simulation/prototypes/stage-demo/stage-demo.html  the generated page
+Python: Simulation/.setup-cache/agent-python/python.exe -X utf8 -B (numpy only).
+
+DATA (real, never invent numbers)
+  Simulation/outputs/proto-od/noise-{0,1,10,50}.json : results of the orbit chain per angle-noise level over the first 2 h (fields: eligible, found, pair_precision, pair_recall, tracklets, groups, objects[] with pos_err_m, vel_err_m_s, sma_err_m, ecc_err, inc_err_deg, raan_err_deg, arg_lat_err_deg, pos_3h_err_m; only FOUND objects are listed, so eligible-found objects count as failures).
+  Simulation/outputs/proto-od/oracle-{0,1,10,50}.json : what the orbits would be if grouping were perfect (objects, fitted, pos_err_m.median/p85/max). Uses truth.
+  Do not open chain-noise-*.json in full unless you need tracklet-to-group links; it is a few MB.
+  Simulation/outputs/proto-ideal-6h/ideal/l1-*.npz (frame, observer, ra_rad, dec_rad, u_px, v_px; 30 fps; image 1024x1024; use only the first 2 h = frames < 216000), events.jsonl next to it.
+  Simulation/outputs/population-five-day-autonomous-v5-20261015/scenario.json + native/trajectory.bin via class TrajectoryReader in Simulation/blocks/trajectory_reader.py (memory-mapped, use sample(times, entities); objects come first, then observers; adapter/trajectory.py cannot be imported here) for positions of observers and targets.
+Choose as the phone satellite the observer whose events (within the 2 h) are most suitable: several events, most of them 3-60 s long. Choose by a rule in code, print the choice and the reason.
+
+TWO LAYOUTS, switchable by a visible toggle at the top right (key L), same data and same timeline:
+  甲「衛星視角」: large simulated camera view of the phone satellite on the left (dark sky; the target is a moving dot drawn from u_px,v_px with its trail and a detection box; label the panel 示意畫面，非渲染影像), small globe bottom right with observers, the phone satellite highlighted, targets and orbit lines. Right column: phone status, laptop status.
+  乙「全球視角」: globe fills the screen, camera view is a small inset, statuses along the bottom.
+The globe is a canvas 3D wireframe/shaded sphere written by hand (no libraries), drag to rotate.
+
+THREE STAGES, stepped with buttons and with the keys Left/Right:
+  1 即時觀測: world clock. When the phone satellite has no event time runs fast (show the factor, e.g. ×600), when an event is on it slows (×1 to ×4, so a whole pass takes at most about 12 s on screen). Play/pause button (Space). A timeline bar with event marks. When an event ends it is queued to the phone: 佇列 → 計算中 → 完成, with a visible queue because events can overlap.
+  2 地面整合: tracklets from all satellites are grouped into objects; animate counters up to the real values.
+  3 成果: big number = share of eligible objects within all thresholds; under it 找到 N / M, 配對率 (two numbers: 配對正確 = pair_precision, 配對沒漏掉 = pair_recall), and a small table with the pass rate of every orbit parameter, and 位置誤差中位數. A selector for the angle-noise level (0, 1, 10, 50 角秒) that changes all numbers to that run's real results; default 10 角秒 (about 0.1 pixel), each option also labelled in pixels (1 pixel = 105 角秒). Thresholds are editable inputs, prefilled with clearly labelled 暫定 values, and the big number is recomputed from the per-object errors. Objects that were not found count as failures. Targets (找到 100%、配對 95%、軌道 85%) are shown beside each number with 達標 / 未達標. Show misses plainly, never hide them. Below the table one plain sentence built from the oracle file: 如果分組完全正確，可算出 X / Y 個，位置誤差中位數 Z — labelled 理論上限（使用真實答案）.
+  A 備援 toggle (key B): pretend the phone dropped out; the status then reads 筆電備援 and the numbers stay as they are.
+
+HONESTY LABELS on the page: a small fixed line 原型：軌道結果是筆電事先算好的真實結果；手機計算時間為示意. Phone processing time is not measured yet: show 示意 beside it. Never show a phone-versus-laptop difference number; show 尚未實測.
+
+DESIGN
+Projector at 1920x1080 and also fine at 1366x768 without scrolling: body text >= 18 px at 1080p, key numbers >= 72 px, high contrast. Calm, technical, one accent colour plus one warning colour; no gradients on text, no glow, no emoji, no decorative cards inside cards. Numbers use tabular figures. Visible focus states; every control reachable by keyboard; respects prefers-reduced-motion. No overlapping text.
+
+CHECKS before you reply: build_page.py runs clean; embedded JSON parses; no http(s) reference in the page; the big number in the page's JS formula, recomputed in Python for the default thresholds and each noise level, printed as a table.
+
+REPLY (short, Traditional Chinese): files, the phone satellite chosen and why, that table, anything not done, number of files read.

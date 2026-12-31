@@ -1,0 +1,41 @@
+任務：新增驗收腳本 Simulation/tools/verify_tracklets_errors.py，可改檔（只新增這一個檔）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T13 要做 tracklet 輸出與 6 種誤差注入接口。規格見 05_v1執行計畫.md 的 T13 一節。參考寫法（輸出資料夾、報告、進度、例外處理）：Simulation/tools/verify_truth_columns.py（它也示範了如何複製 T01 渲染 run 與跑理想層，請照抄那段）。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. from tools.build_tracklets import build
+   build(run_dir, source, errors=None, min_frames=2) -> dict（manifest）
+   - source 是 ideal 或 rendered。ideal：run_dir 是理想層輸出（有 manifest.json、ideal/l1-*.npz、ideal/truth-*.npz）。rendered：run_dir 是含影像的 run（有 scenario.json、capture/measurements/）。
+   - errors 是誤差設定的 dict 或 JSON 檔路徑；None 時輸出到 run_dir/tracklets/，否則輸出到 run_dir/tracklets-noisy/；輸出資料夾必須還不存在，否則丟 FileExistsError。
+   - 輸出檔：
+     tracklets.npz：tracklet_id, observer, start, count（每段一列；start 是該段在串接陣列中的起點）；串接陣列 t, frame, ra, dec, obs_pos_m（形狀 (總點數,3)）；每段的 ra_rate, dec_rate（rad/s，對時間的最小平方直線斜率，ra 先 unwrap）。
+     truth.npz：tracklet_id, instance_id。
+     measurements.npz：分組前的全部觀測列（含假警報）：source_row（int64，來源列編號；ideal 用 measurement_id，rendered 用量測表的列號；假警報為 -1）、observer、frame、t、ra、dec、obs_pos_m、instance_id（假警報為 -1）、is_false_alarm（bool）。
+     manifest.json：source、grouping（oracle）、min_frames、errors（完整設定或 null）、seed、各種計數、commit。
+   - tracklet 規則：同一觀測者、同一 instance_id、連續影格（缺一格就切開），至少 min_frames 點；假警報不進 tracklet。
+B. 誤差設定（errors-1）：{schema: bastion.errors/1, seed: 整數, angle_noise: {enabled, sigma_arcsec}, missed_detection: {enabled, probability}, false_alarm: {enabled, mean_per_frame}, timestamp: {enabled, sigma_s}, observer_position: {enabled, residual_min_m, residual_max_m}, attitude: {enabled, pitch_arcsec, yaw_arcsec, roll_arcsec}}。schema 檔在 Simulation/contracts/schemas/errors-1.schema.json。
+   誤差模型（腳本依此判斷期望值）：
+   - angle_noise：每筆觀測的視線方向在兩個正交切向各加 N(0, sigma) 的小角度。
+   - missed_detection：每筆真實觀測以 probability 被丟掉。
+   - false_alarm：每個（觀測者, 影格）產生 Poisson(mean_per_frame) 個假警報，方向在該相機視場內均勻。
+   - timestamp：t 加 N(0, sigma_s)。
+   - observer_position：每個觀測者一個殘差向量，長度在 [residual_min_m, residual_max_m]（可隨時間漂移但長度始終在這個區間），obs_pos_m = 真值 + 殘差。
+   - attitude：每筆觀測對相機座標的 x（pitch）、y（yaw）、z（roll，視軸）三軸各轉 N(0, σ) 的小角度。期望的視線偏移平方 = σ_pitch² + σ_yaw² + σ_roll²·θ²，θ 是該觀測離視軸的角度（rad）。
+
+資料（真實）：T01 渲染 run 在 Simulation/outputs/t01-tracer-20261106b（不可修改；照 verify_truth_columns.py 的做法複製 scenario.json、native/trajectory.bin、capture/measurements/ 到暫存 run）。對同一份 scenario 與 trajectory.bin 跑理想層 600 秒：from tools.run_ideal_measurements import run；run(scenario, trajectory_bin, out_dir, duration=600)，out_dir 必須不存在（約 16,000 筆觀測）。scenario 的 observers 有 camera（width, height, horizontal_fov_deg）。
+
+判準：
+1. all_off_identical：對理想 run 呼叫 build(…, ideal)（無 errors）與 build(…, ideal, errors=全部 enabled false 的設定)；兩邊 tracklets.npz、truth.npz、measurements.npz 的每個陣列逐位元相同（np.array_equal，形狀與 dtype 也相同）。
+2. rendered_vs_ideal：對暫存渲染 run 呼叫 build(…, rendered)；用 measurements.npz 依（observer 索引、frame、instance_id）和理想 run 的 measurements.npz 配對（渲染那邊的 observer 已經是 scenario 的觀測者索引）；配對數 > 0；每筆的角距離（兩方向向量夾角）≤ 1 個像素對應的角度 = radians(horizontal_fov_deg)/width。回報配對數、中位數、第 95 百分位、最大值（單位 px）。
+3. 各誤差單獨打開（其餘關閉，seed 固定），對理想 run 各跑一次 build（每次都要用新的 run 副本或先把上一次的 tracklets-noisy 改名為 tracklets-noisy-<名稱>，不可刪除）。用 source_row 和無誤差的 measurements.npz 合併後檢查（樣本數都要 ≥ 10,000，否則 FAIL）：
+   a. angle_noise sigma 2 角秒：兩個切向分量各自的標準差在 2 角秒 ±5% 內（切向基底自己用視線方向建立）。
+   b. missed_detection probability 0.1：真實列的漏掉比例與 0.1 的差 ≤ 3·sqrt(0.1·0.9/n)。
+   c. false_alarm mean 0.5：假警報總數除以（觀測者數 × 總影格數）與 0.5 的差 ≤ 3·sqrt(0.5/(觀測者數×總影格數))；觀測者數用 scenario 的 observers 數，總影格數 = 600×fps。
+   d. timestamp sigma 0.001 s：t 差的標準差在 ±5% 內，平均的絕對值 ≤ 3·sigma/sqrt(n)。
+   e. observer_position min 0.085 max 5：每列 |obs_pos 差| 都落在 [0.085, 5]。
+   f. attitude pitch 1 yaw 1 roll 10 角秒：每筆的視線偏移平方的平均，與期望值的平均之比在 1 ± 0.05 內（θ 由腳本用相機姿態算：from blocks.ideal_geometry import Cameras；Rwc, _ = Cameras(scenario[observers]).pose(t, observer)；視軸 = Rwc[..., :, 2]）。
+4. truth_unchanged：所有帶誤差的 build 前後，理想 run 的 ideal/truth-*.npz 與 tracklets/truth.npz 的 SHA-256 不變。
+5. min_frames_and_rates：tracklets.npz 每段 count ≥ 2；對無誤差的理想 tracklets，挑 count ≥ 10 的段，用腳本自己的 numpy.polyfit 算 ra（unwrap 後）與 dec 對 t 的斜率，與 ra_rate、dec_rate 相對差 < 1e-9。
+6. existing_folder：對已經有 tracklets/ 的 run 再呼叫 build（無 errors）丟 FileExistsError。
+
+報告寫到 Simulation/docs/validation/tracklets-errors.json（--report 可改），結構同 verify_truth_columns.py；暫存放 Simulation/outputs/verify-tracklets-errors-<時間戳>/；不刪除任何檔案；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

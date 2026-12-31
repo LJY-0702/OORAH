@@ -1,0 +1,247 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "actual GMAT and native Unreal streaming run; this interval only, not full-month acceptance",
+  "run": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\population-month-20261014-r2",
+  "before": {
+    "wall_sample": 45371.7960289,
+    "progress": {
+      "status": "running",
+      "elapsed_s": 74.96666666666667,
+      "total_s": 2592000.0,
+      "wall_s": 1276.1970295000065,
+      "observer_count": 50,
+      "population": 500,
+      "captures": 2449,
+      "world_steps": 2250,
+      "active_observers": [
+        "satellite-30"
+      ],
+      "monitored_observers": [
+        "satellite-01",
+        "satellite-02",
+        "satellite-03",
+        "satellite-04",
+        "satellite-05",
+        "satellite-06",
+        "satellite-07",
+        "satellite-08",
+        "satellite-09",
+        "satellite-10",
+        "satellite-11",
+        "satellite-12",
+        "satellite-13",
+        "satellite-14",
+        "satellite-15",
+        "satellite-16",
+        "satellite-17",
+        "satellite-18",
+        "satellite-19",
+        "satellite-20",
+        "satellite-21",
+        "satellite-22",
+        "satellite-23",
+        "satellite-24",
+        "satellite-25",
+        "satellite-26",
+        "satellite-27",
+        "satellite-28",
+        "satellite-29",
+        "satellite-30",
+        "satellite-31",
+        "satellite-32",
+        "satellite-33",
+        "satellite-34",
+        "satellite-35",
+        "satellite-36",
+        "satellite-37",
+        "satellite-38",
+        "satellite-39",
+        "satellite-40",
+        "satellite-41",
+        "satellite-42",
+        "satellite-43",
+        "satellite-44",
+        "satellite-45",
+        "satellite-46",
+        "satellite-47",
+        "satellite-48",
+        "satellite-49",
+        "satellite-50"
+      ],
+      "simulation_seconds_per_wall_second": 0.05874223566876457,
+      "recording_complete": false,
+      "scope": "conservative sphere and pixel-centre scheduler; dense equivalence and month coverage require validation"
+    },
+    "events": [
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-13\\event-000001\\manifest.json",
+        "frames": 42,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-15\\event-000001\\manifest.json",
+        "frames": 43,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-21\\event-000001\\manifest.json",
+        "frames": 35,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000001\\manifest.json",
+        "frames": 135,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000002\\manifest.json",
+        "frames": 1197,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000003\\manifest.json",
+        "frames": 206,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000004\\manifest.json",
+        "frames": 480,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-32\\event-000001\\manifest.json",
+        "frames": 32,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-48\\event-000001\\manifest.json",
+        "frames": 52,
+        "boundary_complete": true
+      }
+    ]
+  },
+  "after": {
+    "wall_sample": 45401.8316089,
+    "progress": {
+      "status": "running",
+      "elapsed_s": 76.96666666666667,
+      "total_s": 2592000.0,
+      "wall_s": 1307.3188986000023,
+      "observer_count": 50,
+      "population": 500,
+      "captures": 2509,
+      "world_steps": 2310,
+      "active_observers": [
+        "satellite-30"
+      ],
+      "monitored_observers": [
+        "satellite-01",
+        "satellite-02",
+        "satellite-03",
+        "satellite-04",
+        "satellite-05",
+        "satellite-06",
+        "satellite-07",
+        "satellite-08",
+        "satellite-09",
+        "satellite-10",
+        "satellite-11",
+        "satellite-12",
+        "satellite-13",
+        "satellite-14",
+        "satellite-15",
+        "satellite-16",
+        "satellite-17",
+        "satellite-18",
+        "satellite-19",
+        "satellite-20",
+        "satellite-21",
+        "satellite-22",
+        "satellite-23",
+        "satellite-24",
+        "satellite-25",
+        "satellite-26",
+        "satellite-27",
+        "satellite-28",
+        "satellite-29",
+        "satellite-30",
+        "satellite-31",
+        "satellite-32",
+        "satellite-33",
+        "satellite-34",
+        "satellite-35",
+        "satellite-36",
+        "satellite-37",
+        "satellite-38",
+        "satellite-39",
+        "satellite-40",
+        "satellite-41",
+        "satellite-42",
+        "satellite-43",
+        "satellite-44",
+        "satellite-45",
+        "satellite-46",
+        "satellite-47",
+        "satellite-48",
+        "satellite-49",
+        "satellite-50"
+      ],
+      "simulation_seconds_per_wall_second": 0.05887367401258383,
+      "recording_complete": false,
+      "scope": "conservative sphere and pixel-centre scheduler; dense equivalence and month coverage require validation"
+    },
+    "events": [
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-13\\event-000001\\manifest.json",
+        "frames": 42,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-15\\event-000001\\manifest.json",
+        "frames": 43,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-21\\event-000001\\manifest.json",
+        "frames": 35,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000001\\manifest.json",
+        "frames": 135,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000002\\manifest.json",
+        "frames": 1197,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000003\\manifest.json",
+        "frames": 206,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-30\\event-000004\\manifest.json",
+        "frames": 480,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-32\\event-000001\\manifest.json",
+        "frames": 32,
+        "boundary_complete": true
+      },
+      {
+        "path": "Simulation\\outputs\\population-month-20261014-r2\\capture\\rendered\\fleet\\events\\satellite-48\\event-000001\\manifest.json",
+        "frames": 52,
+        "boundary_complete": true
+      }
+    ]
+  },
+  "wall_seconds": 30.035580000003392,
+  "simulation_seconds": 2.0,
+  "simulation_seconds_per_wall_second": 0.06658769366197603,
+  "native_captures": 60,
+  "full_month_complete": false,
+  "inference_remaining_wall_days_at_sample_rate": 450.52032188388193
+}

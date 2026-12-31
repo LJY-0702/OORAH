@@ -1,0 +1,898 @@
+{
+ "ticket": "V2-04",
+ "method_commit": "590c7c2",
+ "command": "python -B Simulation/tools/score_m1.py --side development|held_out",
+ "held_out_runs": 1,
+ "findings": {
+  "false_alarms": "All but 2 are faint specks at 3 fixed inertial directions per world, on the edges of the six-image star cube (renderer defect). M1 keeps them; M2 has to drop spots that do not move against the stars.",
+  "held_out_misses": "All 12 missed point targets with peak 13 or more are 2.8 to 4.9 px from a catalogue star and were merged with it.",
+  "point_error": "One sample per pixel: a target near 1 px is drawn as whole pixels or not at all, so the image holds no finer position than the mask.",
+  "size_error": "For larger targets the lit centre differs from the body centre by about 0.12 of the length; it changes slowly and does not average out."
+ },
+ "images_sufficient": false,
+ "render_needed": "Linear float (HDR) RGB before tone mapping, bloom and FXAA off, rendered with at least 8x8 samples per pixel and averaged down, then blurred to a star-tracker spot of about 0.7 px sigma; point targets of 0.05 to 3 px with peaks from just above noise to saturation; at least 3 seeds of about 1000 images with 20 or more tracks; some with point targets within 5 deg of the sunlit Earth limb and the Moon in view; star-cube seams fixed.",
+ "development": {
+  "side": "development",
+  "params": {
+   "threshold": 5,
+   "star_core_px": 1.5,
+   "star_length_px": 12,
+   "star_glow_px": 4.5,
+   "gamma": 1.0,
+   "resolved_px": 6,
+   "join_gap": 0.5,
+   "sigma_point_px": 0.41,
+   "sigma_extent": 0.12
+  },
+  "images_total": 3600,
+  "arcsec_per_px_at_centre": 107.95,
+  "centroid": [
+   [
+    "point-like, all",
+    1636,
+    0.427,
+    1.058,
+    1.233,
+    46.1,
+    114.2,
+    133.1,
+    0.4,
+    1.046,
+    1.218,
+    0.98
+   ],
+   [
+    "point, population",
+    411,
+    0.279,
+    0.479,
+    0.523,
+    30.1,
+    51.7,
+    56.5,
+    0.281,
+    0.483,
+    0.553,
+    0.52
+   ],
+   [
+    "resolved, population",
+    35,
+    3.523,
+    15.305,
+    16.397,
+    380.3,
+    1652.1,
+    1770.0,
+    2.484,
+    17.694,
+    21.874,
+    1.09
+   ],
+   [
+    "point, special",
+    1225,
+    0.541,
+    1.104,
+    1.247,
+    58.4,
+    119.2,
+    134.6,
+    0.513,
+    1.104,
+    1.235,
+    1.1
+   ],
+   [
+    "resolved, v1-5x50",
+    34,
+    4.357,
+    5.366,
+    6.007,
+    470.3,
+    579.2,
+    648.4,
+    4.527,
+    6.567,
+    6.893,
+    0.96
+   ],
+   [
+    "diameter 0-1 px",
+    2,
+    0.223,
+    0.311,
+    0.318,
+    24.1,
+    33.6,
+    34.3,
+    0.223,
+    0.311,
+    0.318,
+    0.42
+   ],
+   [
+    "diameter 1-2 px",
+    428,
+    0.28,
+    0.481,
+    0.548,
+    30.2,
+    51.9,
+    59.2,
+    0.281,
+    0.485,
+    0.556,
+    0.53
+   ],
+   [
+    "diameter 2-5 px",
+    1206,
+    0.546,
+    1.107,
+    1.248,
+    58.9,
+    119.5,
+    134.7,
+    0.52,
+    1.106,
+    1.235,
+    1.1
+   ],
+   [
+    "diameter 20-60 px",
+    65,
+    4.318,
+    9.809,
+    10.572,
+    466.1,
+    1058.8,
+    1141.2,
+    4.327,
+    7.836,
+    8.255,
+    1.03
+   ],
+   [
+    "diameter 60-1e+09 px",
+    4,
+    15.373,
+    16.643,
+    16.798,
+    1659.5,
+    1796.5,
+    1813.3,
+    18.331,
+    22.435,
+    22.789,
+    1.02
+   ]
+  ],
+  "detection_brightness": [
+   [
+    "1-6",
+    69,
+    9,
+    13.0
+   ],
+   [
+    "7-12",
+    30,
+    30,
+    100.0
+   ],
+   [
+    "13-24",
+    93,
+    93,
+    100.0
+   ],
+   [
+    "25-49",
+    119,
+    119,
+    100.0
+   ],
+   [
+    "50-99",
+    317,
+    317,
+    100.0
+   ],
+   [
+    "100-199",
+    793,
+    792,
+    99.9
+   ],
+   [
+    "200-765",
+    276,
+    276,
+    100.0
+   ]
+  ],
+  "detection_size": [
+   [
+    "0-1",
+    2,
+    2,
+    100.0
+   ],
+   [
+    "1-2",
+    488,
+    428,
+    87.7
+   ],
+   [
+    "2-5",
+    1207,
+    1206,
+    99.9
+   ],
+   [
+    "5-20",
+    0,
+    0,
+    null
+   ],
+   [
+    "20-60",
+    65,
+    65,
+    100.0
+   ],
+   [
+    "60-1e+09",
+    4,
+    4,
+    100.0
+   ]
+  ],
+  "detection_geometric": [
+   [
+    "0-1",
+    11,
+    2,
+    18.2
+   ],
+   [
+    "1-2",
+    87,
+    19,
+    21.8
+   ],
+   [
+    "2-5",
+    1299,
+    1206,
+    92.8
+   ],
+   [
+    "5-20",
+    0,
+    0,
+    null
+   ],
+   [
+    "20-1e+09",
+    33,
+    33,
+    100.0
+   ]
+  ],
+  "drawn": [
+   [
+    "0-1",
+    11,
+    2,
+    2
+   ],
+   [
+    "1-2",
+    87,
+    19,
+    19
+   ],
+   [
+    "2-5",
+    1299,
+    1207,
+    1207
+   ],
+   [
+    "5-20",
+    0,
+    0,
+    0
+   ],
+   [
+    "20-1e+09",
+    33,
+    33,
+    33
+   ]
+  ],
+  "images": [
+   [
+    "population",
+    2170,
+    8,
+    8,
+    0.0037,
+    0,
+    1,
+    7.1,
+    8.9,
+    74.0
+   ],
+   [
+    "special",
+    1361,
+    37,
+    37,
+    0.0272,
+    0,
+    0,
+    7.7,
+    8.9,
+    78.3
+   ],
+   [
+    "v1-5x50",
+    54,
+    17,
+    17,
+    0.3148,
+    0,
+    0,
+    7.9,
+    10.5,
+    108.8
+   ],
+   [
+    "earth-a",
+    15,
+    0,
+    0,
+    0.0,
+    0,
+    0,
+    34.7,
+    45.3,
+    257.5
+   ]
+  ],
+  "noise": {
+   "point-like, population": {
+    "tracks": 17,
+    "frames": 354,
+    "random_px": 0.187,
+    "track_bias_rms_px": 0.11,
+    "overall_bias_px": [
+     0.019,
+     -0.006
+    ],
+    "lag1_correlation": -0.14
+   },
+   "point-like, special": {
+    "tracks": 2,
+    "frames": 1206,
+    "random_px": 0.38,
+    "track_bias_rms_px": 0.215,
+    "overall_bias_px": [
+     -0.149,
+     0.212
+    ],
+    "lag1_correlation": 0.38
+   },
+   "point-like, all": {
+    "tracks": 19,
+    "frames": 1560,
+    "random_px": 0.347,
+    "track_bias_rms_px": 0.125,
+    "overall_bias_px": [
+     -0.107,
+     0.157
+    ],
+    "lag1_correlation": -0.06
+   },
+   "resolved, population": {
+    "tracks": 2,
+    "frames": 31,
+    "random_px": 0.812,
+    "track_bias_rms_px": 4.864,
+    "overall_bias_px": [
+     -2.35,
+     -0.489
+    ],
+    "lag1_correlation": 0.62
+   },
+   "resolved, v1-5x50": {
+    "tracks": 2,
+    "frames": 34,
+    "random_px": 0.451,
+    "track_bias_rms_px": 3.181,
+    "overall_bias_px": [
+     -2.634,
+     -1.97
+    ],
+    "lag1_correlation": 0.35
+   },
+   "resolved, all": {
+    "tracks": 4,
+    "frames": 65,
+    "random_px": 0.648,
+    "track_bias_rms_px": 4.11,
+    "overall_bias_px": [
+     -2.49,
+     -1.219
+    ],
+    "lag1_correlation": 0.48
+   }
+  }
+ },
+ "held_out": {
+  "side": "held_out",
+  "params": {
+   "threshold": 5,
+   "star_core_px": 1.5,
+   "star_length_px": 12,
+   "star_glow_px": 4.5,
+   "gamma": 1.0,
+   "resolved_px": 6,
+   "join_gap": 0.5,
+   "sigma_point_px": 0.41,
+   "sigma_extent": 0.12
+  },
+  "images_total": 2522,
+  "arcsec_per_px_at_centre": 107.95,
+  "centroid": [
+   [
+    "point-like, all",
+    995,
+    0.583,
+    1.23,
+    1.532,
+    62.9,
+    132.8,
+    165.4,
+    0.536,
+    1.214,
+    1.501,
+    1.24
+   ],
+   [
+    "point, population",
+    120,
+    0.295,
+    0.437,
+    0.639,
+    31.8,
+    47.2,
+    69.0,
+    0.287,
+    0.433,
+    0.603,
+    0.54
+   ],
+   [
+    "resolved, population",
+    482,
+    3.996,
+    25.338,
+    30.172,
+    431.4,
+    2735.1,
+    3257.0,
+    3.375,
+    27.432,
+    31.567,
+    0.98
+   ],
+   [
+    "point, special",
+    870,
+    0.635,
+    1.254,
+    1.533,
+    68.5,
+    135.4,
+    165.5,
+    0.615,
+    1.245,
+    1.536,
+    1.31
+   ],
+   [
+    "point, v1-acceptance",
+    2,
+    0.417,
+    0.642,
+    0.662,
+    45.0,
+    69.3,
+    71.5,
+    0.417,
+    0.642,
+    0.662,
+    0.84
+   ],
+   [
+    "resolved, v1-acceptance",
+    12,
+    3.101,
+    3.904,
+    4.066,
+    334.7,
+    421.4,
+    438.9,
+    3.331,
+    4.12,
+    4.26,
+    0.88
+   ],
+   [
+    "point, bennu",
+    3,
+    0.127,
+    0.128,
+    0.128,
+    13.7,
+    13.8,
+    13.8,
+    0.128,
+    0.153,
+    0.158,
+    0.21
+   ],
+   [
+    "diameter 0-1 px",
+    8,
+    0.116,
+    0.174,
+    0.194,
+    12.5,
+    18.8,
+    20.9,
+    0.125,
+    0.225,
+    0.251,
+    0.21
+   ],
+   [
+    "diameter 1-2 px",
+    106,
+    0.295,
+    0.431,
+    0.48,
+    31.8,
+    46.5,
+    51.8,
+    0.288,
+    0.432,
+    0.479,
+    0.53
+   ],
+   [
+    "diameter 2-5 px",
+    881,
+    0.633,
+    1.249,
+    1.533,
+    68.3,
+    134.8,
+    165.5,
+    0.612,
+    1.241,
+    1.536,
+    1.3
+   ],
+   [
+    "diameter 20-60 px",
+    300,
+    2.193,
+    5.669,
+    6.133,
+    236.7,
+    611.9,
+    662.0,
+    2.71,
+    5.227,
+    5.635,
+    1.04
+   ],
+   [
+    "diameter 60-1e+09 px",
+    194,
+    15.428,
+    28.739,
+    30.93,
+    1665.4,
+    3102.3,
+    3338.8,
+    16.754,
+    30.358,
+    32.038,
+    0.87
+   ]
+  ],
+  "detection_brightness": [
+   [
+    "1-6",
+    23,
+    4,
+    17.4
+   ],
+   [
+    "7-12",
+    6,
+    6,
+    100.0
+   ],
+   [
+    "13-24",
+    25,
+    25,
+    100.0
+   ],
+   [
+    "25-49",
+    38,
+    38,
+    100.0
+   ],
+   [
+    "50-99",
+    183,
+    181,
+    98.9
+   ],
+   [
+    "100-199",
+    475,
+    469,
+    98.7
+   ],
+   [
+    "200-765",
+    276,
+    272,
+    98.6
+   ]
+  ],
+  "detection_size": [
+   [
+    "0-1",
+    12,
+    8,
+    66.7
+   ],
+   [
+    "1-2",
+    122,
+    106,
+    86.9
+   ],
+   [
+    "2-5",
+    892,
+    881,
+    98.8
+   ],
+   [
+    "5-20",
+    0,
+    0,
+    null
+   ],
+   [
+    "20-60",
+    300,
+    300,
+    100.0
+   ],
+   [
+    "60-1e+09",
+    194,
+    194,
+    100.0
+   ]
+  ],
+  "detection_geometric": [
+   [
+    "0-1",
+    32,
+    5,
+    15.6
+   ],
+   [
+    "1-2",
+    2,
+    0,
+    0.0
+   ],
+   [
+    "2-5",
+    1127,
+    879,
+    78.0
+   ],
+   [
+    "5-20",
+    0,
+    0,
+    null
+   ],
+   [
+    "20-1e+09",
+    395,
+    395,
+    100.0
+   ]
+  ],
+  "drawn": [
+   [
+    "0-1",
+    32,
+    6,
+    6
+   ],
+   [
+    "1-2",
+    2,
+    0,
+    0
+   ],
+   [
+    "2-5",
+    1127,
+    890,
+    890
+   ],
+   [
+    "5-20",
+    0,
+    0,
+    0
+   ],
+   [
+    "20-1e+09",
+    395,
+    395,
+    395
+   ]
+  ],
+  "images": [
+   [
+    "population",
+    1283,
+    55,
+    55,
+    0.0429,
+    3,
+    37,
+    7.5,
+    10.7,
+    91.7
+   ],
+   [
+    "special",
+    1157,
+    1304,
+    1302,
+    1.1271,
+    0,
+    0,
+    9.5,
+    10.7,
+    121.0
+   ],
+   [
+    "v1-acceptance",
+    34,
+    9,
+    9,
+    0.2647,
+    0,
+    0,
+    9.2,
+    10.3,
+    114.4
+   ],
+   [
+    "bennu",
+    33,
+    0,
+    0,
+    0.0,
+    0,
+    0,
+    7.5,
+    8.4,
+    71.9
+   ],
+   [
+    "earth-b",
+    15,
+    0,
+    0,
+    0.0,
+    0,
+    0,
+    68.2,
+    94.8,
+    8.3
+   ]
+  ],
+  "noise": {
+   "point-like, population": {
+    "tracks": 6,
+    "frames": 87,
+    "random_px": 0.191,
+    "track_bias_rms_px": 0.136,
+    "overall_bias_px": [
+     0.017,
+     0.018
+    ],
+    "lag1_correlation": 0.02
+   },
+   "point-like, special": {
+    "tracks": 2,
+    "frames": 867,
+    "random_px": 0.427,
+    "track_bias_rms_px": 0.308,
+    "overall_bias_px": [
+     -0.351,
+     0.089
+    ],
+    "lag1_correlation": -0.04
+   },
+   "point-like, all": {
+    "tracks": 8,
+    "frames": 954,
+    "random_px": 0.412,
+    "track_bias_rms_px": 0.194,
+    "overall_bias_px": [
+     -0.304,
+     0.079
+    ],
+    "lag1_correlation": -0.0
+   },
+   "resolved, population": {
+    "tracks": 14,
+    "frames": 468,
+    "random_px": 2.061,
+    "track_bias_rms_px": 5.674,
+    "overall_bias_px": [
+     3.548,
+     -2.823
+    ],
+    "lag1_correlation": 0.74
+   },
+   "resolved, v1-acceptance": {
+    "tracks": 1,
+    "frames": 12,
+    "random_px": 0.381,
+    "track_bias_rms_px": 2.22,
+    "overall_bias_px": [
+     0.558,
+     -3.089
+    ],
+    "lag1_correlation": 0.69
+   },
+   "resolved, all": {
+    "tracks": 15,
+    "frames": 480,
+    "random_px": 2.037,
+    "track_bias_rms_px": 5.511,
+    "overall_bias_px": [
+     3.475,
+     -2.83
+    ],
+    "lag1_correlation": 0.74
+   }
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-consumer-storage-20261115T182905",
+  "rendered_run": "outputs\\t05-consumer-5x50",
+  "checks": {
+    "run_config_storage": {
+      "value": "defaults_ok=True, default_file_ok=True, old_config_autofill_ok=True, 4_invalids_rejected=True",
+      "threshold": "load_run_config(None) has storage & consumer defaults; contracts/run-config-default.json matches; old configs missing storage/consumer get defaults; 4 invalid settings raise ValueError",
+      "passed": true,
+      "detail": "load_run_config(None) and default file match storage and consumer defaults; old config without storage/consumer correctly autofills defaults; storage.mode other, full_event_fraction 1.5, workers -1, max_in_flight 0 all raised ValueError."
+    },
+    "multi_equals_single": {
+      "value": "m1_pps(w0=15.1, w4=32.6), full_pps(w0=14.2, w4=29.4), identical=True",
+      "threshold": "workers 0 vs workers 4 match identically: manifest events (cleaned), measurement table columns, event files and SHA-256 (preview.mp4 hash excluded in m1, existence verified in full); report packets_per_s",
+      "passed": true,
+      "detail": "m1_subset: 4 events, all columns array_equal, all event files identical SHA-256. full: 4 events, all columns array_equal, preview.mp4 verified present, all other files identical. Throughput m1_subset: w0=15.1 pkt/s, w4=32.6 pkt/s; Throughput full: w0=14.2 pkt/s, w4=29.4 pkt/s."
+    },
+    "storage_modes": {
+      "value": "events=4 (full=3, m1=1), verified_frames=20, meas_columns_equal=True",
+      "threshold": "each event has storage in (m1_subset, full); full count matches rule C (and >= min(3, total)); m1_subset has only C files, full has all files; >= 20 random frames labels.jsonl match instance PNG; instance_id matches scenario; m1 vs full measurement tables identical across all columns",
+      "passed": true,
+      "detail": "Storage modes verified across 4 events (full=3, expected=3); m1_subset only contains rgb/, instance/, labels.jsonl, manifest.json; full contains all files including preview.mp4 and labels.jsonl; 20 frames independently verified from PNG masks against labels.jsonl (<1e-9 px); m1 and full measurement tables are identically complete across all columns."
+    },
+    "centroid_accuracy": {
+      "value": "combined_point_rows=16, p99=0.7612px (<1.0px)",
+      "threshold": "point targets (pixels <= 4) across both runs: total rows > 0 and 99th percentile < 1.0 px; extended targets (pixels > 4) reported in buckets: 5-20, 21-200, 201-2000, >2000 (T15, non-failing)",
+      "passed": true,
+      "detail": "Point target stats: combined_rows=16, combined_p99=0.7612px. T05 point: {'count': 0, 'median': None, 'p95': None, 'p99': None, 'max': None}; T01 point: {'count': 16, 'median': 0.29202329541530897, 'p95': 0.694572484681871, 'p99': 0.7611800338127902, 'max': 0.77783192109552}. Extended target bucket summaries (T15): T05={'5-20': {'count': 0, 'median': None, 'p95': None, 'max': None}, '21-200': {'count': 0, 'median': None, 'p95': None, 'max': None}, '201-2000': {'count': 13, 'median': 5.963434631484605, 'p95': 6.8411251954756676, 'max': 6.955441847997403, 'reason': 'extended target: mask centroid vs reference point (T15)'}, '>2000': {'count': 0, 'median': None, 'p95': None, 'max': None}}; T01={'5-20': {'count': 0, 'median': None, 'p95': None, 'max': None}, '21-200': {'count': 193, 'median': 2.9003318206274638, 'p95': 5.196170774075756, 'max': 5.50111320598621, 'reason': 'extended target: mask centroid vs reference point (T15)'}, '201-2000': {'count': 103, 'median': 4.311431300447778, 'p95': 15.40831298582153, 'max': 17.890816220252283, 'reason': 'extended target: mask centroid vs reference point (T15)'}, '>2000': {'count': 107, 'median': 22.976744549324565, 'p95': 31.460766443213572, 'max': 32.51670020845154, 'reason': 'extended target: mask centroid vs reference point (T15)'}}."
+    },
+    "storage_projection": {
+      "value": "projected_gb_5x50=39.07GB (<400GB), projected_gb_50x500=101.82GB (reported)",
+      "threshold": "5x50 projected_gb < 400 GB; 50x500 projected_gb reported only",
+      "passed": true,
+      "detail": "5x50: 39.07 GB (saved to C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-consumer-storage-20261115T182905\\projection-5x50.json); 50x500: 101.82 GB (saved to C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-consumer-storage-20261115T182905\\projection-50x500.json); assumptions: ['bytes_per_m1_frame measured from the M1-kept files (rgb/, instance/, labels.jsonl, manifest.json) of every event in run_dir', 'ideal_event_frames sums (window_end_frame - window_start_frame + 1) for each (observer, target) pair independently, which is conservative compared to one folder per camera', 'f = max(full_event_fraction, min_full_events / ideal_events) ensures at least min_full_events are counted as full', 'measurement rows estimated from ideal visible_rows (or ideal_event_frames if absent)']."
+    },
+    "no_backpressure_errors": {
+      "value": "t05_workers=6, t05_backpressure=0, t05_pps=23.921811878558024, base_pps=6.62 (推算)",
+      "threshold": "manifest completed; run_config has storage & consumer; consumer.workers >= 1; native stdout/stderr logs contain no 'Cannot enqueue'; report backpressure_ticks, captures, throughput",
+      "passed": true,
+      "detail": "T05: captures=97, backpressure_ticks=0, packets_per_s=23.921811878558024, workers=6; Baseline: captures=97, backpressure_ticks=0, packets_per_s=6.62 (推算); Neither native stdout nor native stderr contains 'Cannot enqueue'."
+    },
+    "bench_throughput": {
+      "value": "packets=300, w0=15.1pps, w4=32.6pps (2.16x), default=51.1pps (3.39x)",
+      "threshold": "all 3 replay runs completed with equal packet count; throughput and speedup reported",
+      "passed": true,
+      "detail": "Packets=300 identical across all 3 runs. Throughputs: workers=0: 15.08 pkt/s; workers=4: 32.63 pkt/s; workers=default (None): 51.13 pkt/s. Speedups over workers=0: workers=4 speedup = 2.16x; default workers speedup = 3.39x."
+    }
+  }
+}

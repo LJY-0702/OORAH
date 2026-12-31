@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "evidence_kind": "project-validated",
+  "run": "outputs/t01-tracer-20261106b (not in git)",
+  "scope": "1 world (population-campaign-active/world-01.json), 50 observers, 500 objects, 600 simulated s, 30 FPS, 1024x1024, oracle trigger, engineering PC",
+  "program_commit": "27d0a4965a00543e7a6546993578e9d13b965fff",
+  "program_tag": "run-20261106-tracer",
+  "input_sha256": {
+    "scenario": "43d75fd773e6c290ab3d05fb52aa29804307cb5610813fe6527771b78d987548",
+    "trajectory.bin": "945b822fefc6f5191bf0b20db03f00783935a4ebe861620f820d6bbd0d9183bd"
+  },
+  "events": 401,
+  "events_boundary_complete": 401,
+  "padding_frames_before_and_after_exact": true,
+  "artifact_validation_passed": true,
+  "measurement_table_rows": 1624,
+  "measurement_table_rebuilds_same_event_starts": true,
+  "total_wall_s": 2393.9,
+  "simulation_seconds_per_wall_second": 0.2506,
+  "size": {"rendered_events": "5.7 GB", "measurements": "216 KB", "native": "108 MB"},
+  "not_established": ["bottleneck by resource (T02)", "event count agreement with ideal layer (401 here vs 175/h ideal-layer figure, unexplained)", "centroid error vs ideal layer (<1 px)"]
+}

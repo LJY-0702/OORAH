@@ -1,0 +1,97 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "measurements": {
+    "reference": {
+      "mean_linear": 0.8017578125,
+      "maximum_linear": 0.8017578125,
+      "mean_display_code": 219.62109375,
+      "repeated_roi_max_delta": 0.0
+    },
+    "double": {
+      "mean_linear": 1.603515625,
+      "maximum_linear": 1.603515625,
+      "mean_display_code": 237.328125,
+      "repeated_roi_max_delta": 0.0
+    },
+    "oblique": {
+      "mean_linear": 0.4014892578125,
+      "maximum_linear": 0.40234375,
+      "mean_display_code": 192.87369791666666,
+      "repeated_roi_max_delta": 0.0
+    },
+    "exposure": {
+      "mean_linear": 0.8017578125,
+      "maximum_linear": 0.8017578125,
+      "mean_display_code": 255.0,
+      "repeated_roi_max_delta": 0.0
+    },
+    "dark": {
+      "mean_linear": 0.0,
+      "maximum_linear": 0.0,
+      "mean_display_code": 0.11328125,
+      "repeated_roi_max_delta": 0.0
+    },
+    "high": {
+      "mean_linear": 16.03125,
+      "maximum_linear": 16.03125,
+      "mean_display_code": 255.0,
+      "repeated_roi_max_delta": 0.0
+    }
+  },
+  "ratios": {
+    "reference": 1.0,
+    "double": 2.0,
+    "oblique": 0.5007612667478685,
+    "exposure": 1.0,
+    "dark": 0.0,
+    "high": 19.995127892813642
+  },
+  "expected": {
+    "double": 2,
+    "oblique": 0.5000000000000001,
+    "exposure": 1,
+    "dark": 0,
+    "high": 20
+  },
+  "orientation": [
+    {
+      "xy": [
+        128,
+        100
+      ],
+      "hdr_rgb": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "display_rgb": [
+        255,
+        10,
+        0
+      ]
+    },
+    {
+      "xy": [
+        128,
+        156
+      ],
+      "hdr_rgb": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "display_rgb": [
+        32,
+        67,
+        241
+      ]
+    }
+  ],
+  "tolerance": "2% of max(expected ratio,1); fixed center ROI, all masks identical",
+  "scope": "relative engine SceneColor response; no absolute spectral radiance, camera calibration or measured satellite BRDF",
+  "runtime": {
+    "path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\dist\\runtime-p3-linear-hdr\\Windows\\BastionSim\\Binaries\\Win64\\BastionSim-Win64-Shipping.exe",
+    "sha256": "f68817c8c1433b11391083fadd0bf6ae3fc67033806e0129a654d8a716a6abd2"
+  }
+}

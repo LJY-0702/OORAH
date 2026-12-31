@@ -1,0 +1,29 @@
+任務：實作 T06（自主世界續跑）的 Python 部分，可改檔。Unreal C++ 已由呼叫者改好：native/world.json 可給 start_frame（世界從這個影格開始）與 capture_index_base（capture 序號與 spool 封包檔名從這個數字開始，native-world.json 的 captures 也從它累加）。只能新增或修改下列檔：
+- Simulation/tools/run_config.py、Simulation/contracts/schemas/run-config-1.schema.json、Simulation/contracts/run-config-default.json（consumer 段加 checkpoint_interval_s，預設 60，> 0）
+- Simulation/tools/resume_world.py（新增）
+- Simulation/adapter/autonomous_world.py（只改 PacketConsumer）
+- Simulation/replay/event_recorder.py（只加還原用的參數，不改既有行為）
+- Simulation/adapter/measurements.py（只在 MeasurementWriter 加還原用的參數，不改既有行為）
+- Simulation/tools/run_autonomous_world.py
+- Simulation/tools/Start-AutonomousWorld.ps1
+不可碰其他檔，不要寫測試或自我檢查，不要執行任何 shell 指令（會被拒絕），只用讀檔與寫檔工具。新程式不得刪除檔案：要移走的一律 os.replace／shutil.move 到 <run>/_superseded/<續跑次數>/ 底下（既有的 spool／scratch 清理行為保留）。
+規格：05_v1執行計畫.md 的 T06 一節。驗收測試：Simulation/tools/verify_resume.py（接口 A–D 在檔頭；提示詞原文 .scratch/prompts/t06-verify.txt），請先讀並讓它通過，也不能讓 verify_consumer_storage.py、verify_trigger_events.py、verify_event_boundaries.py 壞掉。以下是驗收腳本沒寫到的實作細節：
+
+1. 預設 runtime 改成 Simulation/dist/runtime-autonomous-async-v6/Windows/BastionSim/Binaries/Win64/BastionSim-Win64-Shipping.exe（run_autonomous_world.py 與 Start-AutonomousWorld.ps1 都改）。
+2. resume_world.py 提供：
+   - acquire_lock(run_dir)：run.lock 存在且其中 pid 仍活著 → RuntimeError（訊息含 lock 與 pid）；pid 判斷在 Windows 用 ctypes：OpenProcess(0x1000, False, pid) 再 GetExitCodeProcess，碼 259（STILL_ACTIVE）為活著；不可用 os.kill（Windows 上會結束程序）。否則寫入 {pid: os.getpid(), start_utc}。release_lock(run_dir)：os.replace(run.lock, run.lock.released)。
+   - record_inputs(run_dir, duration, runtime, capture_capacity, spool_capacity, version)：寫 resume-inputs.json：scenario.json、native/trajectory.bin、run-config.json（run 內的副本）的 SHA-256、commit、duration、runtime、兩個 capacity。
+   - plan_resume(run_dir, current_commit=None)：照接口 D。比對 resume-inputs.json 的三個 SHA-256 與 commit（current_commit 為 None 時用 adapter.provenance.git_state 取 commit）。讀 capture/checkpoint.json（沒有就 restart_frame 0、全部丟掉）。H = ceil(0.5·fps) + 2。restart = last_committed_world_frame + 1；對 open_events 取 restart = min(restart, window_start_frame)；然後反覆：凡 closed_events 中 window_end_frame ≥ restart 的事件，restart = min(restart, 它的 window_start_frame)，直到不再變。discard_events = 這些 closed 加上全部 open；keep_events = 其餘 closed。warmup_start_frame = max(0, restart − H)。capture_index_base = committed_captures。另回傳 keep_chunks（所有列 frame < restart 的分塊編號）、split_chunks（含 frame ≥ restart 列的已寫分塊）、resume_number（resume-state.json 的 resume_count + 1）。只讀。
+   - apply_resume(run_dir, plan)：建立 _superseded/<resume_number>/，依序搬走：split_chunks 與編號大於 checkpoint measurement_chunks 的分塊（原檔搬走；split 的分塊把 frame < restart 的列另寫成同編號的新分塊，欄位與 dtype 照舊）；capture/rendered/fleet/events/ 下所有不在 keep_events 的事件資料夾（含 checkpoint 之後才開的）；capture/scratch/、native/spool/ 整個資料夾（搬走後重建空資料夾）；native/progress.json、native-world.json、consumer-progress.json；world/worldstate.jsonl 搬走後只寫回 frame_index < restart 的行。修改 native/world.json：start_frame = warmup_start_frame、capture_index_base。consumer-progress.json 重寫為 consumed_captures = capture_index_base。
+3. PacketConsumer：
+   - 新參數 restore=None（dict：checkpoint 內容與 plan）與 checkpoint_interval_s；新方法 checkpoint()：先 self.measurements.flush()（讓分塊邊界對齊），再原子寫 capture/checkpoint.json：committed_captures、last_committed_world_frame、closed_events（每個 recorder 的 completed 加 observer_id，另加 window_start_frame = frames[0] 的 world_frame_index、window_end_frame = frames[-1] 的）、open_events（每個 recorder 的 active：observer_id、folder、window_start_frame = 寫入的第一幀、first_visible_frame）、measurement_chunks、measurement_observers（writer 的 observers 順序）、map_next、events_started、written_utc。
+   - restore 時：committed = last_index + 1 = capture_index_base；skip_before_frame = restart_frame（world frame < restart 的封包只檢查序號、從 spool 移除，不建 scratch、不 push、不寫量測表）；每個觀測者的 EventRecorder 以 completed = keep_events 中該觀測者的事件還原（事件編號接續）；MeasurementWriter 以 observers 順序與分塊數還原；map_next 設為 ≥ restart 的第一個 60 秒取樣影格，worldstate.jsonl 用附加模式開啟；events_started = len(keep_events)。
+4. EventRecorder 加參數 completed=None（還原用的已完成事件清單）；MeasurementWriter 加參數 observers=None、chunks=0。預設值時行為完全不變。
+5. run_autonomous_world.py：
+   - 一開始（建目錄之後、任何其他動作之前）acquire_lock；finally 時 release_lock。--output 已存在且有 run.lock 活著時要以 lock 錯誤結束（先檢查 lock 再檢查目錄是否存在）。
+   - 沒給 --config 時也把生效設定寫成 run 內的 run-config.json（這樣續跑永遠有副本）；首次執行在軌跡準備好後 record_inputs。
+   - 主迴圈每 checkpoint_interval_s 秒牆鐘呼叫 consumer.checkpoint()。
+   - --resume R：讀 R 的 resume-inputs.json、scenario.json、run-config.json（不讀 CLI 的 --scenario、--duration、--config）；acquire_lock(R)；plan = plan_resume(R)；apply_resume(R, plan)；以 restore 建 PacketConsumer；跳過軌跡建立與 prepare，直接啟動 Unreal（同既有參數）；主迴圈與結束流程同首次執行（結束條件 committed == native captures）。
+   - resume-state.json 記 resume_count 與 segments；首次執行完成時 segments = [{start_frame: 0, end_frame: 最後影格}]、resume_count 0；續跑時前一段的 end_frame 改成 restart − 1，加一段 {start_frame: restart, end_frame: 最後影格}。summary 加 resume_count、segments、resume_plans（每次續跑的 plan 摘要）。
+6. Start-AutonomousWorld.ps1：加 [string]$Resume=''；給了就以 --resume "<路徑>" 與 --runtime 啟動 runner（不帶 --launched、--scenario），其餘照舊。
+輸出格式（繁中，200 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

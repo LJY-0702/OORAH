@@ -1,0 +1,31 @@
+任務：新增驗收腳本 Simulation/tools/verify_bug_report.py，可改檔（只新增這一個檔）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T14 讓 runner 失敗時自動產生 BUG.md。規格見 05_v1執行計畫.md 的 T14 一節；BUG.md 格式見 03_操作與除錯.md 第 4 節。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report、啟動與結束子程序）：Simulation/tools/verify_resume.py。Python 3.13，只用標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. from tools.write_bug_report import write_report
+   write_report(run_dir, out_root=None) -> Path（寫出的 BUG.md 路徑）。out_root 為 None 時用 repo 根目錄的 lab-reports/；BUG.md 寫在 <out_root>/<run-id>/BUG.md，run-id = run 資料夾名稱。CLI：python Simulation/tools/write_bug_report.py --run <dir> [--out-root <dir>]。
+   BUG.md 的欄位（每個是一行 `- <欄位名>：<內容>`，內容可接著多行縮排或程式碼區塊）依序為：tag / commit、指令、電腦、失敗時進度、第一個錯誤、最後 30 行日誌、相關檔案、已嘗試過的處理、能否重現。「已嘗試過的處理」留空，其他都非空。整個 BUG.md < 1 MB。寫完後在 stdout 印出推到 lab/<run-id> 分支的三行 git 指令（含 lab/<run-id> 字樣），不自動執行。
+B. 故障注入（只在環境變數 BASTION_FAULT 設定時生效）：
+   - consumer@N：consumer 提交第 N 個 capture 時丟 RuntimeError，訊息含 BASTION_FAULT injected consumer failure。
+   - native@S：Unreal 世界時間 ≥ S 秒時失敗，錯誤訊息含 BASTION_FAULT injected native failure（native-world.json 的 error，runner 的例外也帶這段訊息）。
+   - vanish@N：consumer 提交第 N 個 capture 時 Python 直接結束（os._exit(3)），不寫 manifest。
+C. 自動觸發：
+   - run_autonomous_world.py 例外時自動呼叫 write_report；新增 --bug-report-dir（預設 repo 的 lab-reports/）。
+   - run_autonomous_worlds.py（多世界，新增 --duration 與 --bug-report-dir，傳給子世界）在子世界非 0 結束且沒有 BUG.md 時呼叫 write_report。
+   - Start-AutonomousWorld.ps1 新增 -Wait 與 -BugReportDir：-Wait 時等 Python 程序結束，若 <output>/manifest.json 不存在或 status 不是 completed 且還沒有 BUG.md，就執行 write_bug_report.py。
+   - BUG.md「能否重現」欄含一行可直接執行的重現指令（含 BASTION_FAULT 的設定方式、新的輸出目錄、縮短到剛好超過失敗點的時長）。腳本取得方式：BUG.md 中「能否重現」欄內第一個以 ``` 包住的程式碼區塊，內容是一行 PowerShell 指令。
+
+資料（真實）：
+- 情境：--scenario 預設 Simulation/outputs/t01-tracer-20261106b/scenario.json（50×500，開頭幾秒就有 capture）。時長 --duration 預設 30。
+- runner：python Simulation/tools/run_autonomous_world.py --scenario <s> --output <新目錄> --duration <秒> --config Simulation/contracts/run-config-default.json --allow-dirty --bug-report-dir <暫存>/lab-reports。子程序的環境變數用 os.environ 複製再加 BASTION_FAULT。
+
+判準：
+1. consumer_fault：BASTION_FAULT=consumer@20 跑一次；runner 非 0 結束；manifest status failed；<暫存>/lab-reports/<run-id>/BUG.md 存在；九個欄位都在且除了「已嘗試過的處理」都非空；「第一個錯誤」含 BASTION_FAULT injected consumer failure；檔案 < 1 MB。
+2. native_fault：BASTION_FAULT=native@10 同上，「第一個錯誤」含 BASTION_FAULT injected native failure。
+3. vanish_ps_wait：用 powershell -NoProfile -ExecutionPolicy Bypass -File Simulation/tools/Start-AutonomousWorld.ps1 -Scenario <s> -Output <新目錄> -DurationSeconds 30 -Wait -BugReportDir <暫存>/lab-reports，環境 BASTION_FAULT=vanish@20；結束後沒有 completed 的 manifest，且 BUG.md 存在、九個欄位齊全、「第一個錯誤」非空。
+4. multi_world：python Simulation/tools/run_autonomous_worlds.py --scenario <s> --scenario <s> --output <新目錄> --duration 30 --parallel-worlds 1 --bug-report-dir <暫存>/lab-reports，環境 BASTION_FAULT=consumer@20；兩個子世界都有 BUG.md 且「第一個錯誤」含注入訊息。
+5. reproduce：從判準 1 與 2 的 BUG.md 取出重現指令（若指令中的輸出目錄已存在就換成新的暫存目錄名稱，只改這個參數），用 powershell -NoProfile -Command 執行；必須非 0 結束，且新 run 的 manifest error.message 含同一段注入訊息。
+6. no_fault_no_report：不設 BASTION_FAULT 跑 10 秒；runner 0 結束、status completed、<暫存>/lab-reports 下沒有這個 run 的 BUG.md。
+
+報告寫到 Simulation/docs/validation/bug-report.json（--report 可改），結構同 verify_resume.py；暫存放 Simulation/outputs/verify-bug-report-<時間戳>/；任何情況都不刪除檔案；結束前確保自己啟動的程序都已結束；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

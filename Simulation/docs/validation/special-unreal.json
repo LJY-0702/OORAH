@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-special-unreal-20261115T203648",
+  "rendered_run": "outputs\\t08-special-unreal2",
+  "checks": {
+    "scaling": {
+      "value": "targets=12, scaled_targets=12, max_rel_diff < 1e-9",
+      "threshold": "scene.json scale_xyz == [k, k, k] and world.json motion scale == k, radius_m == hypot(dims)/2*k + hypot(trans)*k (rel_diff < 1e-9); >= 1 target has size_m",
+      "passed": true,
+      "detail": "All 12 targets match A: scene.json scale_xyz and world.json motion scale and radius_m verified within relative difference < 1e-9. 12 targets have size_m."
+    },
+    "ideal_acceleration_bound": {
+      "value": "acc_bound_matches=True, source=trajectory_manifest, brute_force_rows=2519, ideal_rows=2519, missing_in_ideal=0",
+      "threshold": "acc_bound == bounds[i].max_acceleration_m_s2; acc_bound_source == 'trajectory_manifest'; brute-force visible rows fully subset of ideal layer visible rows",
+      "passed": true,
+      "detail": "acc_bound verified against native manifest (17 entities). Brute-force check across 18000 frames (5 observers, 12 targets) found 2519 visible rows; ideal layer has 2519 rows; all brute-force visible rows are present in the ideal layer (0 omitted)."
+    },
+    "families_in_unreal": {
+      "value": "counts={'hyperbolic': 2, 'comet': 2, 'high_ellipse': 2, 'debris': 5}",
+      "threshold": "manifest status completed; each family (hyperbolic, comet, high_ellipse, debris) has >= 1 qualifying context_event (visible_frames >= 2, directory in capture events with boundary_complete == True)",
+      "passed": true,
+      "detail": "Manifest status is completed. Qualifying context_events count per special family: {'hyperbolic': 2, 'comet': 2, 'high_ellipse': 2, 'debris': 5}. All 4 families have >= 1 event with visible_frames >= 2 and boundary_complete == True."
+    },
+    "compare_unclassified": {
+      "value": "unclassified_frames=0, unclassified_events=0, matched_events=12",
+      "threshold": "unclassified_frames == 0 and unclassified_events == 0",
+      "passed": true,
+      "detail": "counts={'per_camera_events': 12, 'orbit_filter_rejected': 0, 'rendered_pair_events': 12, 'ideal_events': 12, 'matched_events': 12, 'ideal_only_events': 0, 'rendered_only_events': 0}, reasons={'subpixel': 407, 'edge_partial': 2}, saved=C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-special-unreal-20261115T203648\\compare-special.json"
+    },
+    "debris_separate_masks": {
+      "value": "qualifying_frames=7, max_simultaneous_debris=2",
+      "threshold": ">= 1 (observer, frame) has >= 2 debris targets with pixels > 0; distinct target values per frame; 1 row per (obs, frame, target); instance_id consistent with scenario",
+      "passed": true,
+      "detail": "Found 7 (observer, frame) occurrences with >= 2 debris targets (max 2 concurrent). All targets distinct per frame, exactly one row per (obs, frame, target), and instance_id matches scenario."
+    },
+    "validation": {
+      "value": "passed=True",
+      "threshold": "rendered run validation.json passed == True",
+      "passed": true,
+      "detail": "validation.json passed is True. "
+    }
+  }
+}

@@ -1,0 +1,33 @@
+任務：新增驗證腳本 Simulation/tools/verify_orbit_generator.py，可改檔（只新增這一個檔）。這是先寫的驗收測試，被測的程式還不存在，所以現在執行一定會失敗，這是預期的。
+背景：BASTION 用 GMAT 預先算軌跡（adapter/trajectory.py 的 build 產生 trajectory.bin），T03 要新增軌道產生器。規格在 05_v1執行計畫.md 的 T03 一節（請讀），術語見 CONTEXT.md。Python 3.13，只能用 numpy 與標準函式庫（沒有 scipy、psutil）。執行方式：Simulation/.setup-cache/python313-embed/python.exe -B Simulation/tools/verify_orbit_generator.py [--quick] [--report 路徑]。
+
+被測的公開接口（只能透過這些測，不要碰內部函式）：
+A. from tools.build_scenario import build as build_scenario
+   build_scenario(spec, output, check=True) -> dict。spec 是 dict（格式見 05 的 T03 第 4 點）；output 是不存在的資料夾；寫出 output/scenario.json、output/elements.json、output/build-manifest.json，回傳 build-manifest 的內容。check=False 時跳過理想層入鏡檢查。
+   spec 的 targets 每項是 dict(family=..., count=..., 其他參數)；family 有 leo_mixed, encounter, high_ellipse, hyperbolic, comet, debris_cloud。debris_cloud 有 breakup_time_s 和 dv_sigma_m_s，breakup_time_s 大於 0 時必須丟 ValueError。
+   scenario.json 每個物體多了 orbit_class（bound, high_ellipse, hyperbolic, comet, debris）與選填的 debris_cloud_id；dynamics 多了 force_model。
+B. from adapter.trajectory import build as build_trajectory, Trajectory
+   build_trajectory(scenario_path, output_dir, duration, step=2) 寫 output_dir/trajectory.bin 與 manifest.json；Trajectory(path).states 是 memmap，形狀 (樣本數, 實體數, 6)，實體順序 = scenario 的 objects、observers、太陽、月球（後兩者是地心座標，單位 m）。Trajectory(path).step 是樣本間隔秒數。force_model 為 j2 或 full 時 build_trajectory 必須丟 NotImplementedError，訊息含 not implemented。
+C. from tools.run_ideal_measurements import run as run_ideal
+   run_ideal(scenario_path, trajectory_path, output, duration=秒數) 寫 output/events.jsonl，每行一個事件，含 observer、instance_id、first_visible_frame、last_visible_frame。
+地球 mu 從 scenario['dynamics']['gravity_mu_m3_s2'] 讀。
+
+判準（每項都要算出數值、和門檻比、記錄在報告）：
+1. kepler_hyperbolic、kepler_high_ellipse：各產生一個只有該類 2 個目標的 spec（observers count 5，force_model point_mass，check=False），算 10800 秒軌跡（--quick 時 1800 秒），把每個目標的初始狀態用腳本內自己寫的解析 Kepler 傳播（橢圓用偏近點角、雙曲用雙曲近點角，牛頓法解，相對精度 1e-14）推到每個樣本時刻，和 trajectory 比位置差。門檻 < 1 m。
+2. comet_third_body：comet 1 個，同樣跑 10800 秒。腳本內自己寫 RK4（固定步長 0.5 秒）積分：地球點質量加太陽與月球的第三體加速度 a = mu_b*((r_b-r)/|r_b-r|^3 - r_b/|r_b|^3)，mu_sun=1.32712440018e20，mu_moon=4.9028000661e12；太陽與月球位置取自 trajectory 最後兩個實體，在樣本之間線性內插。判準：與 trajectory 的最大位置差 < 100 m，而且純二體解析解和 trajectory 的最大差 > 100 m（證明日月引力有作用）。兩個數值都記錄。
+3. debris_breakup：debris_cloud 1 群 count 8、breakup_time_s -600、dv_sigma_m_s 30。把 scenario 裡同一 debris_cloud_id 的每片初始狀態用解析 Kepler 往回推 600 秒，所有碎片兩兩最大距離門檻 < 1 m。
+4. class_energy：用 v1-5x50 的 spec（Simulation/scenarios/specs/v1-5x50.json，check=False），每個物體算比能量 v^2/2 - mu/r：hyperbolic 必須 > 0；comet 對地球是雙曲（> 0），不檢查；其餘類別必須 < 0。記錄每類的最小與最大能量。
+5. same_seed：同一個 spec 產生兩次到不同資料夾，scenario.json 與 elements.json 的 SHA-256 必須相同；換一個 seed 必須不同。
+6. special_orbits_ideal：用 Simulation/scenarios/specs/v1-special-orbits.json（check=True）產生情境，算 600 秒軌跡（--quick 也是 600 秒），跑理想層 600 秒，依 scenario 的 orbit_class 統計每類事件數；每個事件的 last_visible_frame - first_visible_frame >= 1 才算可定軌。hyperbolic、comet、high_ellipse、debris 每類至少 1 個。
+7. scale_50x30000：用 Simulation/scenarios/specs/scale-50x30000.json（check=False）產生情境、算 60 秒軌跡、跑理想層 60 秒。--quick 時略過並標 skipped。記錄三段各自用時與整個程序的記憶體峰值（Windows 用 ctypes 呼叫 psapi GetProcessMemoryInfo 的 PeakWorkingSetSize；其他平台用 resource.getrusage）。判準是完成不報錯。
+8. not_implemented：force_model 為 j2 與 full 時 build_trajectory 都丟 NotImplementedError，訊息含 not implemented。
+9. breakup_after_epoch：breakup_time_s 為 60 時 build_scenario 丟 ValueError。
+
+其他要求：
+- 開頭 sys.path.insert(0, Simulation 資料夾)，和其他 verify_*.py 一樣。
+- 所有暫存輸出放在 Simulation/outputs/verify-orbit-generator-<時間戳>/ 底下（不存在就建立），不刪除任何檔案。
+- 每一項開始前印 [i/9 百分比%] 名稱，結束印數值、門檻、PASS 或 FAIL；任何一項丟出例外就記為 FAIL 並印出例外，繼續做下一項。
+- 最後寫 JSON 報告（預設 Simulation/docs/validation/orbit-generator.json）：{status, evidence_label: project-validated, thresholds_label: inference, checks: {名稱: {value, threshold, passed, detail}}}；有任何 FAIL 就 sys.exit(1)。
+- 檔頭 docstring 說明每項判準與獨立參考解的來源。
+- 不要執行任何 shell 指令（會被拒絕）。
+輸出格式（繁中，150 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

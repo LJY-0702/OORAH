@@ -1,0 +1,35 @@
+任務：實作 T05（多程序 consumer、M1 子集儲存、封包 fixture、吞吐量量測、儲存量推估），可改檔。只能新增或修改下列檔：
+- Simulation/tools/run_config.py、Simulation/contracts/schemas/run-config-1.schema.json、Simulation/contracts/run-config-default.json（加 storage、consumer 兩段）
+- Simulation/adapter/consumer_worker.py（新增）
+- Simulation/adapter/autonomous_world.py（只改 PacketConsumer）
+- Simulation/replay/event_recorder.py
+- Simulation/tools/run_autonomous_world.py
+- Simulation/tools/verify_streaming_events.py
+- Simulation/tools/bench_consumer.py（新增）
+- Simulation/tools/project_storage.py（新增）
+不可碰其他檔，不得刪除任何檔案（既有的 scratch／spool 清理行為保留），不要寫測試或自我檢查，不要執行任何 shell 指令（會被拒絕），只用讀檔與寫檔工具。
+規格：05_v1執行計畫.md 的 T05 一節。驗收測試已寫好：Simulation/tools/verify_consumer_storage.py（接口 A–E 與判準都在檔頭；提示詞原文 .scratch/prompts/t05-verify.txt），請先讀並讓它通過，也不能讓既有的 Simulation/tools/verify_event_boundaries.py、verify_t01_tracer.py、verify_trigger_events.py 壞掉。以下是驗收腳本沒寫到的實作細節：
+
+1. run_config：照接口 A；舊檔缺 storage/consumer 時補預設值（深拷貝）；schema 加兩段（additionalProperties false），預設檔加兩段。
+2. adapter/consumer_worker.py（工作程序只匯入 numpy、PIL、標準函式庫與 adapter.spool、adapter.measurements）：
+   def process_packet(path, n_targets, scratch_dir) -> dict：read_packet 讀封包（不刪）；檢查長度；解出 meta、rgb（BGRA）、mask、aux（同 PacketConsumer.consume 現在的寫法）；mask/aux 超過 n_targets 丟 ValueError；在 scratch_dir/<capture_index 九位數>/ 寫 rgb.png、mask.png、aux.png（寫法與壓縮等級和現在完全相同）；counts、potential（np.bincount）；rows = frame_rows(...)。回傳 meta、folder（字串）、counts、potential（list[int]）、rows。主程序內處理（workers 0）也呼叫同一個函式，確保輸出逐位元相同。
+3. PacketConsumer(scenario, root, ffmpeg, duration=None, padding_frames=5, storage=None, workers=0, max_in_flight=32, seed=None)：
+   - workers None → max(1, (os.cpu_count() or 4)//2 − 2)（以邏輯核心數的一半當實體核心數，inference，寫進 self.workers_note）；workers ≥ 1 時用 concurrent.futures.ProcessPoolExecutor(max_workers, mp_context=multiprocessing.get_context(spawn))。
+   - 新方法 submit(path)：交給工作程序（或 workers 0 時直接處理），記錄 capture 序號；poll() 依序提交所有已完成且序號連續的結果，回傳提交數；drain() 等待全部提交；consume(path) = submit + drain（相容舊呼叫）。屬性 committed（已提交封包數）、in_flight。submit 時若 in_flight ≥ max_in_flight 先 poll 等到有空位。序號由封包檔名決定（000000123.pkt → 123），提交時仍檢查 meta 的 capture_index 等於上一個 + 1、時間戳一致。
+   - 提交（主程序）做原本 consume 中工作程序以外的部分：EventRecorder 建立與 push、world(frame)、量測表 add、scratch 緩衝清理、advance_map、spool.remove(path)。visible／hold 由 counts／potential 算。
+   - annotation 改成延遲建立：push 的 frame 帶 _annotation 為無參數函式（closure），只有完整事件寫入時才呼叫；targets 的 visible_bbox_xyxy 由 rows 的 bbox 取得（不再需要 mask），其餘欄位不變。frame 另帶 _labels = [{mask_value, instance_id, bbox_xyxy, centroid_uv: [u, v], pixels}]，來自 rows 中 pixels > 0 的列，依 mask_value 排序。
+   - 完整事件選擇：PacketConsumer 持有全域計數；EventRecorder 開新事件時呼叫 full_decider(observer_id, 該觀測者的事件序號 1 起)：storage.mode 為 full → True；已開始的事件總數 ≤ min_full_events → True；否則 int(sha256(f'{seed}:{observer_id}:{序號}').hexdigest()[:8], 16)/2**32 < full_event_fraction。seed 用 storage.seed。
+   - finish()：drain 後照舊；capture manifest 加 storage（設定全文）與 consumer（workers、packets、consumer_wall_s（第一次 submit 到 drain 完成的牆鐘秒數）、packets_per_s、workers_note）；關閉 executor。新增 close()：關閉 executor（例外時呼叫）。
+4. EventRecorder 加參數 full_decider=None（None = 全部完整，維持舊行為；既有呼叫不變）：
+   - 開事件時決定 full；full 時行為與現在相同，另外如果 frame 有 _labels 就寫 labels.jsonl。
+   - m1_subset 時：不建立影片編碼器、不寫 unoccluded/、annotations.jsonl、capture-links.jsonl、worldstate.jsonl、astronomy/；只寫 rgb/、instance/（硬連結或複製，同現在）、labels.jsonl（每幀一行 {world_frame_index, targets}）；事件 manifest 的 video 為 null，frames 只有 world_frame_index、timestamp_s、rgb、instance_mask、source_rgb、source_instance_mask、labels_file。
+   - 事件 manifest 與 completed 清單都加 storage 欄位（m1_subset／full）。event_callback 的 event_encoder_started 在 m1 時照樣呼叫（PacketConsumer 的 callback 要容許沒有 encoder）。abort 要能處理沒有 encoder 的情況。
+5. run_autonomous_world.py：
+   - PacketConsumer 傳入 storage=cfg storage、workers=cfg consumer workers、max_in_flight=cfg consumer max_in_flight。
+   - 主迴圈：封包存在且 consumer.in_flight < max_in_flight 時 submit、index += 1；每次迴圈 consumer.poll()；結束條件改成 consumer.committed == native captures；consumer-progress.json 與進度列用 consumer.committed（水位只回報已提交）。迴圈結束後 drain。例外與 finally 時呼叫 consumer.close()。
+   - 新增 --keep-packets N 與 --fixture-dir D（兩者一起用）：D 必須不存在；軌跡準備好後建立 D、複製 scenario.json（root 下存的那份）與 native/trajectory.bin 到 D、D/native/；submit 前把序號 < N 的封包複製到 D/packets/；結束時寫 D/fixture.json（source_run、packets、scenario_id、objects、observers、fps、width、height、program_version）。
+   - summary 加 consumer（取自 capture manifest）。
+6. verify_streaming_events.py：事件 storage 為 m1_subset 時改驗 labels.jsonl（行數 = frames 數、world_frame_index 對應、每幀 instance mask 直方圖與 labels 的 pixels 一致、沒有 preview.mp4），不驗影片與 annotation；full 照舊。scope 字串補上這件事。
+7. tools/bench_consumer.py：照接口 B；ffmpeg 預設路徑同 run_autonomous_world.py；封包先複製到 out_dir/_spool/（計時不含複製）；計時從第一次 submit 到 drain 完成；PacketConsumer 的 duration 用 fixture.json 推算或 None。CLI：--fixture、--out、--workers（可多個，逐一跑，各自 out 子資料夾）、--storage-mode，印 JSON。
+8. tools/project_storage.py：照接口 E。每幀位元組：m1 = run_dir 中 m1_subset 事件資料夾的總位元組 ÷ 這些事件的幀數；full 同理（run 中沒有 full 事件時 bytes_per_full_frame = None 並在 assumptions 註明改用 m1 值）。量測表每列位元組 = capture/measurements 總位元組 ÷ 列數。軌跡：from adapter.trajectory import build；build(scenario_path, work_dir/native, hours·3600)（work_dir 為 None 時用 Simulation/outputs/project-storage-<時間戳>/）；理想層 run(scenario_path, trajectory_bin, work_dir/ideal, duration=hours·3600)。ideal_event_frames = events.jsonl 每筆 window_end_frame − window_start_frame + 1 的總和（每個觀測者 × 目標各算一次，比每台相機一個資料夾保守）；預估列數 = 理想層 manifest 的可見列數（找不到就用 ideal_event_frames）。f = max(full_event_fraction, min_full_events/ideal_events)；projected_bytes = ideal_event_frames·((1−f)·m1 + f·full) + 列數·每列位元組。assumptions 列出上述保守假設。CLI：--run、--scenario、--hours、--work-dir，印 JSON。
+輸出格式（繁中，200 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

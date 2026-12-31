@@ -1,0 +1,30 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "scope": "Shipping frozen M2X frame; checks geometry/labels and RGB change, not appearance acceptance or calibrated radiometry",
+  "mask_identical": true,
+  "changed_rgb_pixels": 397819,
+  "frames": {
+    "baseline": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "target_pixels": 7168,
+      "black_target_pixels": 405,
+      "rgb_sha256": "0726e62ae32efcf17c1a05d8883c4ef078eecf56a97a3a436cf0c975b87fa633",
+      "profile": "m2x-baseline"
+    },
+    "lumen-preview": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "target_pixels": 7168,
+      "black_target_pixels": 7168,
+      "rgb_sha256": "17702c8332e2f5feaec2424178cd3114e5c0198ef7b04c71b0fa9e414da78cc0",
+      "profile": "lumen-hardware-if-supported-shadows-fxaa-preview"
+    }
+  },
+  "inference": "Black RGB pixels with nonzero mask are rendered dark geometry. Fewer black pixels alone is not physical accuracy."
+}

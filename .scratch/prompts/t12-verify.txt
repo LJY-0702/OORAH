@@ -1,0 +1,25 @@
+任務：新增驗收腳本 Simulation/tools/verify_truth_columns.py，可改檔（只新增這一個檔）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T12 要在量測表加真值欄位。欄位定義與視星等公式寫在 02_架構與資料規格.md 的「量測表的真值欄位」一節（請讀，這是規格），驗收判準在 05_v1執行計畫.md 的 T12 一節。參考寫法（輸出資料夾、報告、進度、例外處理照抄）：Simulation/tools/verify_camera_profiles.py。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口：
+A. from blocks.truth_columns import truth_columns
+   truth_columns(obs_pos, obs_vel, tgt_pos, tgt_vel, sun_pos, size_m, albedo) -> dict
+   輸入都是 numpy 陣列，位置速度形狀 (N,3)，單位 m、m/s，地心慣性座標；sun_pos 是地心太陽位置 (N,3)；size_m、albedo 形狀 (N,)。
+   回傳 dict：phase_angle_rad、in_eclipse（bool）、sun_angle_rad、earth_limb_angle_rad、angular_rate_rad_s、apparent_mag（地影中 NaN）、size_m，各為形狀 (N,) 的陣列。
+   模組常數：R_EARTH_M = 6378137.0、M_SUN = -26.77。
+B. from tools.augment_measurements import augment
+   augment(run_dir, scenario_path=None) -> dict（摘要）。run_dir 底下有 scenario.json、native/trajectory.bin、capture/measurements/（index.json 與 measurements-000001.npz…）。它把每個 npz 分塊加上上述欄位再加 instance_id，並把 index.json 的 table_version 設為 2。scenario_path 給了就用它的 objects（size_m、albedo）取代 run_dir/scenario.json。
+   量測表欄位（真實資料）：observer（int，對應 index.json 的 observers 名稱清單索引）、frame、t（秒）、target（mask value = scenario objects 的索引 + 1）、u、v、pixels、aux_pixels、brightness、bbox(4)、obs_pos_m(3)、obs_vel_m_s(3)、obs_quat_xyzw(4)、tgt_pos_m(3)、tgt_vel_m_s(3)。
+   讀表：from adapter.measurements import read_measurements；read_measurements(folder) 回傳 dict（各欄串接後的陣列，另有 observers 名稱清單）。
+C. 理想層：from tools.run_ideal_measurements import run；run(scenario_path, trajectory_bin_path, output_dir, duration=秒數) 會在 output_dir/ideal/truth-0000.npz 等檔寫出真值，欄位包含 measurement_id、instance_id、range_m、range_rate_m_s、phase_rad，T12 之後另有上面那組欄位；同名 l1-0000.npz 有 measurement_id、frame、observer（觀測者索引）、ra_rad、dec_rad、u_px、v_px。output_dir 必須還不存在。
+D. 既有的渲染 run：Simulation/outputs/t01-tracer-20261106b（不可修改它；要用就先把 scenario.json、native/trajectory.bin、capture/measurements/ 複製到暫存 run 資料夾）。它的 scenario 物體沒有 size_m、albedo，所以腳本要寫一份補上 size_m 與 albedo 的情境副本（用 random.Random(5)，size_m 在 0.5..5，albedo 在 0.05..0.3），兩條路徑都用這份副本。
+
+判準：
+1. independent_1000：腳本內用純 Python（math 模組、逐筆迴圈，不用 numpy 向量化）按 02 的定義另寫一次所有欄位。用 numpy.random.default_rng(1) 產生 1000 筆隨機但合理的幾何（觀測者在 6.9e6..7.2e6 m 半徑，目標在觀測者附近 1e4..2e6 m，太陽在 1.496e11 m 隨機方向，速度 7e3 量級），比對：角度欄最大差 < 1e-9 rad，angular_rate 相對差 < 1e-9，apparent_mag 差 < 1e-6（兩邊都是 NaN 算相同），in_eclipse 完全相同。
+2. hand_cases：手算已知答案：(a) 太陽、觀測者在目標同一側同一方向 → 相位角 0，F(0) = 2/(3π)；(b) 相位角 90 度的幾何 → 相位角 π/2；(c) 目標在地球背日側、離地日軸 R−1 m → in_eclipse True，R+1 m → False，背日側距離 0 但在向日側 → False；(d) 觀測者在 x 軸 7e6 m，視線剛好切過地球邊緣 → earth_limb_angle 約 0（|值| < 1e-9）；(e) 一筆已知數值的星等：size_m 2、albedo 0.2、距離 1e6 m、相位角 0 → m = -26.77 - 2.5·log10(0.2·π·1·2/(3π)) + 30，腳本內用這個式子直接算期望值（寫成常數展開，不要呼叫被測函式）。
+3. rendered_vs_ideal：照 D 準備暫存 run；augment(暫存 run, 情境副本)；對同一份情境副本與同一個 trajectory.bin 跑理想層，duration = 600；讀 truth-*.npz 與 l1-*.npz 用 measurement_id 合併，得到 (observer 索引, frame, instance_id) → 欄位。渲染表的 observer 名稱轉成情境 observers 的索引（依 observer_id），target 轉成 instance_id（objects[target-1]）。依 (observer, frame, instance_id) 配對；配對列數 > 0；各欄的相對差 |a−b|/max(|a|,|b|,1e-12) 的最大值 < 1e-6（in_eclipse 必須完全相同；apparent_mag 兩邊 NaN 算相同）。回報配對列數與每欄最大相對差。
+4. table_version：augment 後 index.json 的 table_version == 2，read_measurements 讀得到新欄位；對一份沒有 table_version 的舊表（另一個未 augment 的副本）read_measurements 仍能讀。
+5. ideal_truth_columns：上一步理想層的 truth npz 有全部新欄位，形狀與 measurement_id 一致。
+
+報告寫到 Simulation/docs/validation/truth-columns.json（--report 可改），結構同 verify_camera_profiles.py；暫存放 Simulation/outputs/verify-truth-columns-<時間戳>/；不刪除任何檔案；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

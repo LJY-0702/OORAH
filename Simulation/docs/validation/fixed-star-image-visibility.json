@@ -1,0 +1,17 @@
+{
+  "evidence_kind": "project-validated",
+  "passed": true,
+  "source_frame": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\population-fixedcube-events-6s-final\\capture\\rendered\\fleet\\events\\satellite-30\\event-000001\\rgb\\000020.png",
+  "max_rgb": 221,
+  "star_pixels_above_8": 686,
+  "source_black_fractions": {
+    "nx.png": 0.9994803071022034,
+    "ny.png": 0.9992483258247375,
+    "nz.png": 0.9991081953048706,
+    "px.png": 0.9994215965270996,
+    "py.png": 0.999200165271759,
+    "pz.png": 0.9992978572845459
+  },
+  "event_artifacts_passed": true,
+  "scope": "black sky with sparse visible stars and 50/500 six-second event artifacts; event truncated by test end"
+}

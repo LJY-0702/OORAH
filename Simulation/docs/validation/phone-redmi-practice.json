@@ -1,0 +1,166 @@
+{
+ "schema": "bastion.phone-practice/1",
+ "status": "practice phone; does not count for #36; cable not pulled",
+ "session": {
+  "schema": "bastion.phone-session/1",
+  "phone": {
+   "model": "M2101K6G",
+   "maker": "Xiaomi",
+   "android": "16",
+   "app": "協定 3，8287553",
+   "app_behind": false,
+   "battery_percent": 67
+  },
+  "counts_for_acceptance": false,
+  "input": {
+   "observer": 23,
+   "images": 227,
+   "searched": 203,
+   "camera_hz": 10
+  },
+  "items": {
+   "same": {
+    "ok": true,
+    "problem": null,
+    "tracklets": 2,
+    "judged": 2,
+    "largest": {
+     "time_s": 0.0,
+     "direction_arcsec": 5.1205942612134824e-11,
+     "sigma_relative": 8.881784197001252e-16,
+     "observer_position_m": 1.041250292910165e-09,
+     "observer_velocity_m_s": 4.674873544374865e-10,
+     "candidate_chi2": 2.752642558334628e-11,
+     "candidate_best_chi2": 1.4218954902389669e-09,
+     "candidate_sigma_ratio": 1.0000000870505554,
+     "candidate_missing": 0.0
+    },
+    "other_count": 0,
+    "unfit": {
+     "tracklets": 0,
+     "only_phone": 0,
+     "largest": {
+      "candidate_chi2": 0.0,
+      "candidate_best_chi2": 0.0,
+      "candidate_sigma_ratio": 0.0,
+      "candidate_missing": 0.0
+     }
+    },
+    "seconds": 11.59,
+    "laptop_tracklets": 2,
+    "folder": "same-2",
+    "finished": "2026-12-27T11:25:21+0800",
+    "program": {
+     "commit": "4e60dd9c1ee2c7f82386e9027d1ba993414b6ff8",
+     "dirty": false,
+     "tag": null
+    },
+    "speed": {
+     "jobs": 1,
+     "images": 227,
+     "searched": 203,
+     "m1_ms_per_image": 49.5,
+     "m1_ms_per_image_slowest_job": 49.5,
+     "m1_ms_per_searched_image": 55.4,
+     "events": 3,
+     "event_s": 3.78,
+     "event_s_slowest": 6.84,
+     "m2_m3_s_per_job": 0.03
+    }
+   },
+   "junk": {
+    "ok": true,
+    "problem": "沒有結果",
+    "lines": [
+     "nested",
+     "text",
+     "size",
+     "npz",
+     "cut",
+     "image: damaged",
+     "image: longer than it says",
+     "image: shorter than it says",
+     "image: of another camera",
+     "image: cut"
+    ],
+    "folder": "junk-1",
+    "finished": "2026-12-27T11:27:21+0800",
+    "program": {
+     "commit": "4e60dd9c1ee2c7f82386e9027d1ba993414b6ff8",
+     "dirty": false,
+     "tag": null
+    }
+   },
+   "long": {
+    "ok": true,
+    "problem": "沒有結果",
+    "runs": 51,
+    "minutes": 10.01,
+    "first_s": 11.52,
+    "last_s": 11.54,
+    "slowest_s": 11.82,
+    "temperature_first": 30.1,
+    "temperature_last": 33.0,
+    "temperature_max": 33.0,
+    "folder": "long-1",
+    "finished": "2026-12-27T11:37:23+0800",
+    "program": {
+     "commit": "4e60dd9c1ee2c7f82386e9027d1ba993414b6ff8",
+     "dirty": false,
+     "tag": null
+    },
+    "thermal_status_max": 0,
+    "speed": {
+     "jobs": 51,
+     "images": 227,
+     "searched": 203,
+     "m1_ms_per_image": 49.5,
+     "m1_ms_per_image_slowest_job": 50.6,
+     "m1_ms_per_searched_image": 55.4,
+     "events": 3,
+     "event_s": 3.8,
+     "event_s_slowest": 6.96,
+     "m2_m3_s_per_job": 0.03
+    }
+   }
+  }
+ },
+ "spots_of_development_world_1": {
+  "schema": "bastion.phone-test/1",
+  "device": "Xiaomi M2101K6G",
+  "images": false,
+  "tests": {
+   "same": {
+    "tracklets": 14,
+    "judged": 13,
+    "problem": null,
+    "largest": {
+     "time_s": 1.8189894035458565e-12,
+     "direction_arcsec": 2.766661391509423e-09,
+     "sigma_relative": 5.551115123125783e-16,
+     "observer_position_m": 1.3860758455597997e-08,
+     "observer_velocity_m_s": 1.131211165597314e-09,
+     "candidate_chi2": 1.8031702921916803e-06,
+     "candidate_best_chi2": 6.7337267696463e-08,
+     "candidate_sigma_ratio": 1.114805733037941,
+     "candidate_missing": 0.0
+    },
+    "other_count": 3,
+    "unfit": {
+     "tracklets": 1,
+     "only_phone": 0,
+     "largest": {
+      "candidate_chi2": 6.109476089477539e-07,
+      "candidate_best_chi2": 0.0021211898644738414,
+      "candidate_sigma_ratio": 1.000000004181236,
+      "candidate_missing": 0.0
+     }
+    },
+    "ok": true,
+    "seconds": 0.18,
+    "laptop_tracklets": 14
+   }
+  },
+  "error": null
+ }
+}

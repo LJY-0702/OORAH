@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "Read-only native class load; no assets modified",
+  "classes": [
+    {
+      "path": "/Script/BastionSim.BastionRunCoordinator",
+      "name": "BastionRunCoordinator"
+    },
+    {
+      "path": "/Script/glTFRuntime.glTFRuntimeAsset",
+      "name": "glTFRuntimeAsset"
+    }
+  ],
+  "exit_code": 0,
+  "evidence_label": "project-validated",
+  "smart_app_control_state": 0,
+  "checked_at_utc": "2026-10-12T17:06:53.1564650Z",
+  "project_dll_sha256": "0cd77913cb8f7cd6593e8c044c9707389c6ec815b52f6413baf36ea929d90801"
+}

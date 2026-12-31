@@ -1,0 +1,20 @@
+{
+  "evidence_label": "project-validated",
+  "runtime_sha256": "32ef03bef98570533ff85953764dadaa8fad4976119c95eeeea81106ee84bca5",
+  "detector_inputs": "RGB + known synthetic background RGB only; mask withheld from detector",
+  "cases": {
+    "positive-v2": {
+      "frames": 60,
+      "image_trigger_frames": 6,
+      "encoder_start": 54,
+      "video": "rendered\\satellite-01\\preview.mp4"
+    },
+    "negative-v2": {
+      "frames": 30,
+      "image_trigger_frames": 0,
+      "encoder_start": null,
+      "video": null
+    }
+  },
+  "scope": "ideal synthetic known-background residual; not deployed background estimation, universal detector, or completed five-year dataset"
+}

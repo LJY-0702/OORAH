@@ -1,0 +1,26 @@
+任務：新增驗收腳本 Simulation/tools/verify_multi_world.py，可改檔（只新增這一個檔）。被測程式還沒改（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T07 讓多個世界同時跑。規格見 05_v1執行計畫.md 的 T07 一節。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report、啟動與結束子程序、量測表比對）：Simulation/tools/verify_resume.py（判準 5 的 mask 層級比對照抄並改成比兩個 run）與 Simulation/tools/verify_bug_report.py（BUG.md 解析）。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. 單一世界：python Simulation/tools/run_autonomous_world.py --scenario <s> --output <新目錄> --duration 120 --config Simulation/contracts/run-config-default.json --allow-dirty
+B. 多世界：python Simulation/tools/run_autonomous_worlds.py --scenario <s1> --scenario <s2> --output <新目錄> --duration 120 --config <同上> --parallel-worlds <N|auto> [--benchmark <benchmark.json>] [--bug-report-dir <dir>] [--resume]
+   - 子世界輸出在 <output>/world-01、world-02（依 --scenario 順序），子世界一律帶 --allow-dirty。
+   - 一個世界失敗時其他世界繼續跑；最後有任何失敗就以非 0 結束，並為失敗的世界產生 BUG.md（<bug-report-dir>/world-0N/BUG.md）。
+   - 頂層 <output>/manifest.json：status（completed 或 failed）、parallel_worlds（實際用的整數）、parallel_worlds_source（cli 或 benchmark）、worlds（清單，每筆 world、scenario、output、status（completed／failed）、exit_code、wall_s、resumed（bool））、wall_s。
+   - --parallel-worlds auto：讀 --benchmark 指的 benchmark.json 的 recommendations.parallel_worlds（沒給 --benchmark 時找 Simulation/outputs 下最新的 bench*/benchmark.json，找不到就 1）。
+   - --resume：--output 指既有的多世界目錄；只重跑 status 不是 completed 的世界（子世界用 run_autonomous_world.py --resume <world 目錄>），已完成的世界完全不動；完成後頂層 manifest 更新。
+   - 故障注入：環境變數 BASTION_FAULT_WORLDS="world-02:consumer@20"（逗號分隔多筆）只對指定的子世界設定 BASTION_FAULT，其他子世界不設定。
+
+資料（真實）：
+- 情境 A：--scenario-a 預設 Simulation/outputs/t01-tracer-20261106b/scenario.json（50×500，目標模型 nasa-landsat7）。
+- 情境 B：腳本把情境 A 讀進來，把每個 objects[i].model_id 改成 nasa-bennu-shaped（model_packages 已有這個模型），scenario_id 加上 -bennu，寫到暫存資料夾的 scenario-bennu.json；model_packages 與 environment 內的相對路徑要改成絕對路徑（相對於原情境檔所在資料夾解析），讓新位置也能找到。
+- 量測表：from adapter.measurements import read_measurements。
+
+判準：
+1. parallel_matches_alone：A、B 各自單獨跑 120 秒（alone_a、alone_b）；再用多世界 --parallel-worlds 2 一起跑（multi）。頂層 manifest status completed、parallel_worlds 2、兩個世界 completed。multi/world-01 對 alone_a、multi/world-02 對 alone_b 各做 mask 層級比對（同 verify_resume 判準 5：篩選前事件鍵相同；排除篩選結果不同的事件視窗後量測列鍵相同、pixels 相同、u/v 差 < 0.01 px；亮度差只回報）。回報兩組的事件數、列數、篩選翻轉數、u/v 最大差。另確認兩個世界的輸出目錄、native/spool 互不相同。
+2. one_fails_other_completes：設 BASTION_FAULT_WORLDS="world-02:consumer@20" 跑多世界（fault_run，--parallel-worlds 2，--bug-report-dir <暫存>/lab-reports）；runner 非 0 結束；頂層 status failed；world-01 completed 且 manifest status completed；world-02 failed；<暫存>/lab-reports/world-02/BUG.md 存在且「第一個錯誤」含 BASTION_FAULT injected consumer failure；world-01 沒有 BUG.md。
+3. resume_only_failed：記下 fault_run/world-01/manifest.json 的 SHA-256 與修改時間；不設 BASTION_FAULT_WORLDS，對 fault_run 執行 --resume；結束 0；頂層 status completed；world-02 completed 且 resumed 為 true；world-01 的 manifest SHA-256 與修改時間不變、resumed 為 false。
+4. auto_from_benchmark：寫一份暫存 benchmark.json（schema bastion.benchmark/1，recommendations.parallel_worlds = 2，其他鍵可簡化），用 --parallel-worlds auto --benchmark <它> 跑多世界 10 秒（--duration 10）；頂層 parallel_worlds == 2、parallel_worlds_source == benchmark、status completed。
+
+報告寫到 Simulation/docs/validation/multi-world.json（--report 可改），結構同 verify_resume.py；暫存放 Simulation/outputs/verify-multi-world-<時間戳>/；任何情況都不刪除檔案；結束前確保自己啟動的程序都已結束；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

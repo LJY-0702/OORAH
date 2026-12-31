@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "project-validated",
+  "passed": true,
+  "native_visible_frames_checked": 243,
+  "independent_dense_triangle_cases": 300,
+  "dense_hit_cases": 300,
+  "scope": "saved satellite01 native mask sequence plus bounded synthetic projected triangles; not complete month or all50 dense native equivalence"
+}

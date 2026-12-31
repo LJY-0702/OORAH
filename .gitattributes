@@ -1,0 +1,36 @@
+# Keep text files stable across Windows and Linux.
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.cs text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.ini text eol=lf
+*.toml text eol=lf
+*.uproject text eol=lf
+*.uplugin text eol=lf
+
+# Large source assets use Git LFS; generated frames and videos are ignored.
+
+# Preserve upstream formatting in the pinned MIT dependency.
+Simulation/BastionSim/Plugins/glTFRuntime/** -whitespace
+
+# Preserve upstream notice/metadata formatting without applying source-code whitespace checks.
+Simulation/model-packages/kenney-banana/LICENSE.txt -whitespace
+Simulation/model-packages/nasa-*/NASA-repository-meta.json -whitespace
+Simulation/dependencies/notices/astronomy/** -whitespace conflict-marker-size=256
+Simulation/dependencies/notices/Pillow/** -whitespace conflict-marker-size=256
+Simulation/docs/validation/fixtures/horizons-*-utc.txt -whitespace
+
+# Keep the pinned GMAT reference files byte-for-byte, including upstream whitespace.
+Simulation/dependencies/gmat-reference/** -text -whitespace

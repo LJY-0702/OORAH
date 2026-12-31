@@ -1,0 +1,113 @@
+{
+  "tier": "gmat",
+  "results": [
+    {
+      "name": "capture_scratch",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 0.06,
+      "returncode": 0
+    },
+    {
+      "name": "event_boundaries",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 0.08,
+      "returncode": 0
+    },
+    {
+      "name": "ideal_measurements",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 0.34,
+      "returncode": 0
+    },
+    {
+      "name": "live_world_map",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 0.16,
+      "returncode": 0
+    },
+    {
+      "name": "p3_math",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 0.18,
+      "returncode": 0
+    },
+    {
+      "name": "spool_lock",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 4.81,
+      "returncode": 0
+    },
+    {
+      "name": "t01_tracer",
+      "tier": "pure",
+      "status": "PASS",
+      "seconds": 0.32,
+      "returncode": 0
+    },
+    {
+      "name": "solar_system",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 0.75,
+      "returncode": 0
+    },
+    {
+      "name": "gmat",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 0.5,
+      "returncode": 0
+    },
+    {
+      "name": "population_scheduler",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 0.97,
+      "returncode": 0
+    },
+    {
+      "name": "astrometry",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 6.06,
+      "returncode": 0
+    },
+    {
+      "name": "fixed_star_cache",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 0.55,
+      "returncode": 0
+    },
+    {
+      "name": "truth_columns",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 1.42,
+      "returncode": 0
+    },
+    {
+      "name": "camera_profiles",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 2.47,
+      "returncode": 0
+    },
+    {
+      "name": "orbit_generator",
+      "tier": "gmat",
+      "status": "PASS",
+      "seconds": 15.86,
+      "returncode": 0
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]"
+}

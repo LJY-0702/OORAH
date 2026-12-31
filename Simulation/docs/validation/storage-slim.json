@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "quick_mode": false,
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\.cache\\verify-storage-slim-20261116T152831",
+  "checks": {
+    "link_tree": {
+      "value": "link=3, copy=0, files=3, samefile_ok, sha_ok, exists_raise_ok",
+      "threshold": "link_or_copy returns 'link' and samefile=True; with OSError returns 'copy' and samefile=False; link_tree mirrors relative structure and sha256, sum=files, raises if dst_dir exists",
+      "passed": true,
+      "detail": ""
+    },
+    "in_place_write_guard": {
+      "value": "decoy_sha_intact=55df7469..., samefile=False, tmp_count=0",
+      "threshold": "SKIP if scenario not found; otherwise decoy SHA-256 unchanged, output/trajectory.bin exists and not samefile as decoy, no leftover .tmp in output",
+      "passed": true,
+      "detail": ""
+    },
+    "retire": {
+      "value": "moved=4, locked_skipped=1, total_bytes_preserved=True, conflict_guard_ok",
+      "threshold": "apply=False leaves dirs unchanged; apply=True keeps latest and skips locked, moves exactly 4, total files/bytes preserved, 清單.md matches moved and ends with '共 4 項。'; re-apply moves nothing; pre-existing trash dir raises exception with zero modifications",
+      "passed": true,
+      "detail": ""
+    },
+    "png_compression": {
+      "value": "pixels_match=True, rows_match=True, bytes_lvl1=10230, bytes_lvl6=9651",
+      "threshold": "RGB/mask/aux decoded pixel arrays identical for levels 1 and 6; returned rows match; level 6 total bytes <= level 1",
+      "passed": true,
+      "detail": ""
+    },
+    "save_npz": {
+      "value": "all ZIP_DEFLATED, values and dtypes match",
+      "threshold": "zipfile shows all members compress_type == ZIP_DEFLATED, np.load restores arrays with exact values and dtypes",
+      "passed": true,
+      "detail": ""
+    }
+  }
+}

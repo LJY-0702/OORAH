@@ -1,0 +1,140 @@
+{
+ "evidence_label": "project-validated",
+ "what": "run_image_chain.py --star-removal m1 | both on the same images; development data, six eligible objects drawn at random before any result (numpy default_rng(69))",
+ "world": "designed-world-1 (version 2, seed 1)",
+ "objects": [
+  10027,
+  10099,
+  10101,
+  10107,
+  10116,
+  10122
+ ],
+ "frame_plan": {
+  "every": 10,
+  "coverage": "events",
+  "window_s": [
+   0.0,
+   7200.0
+  ],
+  "observers": null,
+  "pad": 5,
+  "target_free": [
+   10,
+   10
+  ],
+  "plan_seed": 5,
+  "objects": [
+   10027,
+   10099,
+   10101,
+   10107,
+   10116,
+   10122
+  ]
+ },
+ "noise": "noisy",
+ "commit": {
+  "commit": "245cfa3de8f67720d064a2e9be8942a2192d60a5",
+  "dirty": false,
+  "tag": null
+ },
+ "cases": {
+  "exact catalogue": {
+   "m1": {
+    "images": 2184,
+    "targets": 2153,
+    "found": 1899,
+    "centroid_rms_px": 0.0751,
+    "false_alarms_per_image": 0.207,
+    "fixed_lights": null,
+    "tracklets": 34,
+    "false_tracklets": 1,
+    "false_tracklets_joined_by_m4": 0,
+    "false_tracklets_joined_to_an_object": 0,
+    "objects_found": 6,
+    "orbits_within_limits": 6,
+    "median_pos_err_m": 7.9,
+    "pair_precision": 1.0,
+    "wall_s": {
+     "M2": 0.639,
+     "M3": 5.2,
+     "M4": 4.254,
+     "M5": 0.501
+    }
+   },
+   "both": {
+    "images": 2184,
+    "targets": 2153,
+    "found": 1899,
+    "centroid_rms_px": 0.0751,
+    "false_alarms_per_image": 0.183,
+    "fixed_lights": 0,
+    "tracklets": 34,
+    "false_tracklets": 1,
+    "false_tracklets_joined_by_m4": 0,
+    "false_tracklets_joined_to_an_object": 0,
+    "objects_found": 6,
+    "orbits_within_limits": 6,
+    "median_pos_err_m": 7.9,
+    "pair_precision": 1.0,
+    "wall_s": {
+     "M2": 0.529,
+     "M3": 5.114,
+     "M4": 4.071,
+     "M5": 0.398
+    }
+   }
+  },
+  "0.2 mag RMS, 2 % of the stars missing": {
+   "m1": {
+    "images": 2184,
+    "targets": 2153,
+    "found": 1899,
+    "centroid_rms_px": 0.0752,
+    "false_alarms_per_image": 2.416,
+    "fixed_lights": null,
+    "tracklets": 164,
+    "false_tracklets": 131,
+    "false_tracklets_joined_by_m4": 4,
+    "false_tracklets_joined_to_an_object": 0,
+    "objects_found": 6,
+    "orbits_within_limits": 6,
+    "median_pos_err_m": 8.0,
+    "pair_precision": 0.9655172413793104,
+    "wall_s": {
+     "M2": 1.531,
+     "M3": 30.882,
+     "M4": 267.832,
+     "M5": 0.681
+    },
+    "false_tracklets_along_a_missing_star": 93
+   },
+   "both": {
+    "images": 2184,
+    "targets": 2153,
+    "found": 1899,
+    "centroid_rms_px": 0.0751,
+    "false_alarms_per_image": 0.238,
+    "fixed_lights": 3588,
+    "tracklets": 45,
+    "false_tracklets": 12,
+    "false_tracklets_joined_by_m4": 0,
+    "false_tracklets_joined_to_an_object": 0,
+    "objects_found": 6,
+    "orbits_within_limits": 6,
+    "median_pos_err_m": 7.9,
+    "pair_precision": 1.0,
+    "wall_s": {
+     "M2": 0.459,
+     "M3": 5.879,
+     "M4": 33.04,
+     "M5": 0.347
+    },
+    "false_tracklets_along_a_missing_star": 11
+   }
+  }
+ },
+ "sampling": "objects with at least three passes in designed-world.json (role eligible, 65), sorted by number; numpy.random.default_rng(69).choice(list, 6, replace=False)",
+ "along_a_missing_star": "false tracklet (Truth.shown() is None) whose samples lie, in the median, within 100 arcsec (two pixels) of a star that --catalogue-error left out"
+}

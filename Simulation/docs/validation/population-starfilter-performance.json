@@ -1,0 +1,18 @@
+{
+  "evidence_kind": "project-validated",
+  "scope": "same 1 second 50 observer / 500 object initial-capture profile; cProfile overhead and concurrent long run included; not full-month throughput or event regression",
+  "environment_frame_cumulative_s": [
+    31.3240364,
+    24.486811900000003
+  ],
+  "environment_time_reduction_percent": 21.82740567879048,
+  "wall_s": [
+    109.865,
+    77.256
+  ],
+  "identical_initial_apparent_directions": true,
+  "identical_max_star_error_px": 0.105318361167185,
+  "scene_initializations": 1,
+  "full_month_complete": false,
+  "running_month_uses_older_loaded_code": true
+}

@@ -1,0 +1,1803 @@
+{
+ "passed": true,
+ "evidence_label": "project-validated",
+ "limit_mag": 0.1,
+ "agrees_with_independent_sum": {
+  "ok": true,
+  "detail": "216 geometries, largest difference 0.0023 mag at 300 km terminator, phase 179 deg (limit 0.1); the sum itself changes by 0.0018 mag when its grid is halved"
+ },
+ "the_test_is_not_empty": {
+  "ok": true,
+  "detail": "the Earth brightens these cases by 0.02 mag (median), 14.30 at most; 35 % by more than 0.3"
+ },
+ "cases": [
+  {
+   "place": "300 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 5,
+   "direct_only_mag": 2.0186,
+   "with_earth_mag": 1.9861,
+   "independent_mag": 1.9861
+  },
+  {
+   "place": "300 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 60,
+   "direct_only_mag": 2.7857,
+   "with_earth_mag": 2.6414,
+   "independent_mag": 2.6414
+  },
+  {
+   "place": "300 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 100,
+   "direct_only_mag": -0.0364,
+   "with_earth_mag": -0.634,
+   "independent_mag": -0.6339
+  },
+  {
+   "place": "300 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 140,
+   "direct_only_mag": 9.3486,
+   "with_earth_mag": 7.0146,
+   "independent_mag": 7.0151
+  },
+  {
+   "place": "300 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 170,
+   "direct_only_mag": 9.7263,
+   "with_earth_mag": 2.9249,
+   "independent_mag": 2.9255
+  },
+  {
+   "place": "300 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 179,
+   "direct_only_mag": 15.2153,
+   "with_earth_mag": 0.9104,
+   "independent_mag": 0.911
+  },
+  {
+   "place": "300 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 5,
+   "direct_only_mag": -1.7096,
+   "with_earth_mag": -1.7527,
+   "independent_mag": -1.7527
+  },
+  {
+   "place": "300 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 60,
+   "direct_only_mag": 6.7307,
+   "with_earth_mag": 6.6706,
+   "independent_mag": 6.6705
+  },
+  {
+   "place": "300 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 100,
+   "direct_only_mag": 4.5111,
+   "with_earth_mag": 3.854,
+   "independent_mag": 3.8542
+  },
+  {
+   "place": "300 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 140,
+   "direct_only_mag": 7.9562,
+   "with_earth_mag": 6.1129,
+   "independent_mag": 6.1133
+  },
+  {
+   "place": "300 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 170,
+   "direct_only_mag": 12.0766,
+   "with_earth_mag": 5.6569,
+   "independent_mag": 5.6575
+  },
+  {
+   "place": "300 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 179,
+   "direct_only_mag": 19.348,
+   "with_earth_mag": 5.4949,
+   "independent_mag": 5.4954
+  },
+  {
+   "place": "300 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 5,
+   "direct_only_mag": 6.2395,
+   "with_earth_mag": 6.1985,
+   "independent_mag": 6.1985
+  },
+  {
+   "place": "300 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 60,
+   "direct_only_mag": 2.9217,
+   "with_earth_mag": 2.804,
+   "independent_mag": 2.804
+  },
+  {
+   "place": "300 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 100,
+   "direct_only_mag": 4.3103,
+   "with_earth_mag": 4.2426,
+   "independent_mag": 4.2426
+  },
+  {
+   "place": "300 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 140,
+   "direct_only_mag": 8.6966,
+   "with_earth_mag": 7.5534,
+   "independent_mag": 7.5538
+  },
+  {
+   "place": "300 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 170,
+   "direct_only_mag": 7.8871,
+   "with_earth_mag": 3.192,
+   "independent_mag": 3.1925
+  },
+  {
+   "place": "300 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 179,
+   "direct_only_mag": 21.5922,
+   "with_earth_mag": 9.4256,
+   "independent_mag": 9.426
+  },
+  {
+   "place": "300 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 5,
+   "direct_only_mag": 7.6769,
+   "with_earth_mag": 7.6697,
+   "independent_mag": 7.6697
+  },
+  {
+   "place": "300 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 60,
+   "direct_only_mag": 5.5615,
+   "with_earth_mag": 5.5532,
+   "independent_mag": 5.5532
+  },
+  {
+   "place": "300 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 100,
+   "direct_only_mag": 7.5173,
+   "with_earth_mag": 7.5053,
+   "independent_mag": 7.5053
+  },
+  {
+   "place": "300 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 140,
+   "direct_only_mag": 10.3184,
+   "with_earth_mag": 10.3022,
+   "independent_mag": 10.3021
+  },
+  {
+   "place": "300 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 170,
+   "direct_only_mag": 8.2328,
+   "with_earth_mag": 7.1904,
+   "independent_mag": 7.1891
+  },
+  {
+   "place": "300 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 179,
+   "direct_only_mag": 22.5027,
+   "with_earth_mag": 14.764,
+   "independent_mag": 14.7617
+  },
+  {
+   "place": "300 km half_way",
+   "sun_zenith_deg": 98.62,
+   "phase_deg": 5,
+   "direct_only_mag": -0.4442,
+   "with_earth_mag": -0.4445,
+   "independent_mag": -0.4445
+  },
+  {
+   "place": "300 km half_way",
+   "sun_zenith_deg": 98.62,
+   "phase_deg": 60,
+   "direct_only_mag": 3.4721,
+   "with_earth_mag": 3.4719,
+   "independent_mag": 3.4719
+  },
+  {
+   "place": "300 km half_way",
+   "sun_zenith_deg": 98.62,
+   "phase_deg": 100,
+   "direct_only_mag": 4.4315,
+   "with_earth_mag": 4.4311,
+   "independent_mag": 4.4311
+  },
+  {
+   "place": "300 km half_way",
+   "sun_zenith_deg": 98.62,
+   "phase_deg": 140,
+   "direct_only_mag": 10.5773,
+   "with_earth_mag": 10.5767,
+   "independent_mag": 10.5767
+  },
+  {
+   "place": "300 km half_way",
+   "sun_zenith_deg": 98.62,
+   "phase_deg": 170,
+   "direct_only_mag": 15.9287,
+   "with_earth_mag": 15.9234,
+   "independent_mag": 15.9234
+  },
+  {
+   "place": "300 km half_way",
+   "sun_zenith_deg": 98.62,
+   "phase_deg": 179,
+   "direct_only_mag": 17.0064,
+   "with_earth_mag": 15.2979,
+   "independent_mag": 15.2977
+  },
+  {
+   "place": "300 km shadow_edge",
+   "sun_zenith_deg": 107.19,
+   "phase_deg": 5,
+   "direct_only_mag": -1.8747,
+   "with_earth_mag": -1.8747,
+   "independent_mag": -1.8747
+  },
+  {
+   "place": "300 km shadow_edge",
+   "sun_zenith_deg": 107.19,
+   "phase_deg": 60,
+   "direct_only_mag": 0.0283,
+   "with_earth_mag": 0.0283,
+   "independent_mag": 0.0283
+  },
+  {
+   "place": "300 km shadow_edge",
+   "sun_zenith_deg": 107.19,
+   "phase_deg": 100,
+   "direct_only_mag": 8.5866,
+   "with_earth_mag": 8.5866,
+   "independent_mag": 8.5866
+  },
+  {
+   "place": "300 km shadow_edge",
+   "sun_zenith_deg": 107.19,
+   "phase_deg": 140,
+   "direct_only_mag": 10.3009,
+   "with_earth_mag": 10.3009,
+   "independent_mag": 10.3009
+  },
+  {
+   "place": "300 km shadow_edge",
+   "sun_zenith_deg": 107.19,
+   "phase_deg": 170,
+   "direct_only_mag": 13.837,
+   "with_earth_mag": 13.837,
+   "independent_mag": 13.837
+  },
+  {
+   "place": "300 km shadow_edge",
+   "sun_zenith_deg": 107.19,
+   "phase_deg": 179,
+   "direct_only_mag": 20.8253,
+   "with_earth_mag": 20.8253,
+   "independent_mag": 20.8246
+  },
+  {
+   "place": "550 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 5,
+   "direct_only_mag": 5.7532,
+   "with_earth_mag": 5.7306,
+   "independent_mag": 5.7306
+  },
+  {
+   "place": "550 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 60,
+   "direct_only_mag": 3.3742,
+   "with_earth_mag": 3.2561,
+   "independent_mag": 3.2561
+  },
+  {
+   "place": "550 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 100,
+   "direct_only_mag": 1.4809,
+   "with_earth_mag": 0.9489,
+   "independent_mag": 0.9489
+  },
+  {
+   "place": "550 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 140,
+   "direct_only_mag": 3.5828,
+   "with_earth_mag": 1.3578,
+   "independent_mag": 1.3579
+  },
+  {
+   "place": "550 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 170,
+   "direct_only_mag": 14.5078,
+   "with_earth_mag": 7.8193,
+   "independent_mag": 7.8195
+  },
+  {
+   "place": "550 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 179,
+   "direct_only_mag": 21.5654,
+   "with_earth_mag": 7.3729,
+   "independent_mag": 7.3731
+  },
+  {
+   "place": "550 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 5,
+   "direct_only_mag": 7.6261,
+   "with_earth_mag": 7.5885,
+   "independent_mag": 7.5885
+  },
+  {
+   "place": "550 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 60,
+   "direct_only_mag": 7.7379,
+   "with_earth_mag": 7.5571,
+   "independent_mag": 7.5571
+  },
+  {
+   "place": "550 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 100,
+   "direct_only_mag": 6.0498,
+   "with_earth_mag": 5.4296,
+   "independent_mag": 5.4296
+  },
+  {
+   "place": "550 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 140,
+   "direct_only_mag": 9.9215,
+   "with_earth_mag": 7.8929,
+   "independent_mag": 7.893
+  },
+  {
+   "place": "550 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 170,
+   "direct_only_mag": 7.2004,
+   "with_earth_mag": 1.0652,
+   "independent_mag": 1.0654
+  },
+  {
+   "place": "550 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 179,
+   "direct_only_mag": 19.9803,
+   "with_earth_mag": 6.2557,
+   "independent_mag": 6.2558
+  },
+  {
+   "place": "550 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 5,
+   "direct_only_mag": 6.9125,
+   "with_earth_mag": 6.8773,
+   "independent_mag": 6.8773
+  },
+  {
+   "place": "550 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 60,
+   "direct_only_mag": 3.8417,
+   "with_earth_mag": 3.8008,
+   "independent_mag": 3.8008
+  },
+  {
+   "place": "550 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 100,
+   "direct_only_mag": 9.2983,
+   "with_earth_mag": 9.2679,
+   "independent_mag": 9.2679
+  },
+  {
+   "place": "550 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 140,
+   "direct_only_mag": 3.361,
+   "with_earth_mag": 2.4771,
+   "independent_mag": 2.4771
+  },
+  {
+   "place": "550 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 170,
+   "direct_only_mag": 6.4067,
+   "with_earth_mag": 1.8016,
+   "independent_mag": 1.8015
+  },
+  {
+   "place": "550 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 179,
+   "direct_only_mag": 18.6373,
+   "with_earth_mag": 6.7073,
+   "independent_mag": 6.7073
+  },
+  {
+   "place": "550 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 5,
+   "direct_only_mag": 1.5671,
+   "with_earth_mag": 1.5572,
+   "independent_mag": 1.5572
+  },
+  {
+   "place": "550 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 60,
+   "direct_only_mag": 0.2241,
+   "with_earth_mag": 0.2171,
+   "independent_mag": 0.2171
+  },
+  {
+   "place": "550 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 100,
+   "direct_only_mag": 1.4867,
+   "with_earth_mag": 1.4811,
+   "independent_mag": 1.4811
+  },
+  {
+   "place": "550 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 140,
+   "direct_only_mag": 10.1477,
+   "with_earth_mag": 10.1297,
+   "independent_mag": 10.1297
+  },
+  {
+   "place": "550 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 170,
+   "direct_only_mag": 13.9822,
+   "with_earth_mag": 12.7418,
+   "independent_mag": 12.7411
+  },
+  {
+   "place": "550 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 179,
+   "direct_only_mag": 17.0962,
+   "with_earth_mag": 8.9309,
+   "independent_mag": 8.9298
+  },
+  {
+   "place": "550 km half_way",
+   "sun_zenith_deg": 101.49,
+   "phase_deg": 5,
+   "direct_only_mag": 2.2827,
+   "with_earth_mag": 2.2822,
+   "independent_mag": 2.2822
+  },
+  {
+   "place": "550 km half_way",
+   "sun_zenith_deg": 101.49,
+   "phase_deg": 60,
+   "direct_only_mag": 2.5129,
+   "with_earth_mag": 2.5123,
+   "independent_mag": 2.5123
+  },
+  {
+   "place": "550 km half_way",
+   "sun_zenith_deg": 101.49,
+   "phase_deg": 100,
+   "direct_only_mag": 0.7884,
+   "with_earth_mag": 0.7878,
+   "independent_mag": 0.7878
+  },
+  {
+   "place": "550 km half_way",
+   "sun_zenith_deg": 101.49,
+   "phase_deg": 140,
+   "direct_only_mag": 7.9501,
+   "with_earth_mag": 7.949,
+   "independent_mag": 7.949
+  },
+  {
+   "place": "550 km half_way",
+   "sun_zenith_deg": 101.49,
+   "phase_deg": 170,
+   "direct_only_mag": 13.036,
+   "with_earth_mag": 13.0307,
+   "independent_mag": 13.0307
+  },
+  {
+   "place": "550 km half_way",
+   "sun_zenith_deg": 101.49,
+   "phase_deg": 179,
+   "direct_only_mag": 19.6463,
+   "with_earth_mag": 17.3545,
+   "independent_mag": 17.3544
+  },
+  {
+   "place": "550 km shadow_edge",
+   "sun_zenith_deg": 112.93,
+   "phase_deg": 5,
+   "direct_only_mag": 3.0118,
+   "with_earth_mag": 3.0118,
+   "independent_mag": 3.0118
+  },
+  {
+   "place": "550 km shadow_edge",
+   "sun_zenith_deg": 112.93,
+   "phase_deg": 60,
+   "direct_only_mag": -1.0004,
+   "with_earth_mag": -1.0004,
+   "independent_mag": -1.0004
+  },
+  {
+   "place": "550 km shadow_edge",
+   "sun_zenith_deg": 112.93,
+   "phase_deg": 100,
+   "direct_only_mag": 7.7153,
+   "with_earth_mag": 7.7153,
+   "independent_mag": 7.7153
+  },
+  {
+   "place": "550 km shadow_edge",
+   "sun_zenith_deg": 112.93,
+   "phase_deg": 140,
+   "direct_only_mag": 6.3024,
+   "with_earth_mag": 6.3024,
+   "independent_mag": 6.3024
+  },
+  {
+   "place": "550 km shadow_edge",
+   "sun_zenith_deg": 112.93,
+   "phase_deg": 170,
+   "direct_only_mag": 13.3556,
+   "with_earth_mag": 13.3556,
+   "independent_mag": 13.3556
+  },
+  {
+   "place": "550 km shadow_edge",
+   "sun_zenith_deg": 112.93,
+   "phase_deg": 179,
+   "direct_only_mag": 16.6539,
+   "with_earth_mag": 16.6539,
+   "independent_mag": 16.6535
+  },
+  {
+   "place": "1000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 5,
+   "direct_only_mag": -0.0622,
+   "with_earth_mag": -0.0756,
+   "independent_mag": -0.0757
+  },
+  {
+   "place": "1000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 60,
+   "direct_only_mag": 4.492,
+   "with_earth_mag": 4.4032,
+   "independent_mag": 4.4032
+  },
+  {
+   "place": "1000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 100,
+   "direct_only_mag": -0.3041,
+   "with_earth_mag": -0.7513,
+   "independent_mag": -0.7513
+  },
+  {
+   "place": "1000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 140,
+   "direct_only_mag": 2.3685,
+   "with_earth_mag": 0.3061,
+   "independent_mag": 0.3061
+  },
+  {
+   "place": "1000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 170,
+   "direct_only_mag": 7.9291,
+   "with_earth_mag": 1.4153,
+   "independent_mag": 1.4154
+  },
+  {
+   "place": "1000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 179,
+   "direct_only_mag": 15.1164,
+   "with_earth_mag": 1.0982,
+   "independent_mag": 1.0983
+  },
+  {
+   "place": "1000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 5,
+   "direct_only_mag": 7.0665,
+   "with_earth_mag": 7.043,
+   "independent_mag": 7.043
+  },
+  {
+   "place": "1000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 60,
+   "direct_only_mag": 8.1904,
+   "with_earth_mag": 8.1675,
+   "independent_mag": 8.1675
+  },
+  {
+   "place": "1000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 100,
+   "direct_only_mag": 6.7604,
+   "with_earth_mag": 6.3284,
+   "independent_mag": 6.3285
+  },
+  {
+   "place": "1000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 140,
+   "direct_only_mag": 3.7292,
+   "with_earth_mag": 2.0231,
+   "independent_mag": 2.0232
+  },
+  {
+   "place": "1000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 170,
+   "direct_only_mag": 8.0793,
+   "with_earth_mag": 1.9657,
+   "independent_mag": 1.9657
+  },
+  {
+   "place": "1000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 179,
+   "direct_only_mag": 19.7963,
+   "with_earth_mag": 6.2727,
+   "independent_mag": 6.2727
+  },
+  {
+   "place": "1000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 5,
+   "direct_only_mag": 3.6288,
+   "with_earth_mag": 3.602,
+   "independent_mag": 3.602
+  },
+  {
+   "place": "1000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 60,
+   "direct_only_mag": 5.5069,
+   "with_earth_mag": 5.4847,
+   "independent_mag": 5.4847
+  },
+  {
+   "place": "1000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 100,
+   "direct_only_mag": 6.3614,
+   "with_earth_mag": 6.2703,
+   "independent_mag": 6.2703
+  },
+  {
+   "place": "1000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 140,
+   "direct_only_mag": 3.0065,
+   "with_earth_mag": 2.358,
+   "independent_mag": 2.3579
+  },
+  {
+   "place": "1000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 170,
+   "direct_only_mag": 15.4597,
+   "with_earth_mag": 11.1677,
+   "independent_mag": 11.1677
+  },
+  {
+   "place": "1000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 179,
+   "direct_only_mag": 17.6071,
+   "with_earth_mag": 5.9729,
+   "independent_mag": 5.9729
+  },
+  {
+   "place": "1000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 5,
+   "direct_only_mag": -1.6192,
+   "with_earth_mag": -1.6301,
+   "independent_mag": -1.6301
+  },
+  {
+   "place": "1000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 60,
+   "direct_only_mag": 6.3391,
+   "with_earth_mag": 6.3247,
+   "independent_mag": 6.3247
+  },
+  {
+   "place": "1000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 100,
+   "direct_only_mag": 8.393,
+   "with_earth_mag": 8.3851,
+   "independent_mag": 8.3851
+  },
+  {
+   "place": "1000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 140,
+   "direct_only_mag": 8.681,
+   "with_earth_mag": 8.5334,
+   "independent_mag": 8.5333
+  },
+  {
+   "place": "1000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 170,
+   "direct_only_mag": 8.4549,
+   "with_earth_mag": 7.2677,
+   "independent_mag": 7.2673
+  },
+  {
+   "place": "1000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 179,
+   "direct_only_mag": 14.8272,
+   "with_earth_mag": 6.261,
+   "independent_mag": 6.2604
+  },
+  {
+   "place": "1000 km half_way",
+   "sun_zenith_deg": 105.09,
+   "phase_deg": 5,
+   "direct_only_mag": 4.8021,
+   "with_earth_mag": 4.8014,
+   "independent_mag": 4.8014
+  },
+  {
+   "place": "1000 km half_way",
+   "sun_zenith_deg": 105.09,
+   "phase_deg": 60,
+   "direct_only_mag": 7.1014,
+   "with_earth_mag": 7.1008,
+   "independent_mag": 7.1008
+  },
+  {
+   "place": "1000 km half_way",
+   "sun_zenith_deg": 105.09,
+   "phase_deg": 100,
+   "direct_only_mag": 1.0639,
+   "with_earth_mag": 1.0631,
+   "independent_mag": 1.0631
+  },
+  {
+   "place": "1000 km half_way",
+   "sun_zenith_deg": 105.09,
+   "phase_deg": 140,
+   "direct_only_mag": 8.717,
+   "with_earth_mag": 8.7151,
+   "independent_mag": 8.7151
+  },
+  {
+   "place": "1000 km half_way",
+   "sun_zenith_deg": 105.09,
+   "phase_deg": 170,
+   "direct_only_mag": 12.0784,
+   "with_earth_mag": 12.0705,
+   "independent_mag": 12.0705
+  },
+  {
+   "place": "1000 km half_way",
+   "sun_zenith_deg": 105.09,
+   "phase_deg": 179,
+   "direct_only_mag": 20.0353,
+   "with_earth_mag": 17.1716,
+   "independent_mag": 17.1715
+  },
+  {
+   "place": "1000 km shadow_edge",
+   "sun_zenith_deg": 120.13,
+   "phase_deg": 5,
+   "direct_only_mag": 6.3958,
+   "with_earth_mag": 6.3958,
+   "independent_mag": 6.3958
+  },
+  {
+   "place": "1000 km shadow_edge",
+   "sun_zenith_deg": 120.13,
+   "phase_deg": 60,
+   "direct_only_mag": 4.4768,
+   "with_earth_mag": 4.4768,
+   "independent_mag": 4.4768
+  },
+  {
+   "place": "1000 km shadow_edge",
+   "sun_zenith_deg": 120.13,
+   "phase_deg": 100,
+   "direct_only_mag": 7.0721,
+   "with_earth_mag": 7.0721,
+   "independent_mag": 7.0721
+  },
+  {
+   "place": "1000 km shadow_edge",
+   "sun_zenith_deg": 120.13,
+   "phase_deg": 140,
+   "direct_only_mag": 5.7869,
+   "with_earth_mag": 5.7869,
+   "independent_mag": 5.7868
+  },
+  {
+   "place": "1000 km shadow_edge",
+   "sun_zenith_deg": 120.13,
+   "phase_deg": 170,
+   "direct_only_mag": 9.6961,
+   "with_earth_mag": 9.6961,
+   "independent_mag": 9.6961
+  },
+  {
+   "place": "1000 km shadow_edge",
+   "sun_zenith_deg": 120.13,
+   "phase_deg": 179,
+   "direct_only_mag": 17.7167,
+   "with_earth_mag": 17.7167,
+   "independent_mag": 17.7166
+  },
+  {
+   "place": "2000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 5,
+   "direct_only_mag": 2.2941,
+   "with_earth_mag": 2.2886,
+   "independent_mag": 2.2886
+  },
+  {
+   "place": "2000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 60,
+   "direct_only_mag": 4.4193,
+   "with_earth_mag": 4.3643,
+   "independent_mag": 4.3643
+  },
+  {
+   "place": "2000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 100,
+   "direct_only_mag": 3.9867,
+   "with_earth_mag": 3.6609,
+   "independent_mag": 3.6609
+  },
+  {
+   "place": "2000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 140,
+   "direct_only_mag": 8.0412,
+   "with_earth_mag": 6.2669,
+   "independent_mag": 6.267
+  },
+  {
+   "place": "2000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 170,
+   "direct_only_mag": 9.0228,
+   "with_earth_mag": 2.8378,
+   "independent_mag": 2.8378
+  },
+  {
+   "place": "2000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 179,
+   "direct_only_mag": 14.4588,
+   "with_earth_mag": 0.7691,
+   "independent_mag": 0.7692
+  },
+  {
+   "place": "2000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 5,
+   "direct_only_mag": 5.2974,
+   "with_earth_mag": 5.2804,
+   "independent_mag": 5.2804
+  },
+  {
+   "place": "2000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 60,
+   "direct_only_mag": 1.3406,
+   "with_earth_mag": 1.2657,
+   "independent_mag": 1.2657
+  },
+  {
+   "place": "2000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 100,
+   "direct_only_mag": 2.9082,
+   "with_earth_mag": 2.5203,
+   "independent_mag": 2.5202
+  },
+  {
+   "place": "2000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 140,
+   "direct_only_mag": 8.9615,
+   "with_earth_mag": 7.2893,
+   "independent_mag": 7.2893
+  },
+  {
+   "place": "2000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 170,
+   "direct_only_mag": 7.7748,
+   "with_earth_mag": 2.0311,
+   "independent_mag": 2.0311
+  },
+  {
+   "place": "2000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 179,
+   "direct_only_mag": 20.9391,
+   "with_earth_mag": 7.7717,
+   "independent_mag": 7.7717
+  },
+  {
+   "place": "2000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 5,
+   "direct_only_mag": 6.1244,
+   "with_earth_mag": 6.1052,
+   "independent_mag": 6.1052
+  },
+  {
+   "place": "2000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 60,
+   "direct_only_mag": 5.4214,
+   "with_earth_mag": 5.4117,
+   "independent_mag": 5.4117
+  },
+  {
+   "place": "2000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 100,
+   "direct_only_mag": 2.0324,
+   "with_earth_mag": 2.0119,
+   "independent_mag": 2.0119
+  },
+  {
+   "place": "2000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 140,
+   "direct_only_mag": 1.7905,
+   "with_earth_mag": 1.0439,
+   "independent_mag": 1.0439
+  },
+  {
+   "place": "2000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 170,
+   "direct_only_mag": 11.8587,
+   "with_earth_mag": 8.0061,
+   "independent_mag": 8.0061
+  },
+  {
+   "place": "2000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 179,
+   "direct_only_mag": 20.7536,
+   "with_earth_mag": 9.5531,
+   "independent_mag": 9.5531
+  },
+  {
+   "place": "2000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 5,
+   "direct_only_mag": 1.0083,
+   "with_earth_mag": 0.9967,
+   "independent_mag": 0.9966
+  },
+  {
+   "place": "2000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 60,
+   "direct_only_mag": 8.2591,
+   "with_earth_mag": 8.2546,
+   "independent_mag": 8.2546
+  },
+  {
+   "place": "2000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 100,
+   "direct_only_mag": 5.6389,
+   "with_earth_mag": 5.6066,
+   "independent_mag": 5.6066
+  },
+  {
+   "place": "2000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 140,
+   "direct_only_mag": 4.2371,
+   "with_earth_mag": 4.0862,
+   "independent_mag": 4.0862
+  },
+  {
+   "place": "2000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 170,
+   "direct_only_mag": 12.2911,
+   "with_earth_mag": 10.5069,
+   "independent_mag": 10.5067
+  },
+  {
+   "place": "2000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 179,
+   "direct_only_mag": 22.5325,
+   "with_earth_mag": 13.6801,
+   "independent_mag": 13.6799
+  },
+  {
+   "place": "2000 km half_way",
+   "sun_zenith_deg": 110.21,
+   "phase_deg": 5,
+   "direct_only_mag": -1.4181,
+   "with_earth_mag": -1.419,
+   "independent_mag": -1.419
+  },
+  {
+   "place": "2000 km half_way",
+   "sun_zenith_deg": 110.21,
+   "phase_deg": 60,
+   "direct_only_mag": -0.2546,
+   "with_earth_mag": -0.2559,
+   "independent_mag": -0.2559
+  },
+  {
+   "place": "2000 km half_way",
+   "sun_zenith_deg": 110.21,
+   "phase_deg": 100,
+   "direct_only_mag": 8.7329,
+   "with_earth_mag": 8.732,
+   "independent_mag": 8.732
+  },
+  {
+   "place": "2000 km half_way",
+   "sun_zenith_deg": 110.21,
+   "phase_deg": 140,
+   "direct_only_mag": 4.3339,
+   "with_earth_mag": 4.333,
+   "independent_mag": 4.333
+  },
+  {
+   "place": "2000 km half_way",
+   "sun_zenith_deg": 110.21,
+   "phase_deg": 170,
+   "direct_only_mag": 9.6053,
+   "with_earth_mag": 9.5574,
+   "independent_mag": 9.5574
+  },
+  {
+   "place": "2000 km half_way",
+   "sun_zenith_deg": 110.21,
+   "phase_deg": 179,
+   "direct_only_mag": 13.6658,
+   "with_earth_mag": 10.1327,
+   "independent_mag": 10.1327
+  },
+  {
+   "place": "2000 km shadow_edge",
+   "sun_zenith_deg": 130.37,
+   "phase_deg": 5,
+   "direct_only_mag": 5.6841,
+   "with_earth_mag": 5.6841,
+   "independent_mag": 5.6841
+  },
+  {
+   "place": "2000 km shadow_edge",
+   "sun_zenith_deg": 130.37,
+   "phase_deg": 60,
+   "direct_only_mag": 0.9996,
+   "with_earth_mag": 0.9996,
+   "independent_mag": 0.9996
+  },
+  {
+   "place": "2000 km shadow_edge",
+   "sun_zenith_deg": 130.37,
+   "phase_deg": 100,
+   "direct_only_mag": 0.5479,
+   "with_earth_mag": 0.5479,
+   "independent_mag": 0.5479
+  },
+  {
+   "place": "2000 km shadow_edge",
+   "sun_zenith_deg": 130.37,
+   "phase_deg": 140,
+   "direct_only_mag": 6.5053,
+   "with_earth_mag": 6.5053,
+   "independent_mag": 6.5053
+  },
+  {
+   "place": "2000 km shadow_edge",
+   "sun_zenith_deg": 130.37,
+   "phase_deg": 170,
+   "direct_only_mag": 8.8036,
+   "with_earth_mag": 8.8036,
+   "independent_mag": 8.8035
+  },
+  {
+   "place": "2000 km shadow_edge",
+   "sun_zenith_deg": 130.37,
+   "phase_deg": 179,
+   "direct_only_mag": 17.9504,
+   "with_earth_mag": 17.9504,
+   "independent_mag": 17.9504
+  },
+  {
+   "place": "8000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 5,
+   "direct_only_mag": 2.1997,
+   "with_earth_mag": 2.1995,
+   "independent_mag": 2.1995
+  },
+  {
+   "place": "8000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 60,
+   "direct_only_mag": 3.9826,
+   "with_earth_mag": 3.9712,
+   "independent_mag": 3.9712
+  },
+  {
+   "place": "8000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 100,
+   "direct_only_mag": 6.2531,
+   "with_earth_mag": 6.1581,
+   "independent_mag": 6.1581
+  },
+  {
+   "place": "8000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 140,
+   "direct_only_mag": 3.8242,
+   "with_earth_mag": 2.9766,
+   "independent_mag": 2.9766
+  },
+  {
+   "place": "8000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 170,
+   "direct_only_mag": 7.4156,
+   "with_earth_mag": 2.5446,
+   "independent_mag": 2.5446
+  },
+  {
+   "place": "8000 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 179,
+   "direct_only_mag": 20.9384,
+   "with_earth_mag": 8.5689,
+   "independent_mag": 8.5689
+  },
+  {
+   "place": "8000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 5,
+   "direct_only_mag": 7.34,
+   "with_earth_mag": 7.3372,
+   "independent_mag": 7.3372
+  },
+  {
+   "place": "8000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 60,
+   "direct_only_mag": 1.6633,
+   "with_earth_mag": 1.6362,
+   "independent_mag": 1.6362
+  },
+  {
+   "place": "8000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 100,
+   "direct_only_mag": 8.3722,
+   "with_earth_mag": 8.2851,
+   "independent_mag": 8.2851
+  },
+  {
+   "place": "8000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 140,
+   "direct_only_mag": 6.0031,
+   "with_earth_mag": 5.6097,
+   "independent_mag": 5.6097
+  },
+  {
+   "place": "8000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 170,
+   "direct_only_mag": 6.5458,
+   "with_earth_mag": 2.1461,
+   "independent_mag": 2.1462
+  },
+  {
+   "place": "8000 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 179,
+   "direct_only_mag": 23.0613,
+   "with_earth_mag": 11.2582,
+   "independent_mag": 11.2583
+  },
+  {
+   "place": "8000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 5,
+   "direct_only_mag": -1.857,
+   "with_earth_mag": -1.8626,
+   "independent_mag": -1.8626
+  },
+  {
+   "place": "8000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 60,
+   "direct_only_mag": 7.7872,
+   "with_earth_mag": 7.7825,
+   "independent_mag": 7.7825
+  },
+  {
+   "place": "8000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 100,
+   "direct_only_mag": 8.3992,
+   "with_earth_mag": 8.3984,
+   "independent_mag": 8.3984
+  },
+  {
+   "place": "8000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 140,
+   "direct_only_mag": 1.9127,
+   "with_earth_mag": 1.6411,
+   "independent_mag": 1.641
+  },
+  {
+   "place": "8000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 170,
+   "direct_only_mag": 13.6953,
+   "with_earth_mag": 10.8079,
+   "independent_mag": 10.8075
+  },
+  {
+   "place": "8000 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 179,
+   "direct_only_mag": 18.8277,
+   "with_earth_mag": 8.7648,
+   "independent_mag": 8.7644
+  },
+  {
+   "place": "8000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 5,
+   "direct_only_mag": 2.9723,
+   "with_earth_mag": 2.9674,
+   "independent_mag": 2.9674
+  },
+  {
+   "place": "8000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 60,
+   "direct_only_mag": -0.9333,
+   "with_earth_mag": -0.9395,
+   "independent_mag": -0.9395
+  },
+  {
+   "place": "8000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 100,
+   "direct_only_mag": 6.5919,
+   "with_earth_mag": 6.5589,
+   "independent_mag": 6.5589
+  },
+  {
+   "place": "8000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 140,
+   "direct_only_mag": 11.544,
+   "with_earth_mag": 11.534,
+   "independent_mag": 11.534
+  },
+  {
+   "place": "8000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 170,
+   "direct_only_mag": 11.5633,
+   "with_earth_mag": 10.1577,
+   "independent_mag": 10.1576
+  },
+  {
+   "place": "8000 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 179,
+   "direct_only_mag": 23.173,
+   "with_earth_mag": 14.4307,
+   "independent_mag": 14.4307
+  },
+  {
+   "place": "8000 km half_way",
+   "sun_zenith_deg": 121.83,
+   "phase_deg": 5,
+   "direct_only_mag": 0.7749,
+   "with_earth_mag": 0.7742,
+   "independent_mag": 0.7742
+  },
+  {
+   "place": "8000 km half_way",
+   "sun_zenith_deg": 121.83,
+   "phase_deg": 60,
+   "direct_only_mag": 5.7923,
+   "with_earth_mag": 5.7911,
+   "independent_mag": 5.7911
+  },
+  {
+   "place": "8000 km half_way",
+   "sun_zenith_deg": 121.83,
+   "phase_deg": 100,
+   "direct_only_mag": 8.4896,
+   "with_earth_mag": 8.4882,
+   "independent_mag": 8.4882
+  },
+  {
+   "place": "8000 km half_way",
+   "sun_zenith_deg": 121.83,
+   "phase_deg": 140,
+   "direct_only_mag": 2.273,
+   "with_earth_mag": 2.2679,
+   "independent_mag": 2.2679
+  },
+  {
+   "place": "8000 km half_way",
+   "sun_zenith_deg": 121.83,
+   "phase_deg": 170,
+   "direct_only_mag": 6.3982,
+   "with_earth_mag": 6.3805,
+   "independent_mag": 6.3804
+  },
+  {
+   "place": "8000 km half_way",
+   "sun_zenith_deg": 121.83,
+   "phase_deg": 179,
+   "direct_only_mag": 17.8144,
+   "with_earth_mag": 13.7781,
+   "independent_mag": 13.7781
+  },
+  {
+   "place": "8000 km shadow_edge",
+   "sun_zenith_deg": 153.62,
+   "phase_deg": 5,
+   "direct_only_mag": 5.7856,
+   "with_earth_mag": 5.7856,
+   "independent_mag": 5.7856
+  },
+  {
+   "place": "8000 km shadow_edge",
+   "sun_zenith_deg": 153.62,
+   "phase_deg": 60,
+   "direct_only_mag": 0.3364,
+   "with_earth_mag": 0.3364,
+   "independent_mag": 0.3364
+  },
+  {
+   "place": "8000 km shadow_edge",
+   "sun_zenith_deg": 153.62,
+   "phase_deg": 100,
+   "direct_only_mag": 4.2646,
+   "with_earth_mag": 4.2646,
+   "independent_mag": 4.2646
+  },
+  {
+   "place": "8000 km shadow_edge",
+   "sun_zenith_deg": 153.62,
+   "phase_deg": 140,
+   "direct_only_mag": 2.9246,
+   "with_earth_mag": 2.9246,
+   "independent_mag": 2.9246
+  },
+  {
+   "place": "8000 km shadow_edge",
+   "sun_zenith_deg": 153.62,
+   "phase_deg": 170,
+   "direct_only_mag": 9.9696,
+   "with_earth_mag": 9.9696,
+   "independent_mag": 9.9696
+  },
+  {
+   "place": "8000 km shadow_edge",
+   "sun_zenith_deg": 153.62,
+   "phase_deg": 179,
+   "direct_only_mag": 16.2277,
+   "with_earth_mag": 16.2277,
+   "independent_mag": 16.2267
+  },
+  {
+   "place": "35786 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 5,
+   "direct_only_mag": 4.6122,
+   "with_earth_mag": 4.6122,
+   "independent_mag": 4.6122
+  },
+  {
+   "place": "35786 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 60,
+   "direct_only_mag": 0.879,
+   "with_earth_mag": 0.878,
+   "independent_mag": 0.878
+  },
+  {
+   "place": "35786 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 100,
+   "direct_only_mag": 2.6237,
+   "with_earth_mag": 2.6143,
+   "independent_mag": 2.6143
+  },
+  {
+   "place": "35786 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 140,
+   "direct_only_mag": 5.3526,
+   "with_earth_mag": 5.2334,
+   "independent_mag": 5.2334
+  },
+  {
+   "place": "35786 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 170,
+   "direct_only_mag": 14.2357,
+   "with_earth_mag": 11.7669,
+   "independent_mag": 11.7669
+  },
+  {
+   "place": "35786 km noon",
+   "sun_zenith_deg": 0.0,
+   "phase_deg": 179,
+   "direct_only_mag": 13.5982,
+   "with_earth_mag": 3.7349,
+   "independent_mag": 3.7349
+  },
+  {
+   "place": "35786 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 5,
+   "direct_only_mag": -1.4981,
+   "with_earth_mag": -1.4983,
+   "independent_mag": -1.4983
+  },
+  {
+   "place": "35786 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 60,
+   "direct_only_mag": 3.2424,
+   "with_earth_mag": 3.2405,
+   "independent_mag": 3.2405
+  },
+  {
+   "place": "35786 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 100,
+   "direct_only_mag": 3.0907,
+   "with_earth_mag": 3.0763,
+   "independent_mag": 3.0763
+  },
+  {
+   "place": "35786 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 140,
+   "direct_only_mag": 8.5116,
+   "with_earth_mag": 8.4243,
+   "independent_mag": 8.4243
+  },
+  {
+   "place": "35786 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 170,
+   "direct_only_mag": 9.8021,
+   "with_earth_mag": 7.6954,
+   "independent_mag": 7.6955
+  },
+  {
+   "place": "35786 km day",
+   "sun_zenith_deg": 40.0,
+   "phase_deg": 179,
+   "direct_only_mag": 16.2243,
+   "with_earth_mag": 6.9024,
+   "independent_mag": 6.9025
+  },
+  {
+   "place": "35786 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 5,
+   "direct_only_mag": 7.2738,
+   "with_earth_mag": 7.2734,
+   "independent_mag": 7.2734
+  },
+  {
+   "place": "35786 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 60,
+   "direct_only_mag": 7.1172,
+   "with_earth_mag": 7.1147,
+   "independent_mag": 7.1147
+  },
+  {
+   "place": "35786 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 100,
+   "direct_only_mag": 9.4514,
+   "with_earth_mag": 9.4424,
+   "independent_mag": 9.4424
+  },
+  {
+   "place": "35786 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 140,
+   "direct_only_mag": 2.6903,
+   "with_earth_mag": 2.6408,
+   "independent_mag": 2.6408
+  },
+  {
+   "place": "35786 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 170,
+   "direct_only_mag": 8.0183,
+   "with_earth_mag": 6.9233,
+   "independent_mag": 6.9231
+  },
+  {
+   "place": "35786 km low_sun",
+   "sun_zenith_deg": 75.0,
+   "phase_deg": 179,
+   "direct_only_mag": 23.3993,
+   "with_earth_mag": 15.4353,
+   "independent_mag": 15.4349
+  },
+  {
+   "place": "35786 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 5,
+   "direct_only_mag": 4.9539,
+   "with_earth_mag": 4.9534,
+   "independent_mag": 4.9534
+  },
+  {
+   "place": "35786 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 60,
+   "direct_only_mag": 0.4013,
+   "with_earth_mag": 0.4012,
+   "independent_mag": 0.4012
+  },
+  {
+   "place": "35786 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 100,
+   "direct_only_mag": 8.2719,
+   "with_earth_mag": 8.2664,
+   "independent_mag": 8.2664
+  },
+  {
+   "place": "35786 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 140,
+   "direct_only_mag": 5.722,
+   "with_earth_mag": 5.7157,
+   "independent_mag": 5.7157
+  },
+  {
+   "place": "35786 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 170,
+   "direct_only_mag": 9.2927,
+   "with_earth_mag": 8.8613,
+   "independent_mag": 8.8612
+  },
+  {
+   "place": "35786 km terminator",
+   "sun_zenith_deg": 90.0,
+   "phase_deg": 179,
+   "direct_only_mag": 17.4032,
+   "with_earth_mag": 10.381,
+   "independent_mag": 10.381
+  },
+  {
+   "place": "35786 km half_way",
+   "sun_zenith_deg": 130.65,
+   "phase_deg": 5,
+   "direct_only_mag": -1.6508,
+   "with_earth_mag": -1.6509,
+   "independent_mag": -1.6509
+  },
+  {
+   "place": "35786 km half_way",
+   "sun_zenith_deg": 130.65,
+   "phase_deg": 60,
+   "direct_only_mag": -0.6107,
+   "with_earth_mag": -0.6108,
+   "independent_mag": -0.6108
+  },
+  {
+   "place": "35786 km half_way",
+   "sun_zenith_deg": 130.65,
+   "phase_deg": 100,
+   "direct_only_mag": 3.9122,
+   "with_earth_mag": 3.9119,
+   "independent_mag": 3.9119
+  },
+  {
+   "place": "35786 km half_way",
+   "sun_zenith_deg": 130.65,
+   "phase_deg": 140,
+   "direct_only_mag": 4.0797,
+   "with_earth_mag": 4.0796,
+   "independent_mag": 4.0796
+  },
+  {
+   "place": "35786 km half_way",
+   "sun_zenith_deg": 130.65,
+   "phase_deg": 170,
+   "direct_only_mag": 6.3833,
+   "with_earth_mag": 6.3632,
+   "independent_mag": 6.3631
+  },
+  {
+   "place": "35786 km half_way",
+   "sun_zenith_deg": 130.65,
+   "phase_deg": 179,
+   "direct_only_mag": 23.3817,
+   "with_earth_mag": 20.6172,
+   "independent_mag": 20.617
+  },
+  {
+   "place": "35786 km shadow_edge",
+   "sun_zenith_deg": 171.25,
+   "phase_deg": 5,
+   "direct_only_mag": 2.2027,
+   "with_earth_mag": 2.2027,
+   "independent_mag": 2.2027
+  },
+  {
+   "place": "35786 km shadow_edge",
+   "sun_zenith_deg": 171.25,
+   "phase_deg": 60,
+   "direct_only_mag": 6.2459,
+   "with_earth_mag": 6.2459,
+   "independent_mag": 6.2459
+  },
+  {
+   "place": "35786 km shadow_edge",
+   "sun_zenith_deg": 171.25,
+   "phase_deg": 100,
+   "direct_only_mag": 3.1031,
+   "with_earth_mag": 3.1031,
+   "independent_mag": 3.1031
+  },
+  {
+   "place": "35786 km shadow_edge",
+   "sun_zenith_deg": 171.25,
+   "phase_deg": 140,
+   "direct_only_mag": 5.7534,
+   "with_earth_mag": 5.7534,
+   "independent_mag": 5.7534
+  },
+  {
+   "place": "35786 km shadow_edge",
+   "sun_zenith_deg": 171.25,
+   "phase_deg": 170,
+   "direct_only_mag": 6.0743,
+   "with_earth_mag": 6.0743,
+   "independent_mag": 6.0743
+  },
+  {
+   "place": "35786 km shadow_edge",
+   "sun_zenith_deg": 171.25,
+   "phase_deg": 179,
+   "direct_only_mag": 15.0347,
+   "with_earth_mag": 15.0347,
+   "independent_mag": 15.0338
+  }
+ ],
+ "far_away_the_earth_is_a_point": {
+  "ok": true,
+  "detail": "largest relative difference 0.0054 (limit 0.02)"
+ },
+ "night_side_gives_nothing": {
+  "ok": true,
+  "detail": "3132 targets in the shadow: largest term 0.0, magnitude stays undefined; 3132 targets that see only night ground: largest term 0.0"
+ },
+ "only_the_magnitude_changes": {
+  "ok": true,
+  "detail": "every other truth column is bit for bit the same; no target gets fainter"
+ },
+ "off_equals_the_frozen_expression": {
+  "ok": true,
+  "detail": "20000 rows, bit for bit"
+ },
+ "off_and_absent_are_the_same": {
+  "ok": true,
+  "detail": "6 files, same SHA-256"
+ },
+ "off_equals_the_old_code": {
+  "ok": true,
+  "detail": "6 files against b335cbe: ideal layer, events, measurement table, sensor images; differ: []"
+ },
+ "every_reader_agrees_when_on": {
+  "ok": true,
+  "detail": "89 targets, up to 1.19 mag brighter; ideal layer against table 0.0e+00 mag, sensor image against ideal layer 1.7e-15 mag"
+ },
+ "table_says_so": {
+  "ok": true,
+  "detail": "index.json and manifest.json name the Earth albedo when on"
+ },
+ "drawn_target_gets_the_earth_light": {
+  "ok": true,
+  "detail": "light added to the image against the truth columns, largest relative error 4.1e-09 (sphere, face in the dark, face with a bright edge); the dark face gets a mask of 88 pixels"
+ },
+ "covered_part_gets_none": {
+  "ok": true,
+  "detail": "half behind a nearer target: 0.500 of the light; the other one behind it: 1.000; 41 % behind the horizon: 0.599"
+ },
+ "designed_world_pool": {
+  "ok": true,
+  "detail": "off = absent: True; 5 events in both; on: 2138 visible frames instead of 2053"
+ },
+ "scenario_builder_passes_it_on": {
+  "ok": true,
+  "detail": "scenario.json holds {'earthshine': True}; without it in the spec nothing is written"
+ },
+ "switch": {
+  "ok": true,
+  "detail": "schema [True, True, True, False, False, False, False]; albedo used [None, None, 0.294, 0.3, None] (the renderer flag earthshine_enabled does not switch it on)"
+ },
+ "the_light_must_be_on_not_just_named": {
+  "ok": true,
+  "detail": "[{}, {}, {}]"
+ },
+ "only_design_conditions_3_turn_it_on": {
+  "ok": true,
+  "detail": "{'scenarios/specs/designed-world-v3.json': 0.294} of 33 files"
+ }
+}

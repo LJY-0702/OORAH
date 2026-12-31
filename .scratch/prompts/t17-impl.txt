@@ -1,0 +1,44 @@
+不要執行任何指令。只用讀檔與寫檔工具。程式碼裡呼叫的指令是給之後執行用的,不要先試跑,也不要跑測試自我檢查(測試由別人跑)。
+
+任務:實作票 T17 儲存瘦身。規格在 C:\Users\USER\Desktop\BASTION\05_v1執行計畫.md 的「### T17 儲存瘦身」一節,先讀它;驗收腳本已寫好在 Simulation\tools\verify_storage_slim.py,接口照它呼叫的方式實作(先讀它)。
+新檔 Simulation\adapter\fsutil.py、Simulation\tools\output_hygiene.py 還不存在,不要去找,直接寫完整檔案。
+
+只准改或新增下列檔案:
+- 新增 Simulation\adapter\fsutil.py
+- 新增 Simulation\tools\output_hygiene.py
+- Simulation\adapter\environment.py(第 37 行 shutil.copytree(source.parent,folder) → link_tree)
+- Simulation\adapter\autonomous_world.py(第 36 行 copytree → link_tree;第 328、331 行呼叫 process_packet 時傳 compress_level)
+- Simulation\adapter\live_world.py(第 155 行 copytree → link_tree)
+- Simulation\adapter\physical_replay.py(第 100、101、105 行 shutil.copyfile → link_or_copy;第 91、119 行是小檔,不用改)
+- Simulation\adapter\trajectory.py(第 122–130 行:改成寫 output/'trajectory.bin.tmp',memmap 開 tmp,全部寫完、memmap flush 並釋放(del mm)之後才 os.replace(tmp, path)。注意 Windows 上 memmap 沒釋放時 replace 會失敗。讀第 130 行之後到函式結尾,確認所有用到 path 或 mm 的地方都改對;若函式中途丟例外,tmp 留著不刪)
+- Simulation\adapter\consumer_worker.py(process_packet 加關鍵字參數 compress_level: int = 1,用在第 37、44 行的 save)
+- Simulation\tools\run_autonomous_world.py(第 163 行 trajectory.bin 複製、第 235 行封包複製 → link_or_copy;第 162 行 scenario.json 小檔不用改)
+- Simulation\tools\bench_consumer.py(第 50 行 trajectory、第 72 行封包複製 → link_or_copy;加 --png-level 參數,int,預設 1,傳到消費端;報告 JSON 記錄 png_level 與 PNG 總位元組 png_bytes,算法:out 目錄下所有 .png 的大小總和)
+- Simulation\tools\verify_truth_columns.py(第 445 行)、Simulation\tools\verify_tracklets_errors.py(第 147 行):trajectory.bin 的 shutil.copy2 → link_or_copy
+- Simulation\tools\build_tracklets.py(第 298、382、395 行三處 np.savez → 新函式 _save_npz(path, **arrays),內部 np.savez_compressed)
+- Simulation\tools\verify_all.py(main 結尾:若這次跑的 tier 是 all,呼叫 tools.output_hygiene.retire(outputs_dir=Simulation/outputs, trash_root=<repo 根>/_待刪除, keep=1, apply=True),印出搬了幾項;失敗只印警告,不改變回傳碼)
+- Simulation\contracts\schemas\run-config-1.schema.json(storage 物件加選填 png_compress_level,integer,minimum 0,maximum 9;不要加進 required,舊設定檔要繼續有效)
+- Simulation\contracts\run-config-default.json(storage 加 png_compress_level: 1。之後由量測決定是否改值,這次先寫 1)
+- PacketConsumer 讀 self.storage.get('png_compress_level', 1)。
+
+fsutil.py 規格:
+- link_or_copy(src, dst) -> str:dst 已存在就丟 FileExistsError;先 os.link(src, dst),OSError 時 shutil.copy2(src, dst);回傳 'link' 或 'copy'。dst 的父資料夾不存在時先建。
+- link_tree(src_dir, dst_dir) -> dict:dst_dir 已存在就丟 FileExistsError;os.walk 照建目錄、檔案逐一 link_or_copy;回傳 {'link': n, 'copy': m}。
+- 檔頭 docstring 寫明:用 link 的檔案是共用的,任何程式都不可以原地改寫(open 'w'/'r+'、memmap r+);要改就寫新檔再 os.replace。
+- 全部改完後,讀過上面每個改成 link 的呼叫點之後的程式,確認沒有任何地方對連結過去的檔案原地寫入;若有,改成寫 tmp 再 os.replace,並在回覆列出。
+
+output_hygiene.py 規格:照 05 T17 設計第 4 點與 verify_storage_slim.py 的判準 3。
+- 名稱比對:^verify-(?P<name>.+)-(?P<ts>\d{8}T\d{6}|\d{8}-\d{6})$;時間排序時把 - 去掉並統一成可比較字串。
+- 先全部檢查(目的地是否已存在),有衝突就丟例外、一個都不搬;再逐一 shutil.move。
+- 含 run.lock 的資料夾跳過,放進 skipped_locked。
+- 清單格式:檔不存在先寫 '# 待刪除清單' 與空行;每次追加 '## <yyyy-MM-dd HH:mm> — 舊的 verify 輸出(每類保留最新 <keep> 份)',每項一行 '- `Simulation/outputs/<名稱>` → `_待刪除/Simulation/outputs/<名稱>`',最後 '共 N 項。'。UTF-8 無 BOM、LF。沒有要搬的就不寫清單。
+- CLI:--keep(預設 1)、--apply、--outputs(預設 Simulation/outputs)、--trash-root(預設 repo 根/_待刪除);有進度顯示 [i/N];不加 --apply 時只列出。
+- 絕對不准呼叫任何刪除(os.remove、unlink、rmtree、Remove-Item 等)。
+
+其他要求:
+- Python 程式碼不要用 except BaseException;錯誤一律丟例外,不要吞掉。
+- 不准改驗收腳本 verify_storage_slim.py 的判準;驗收期望與規格不符時,在回覆列出,由 Claude 決定。不准用自訂 __eq__ 或特殊物件繞過比較。
+- 用 UTF-8、LF 換行寫檔(不要 CRLF)。
+- 不要改上面清單以外的檔案。
+
+輸出格式(繁中,200 字內):逐檔一行列改了什麼;原地寫入的稽核結果;不確定的地方。不要貼檔案內容。

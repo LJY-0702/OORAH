@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "backend": "bastion-gmat-R2026a",
+  "state_records": 600,
+  "state_entities": 60,
+  "worldstate": "outputs/gmat-map-acedbdb8abac4d559fa6bf0df2ef28b7/worldstate.jsonl",
+  "map_times_s": [
+    0,
+    5,
+    300
+  ],
+  "observed_utc": "2026-10-12T00:05:00.000Z",
+  "follow_checked": [
+    "satellite-01",
+    "10001"
+  ],
+  "flow_rates_checked": [
+    1,
+    60
+  ],
+  "controls_checked": [
+    "time seek",
+    "play/pause",
+    "orbit drag",
+    "wheel zoom",
+    "object follow"
+  ],
+  "evidence_label": "project-validated",
+  "scope": "recorded GMAT state viewer; not live Unreal clock control",
+  "ui_source": "viewer/index.html",
+  "negative_missing_gmat_no_fallback": true
+}

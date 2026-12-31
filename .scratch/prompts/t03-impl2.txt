@@ -1,0 +1,47 @@
+任務：T03 第 2 片（軌道產生器），可改檔。只新增下列檔，不改任何既有檔：
+- Simulation/dynamics/orbit_families.py（純函式，numpy + 標準函式庫）
+- Simulation/tools/build_scenario.py（CLI 與 build 函式）
+- Simulation/scenarios/specs/v1-5x50.json、v1-special-orbits.json、scale-50x30000.json
+設計依據：05_v1執行計畫.md 的 T03 設計第 4、5、6 點與 D2（請讀）。驗收測試已寫好：Simulation/tools/verify_orbit_generator.py（請讀，它定義了你的接口，必須讓它通過）。舊的產生器 Simulation/tools/build_population_campaign.py 是 leo_mixed 與 encounter 的取樣來源（請讀並抽出共用部分到 orbit_families.py，但不要修改舊檔）。
+
+接口（必須完全一致）：
+build(spec, output, check=True) -> dict。spec 是 dict 或 JSON 檔路徑；output 是還不存在的資料夾（用 mkdir(parents=True, exist_ok=False) 建立）。寫出 output/scenario.json、output/elements.json、output/build-manifest.json，回傳 build-manifest 內容。CLI：py -B Simulation/tools/build_scenario.py --spec <json> --output <dir> [--no-check]，有進度百分比輸出。
+
+真實資料片段：
+- 觀測者來源 Simulation/scenarios/stargaze-gmat-50-10.json：頂層鍵 contract, schema_version, scenario_id, epoch_utc, seed, duration_s, fps, world_frame, model_packages, objects, observers, dynamics, environment。model_packages 與 environment 內的 manifest 路徑是相對於 Simulation/scenarios/，輸出時要改成相對於 output 的路徑（照 build_population_campaign.py 第 20-23 行的做法）。observers 有 50 個；取前 count 個。
+- 物體格式：{instance_id: 10001, model_id: nasa-landsat7, required: true, orbit_class: hyperbolic, debris_cloud_id: cloud-01（只有碎片才有）, initial_state: {position_m: [x,y,z], velocity_m_s: [vx,vy,vz], quaternion_body_to_world_xyzw: [qx,qy,qz,qw], angular_velocity_body_rad_s: [wx,wy,wz]}}。姿態與自轉照 build_population_campaign.py 的取法（隨機單位四元數、沿主慣量軸自轉）。
+- dynamics 沿用來源情境，再設 force_model = spec 的 force_model；approximations 要更新成正確描述（不要保留 Earth point-mass only; no third bodies 這種與事實不符的句子；改寫成 hyperbolic/comet 加日月點質量）。
+- 相機姿態：from blocks.ideal_geometry import Cameras；cams = Cameras(observers)；Rwc, off = cams.pose(np.array([t]), np.array([m]))；視軸（世界座標）= Rwc[0][:, 2]。相機姿態只隨時間旋轉，與位置無關。
+- 太陽：from adapter.solar_system import SolarSystem；kernel 路徑 = starfield manifest 所在資料夾 / read(starfield manifest)[astronomy][kernel]（照 Simulation/adapter/trajectory.py 的寫法）；solar = SolarSystem(kernel, epoch_utc, require_centers=(sun, earth, moon))；snap = solar.snapshot(round(t*fps), fps)；snap[bodies] 是 list，每項有 body_id、position_m、velocity_m_s（太陽系質心座標）。地心太陽 = sun - earth；地球的日心狀態 = earth - sun。用完 solar.close()。
+- 地球半徑 R = 6378137 m；mu 用情境的 gravity_mu_m3_s2；MU_SUN = 1.32712440018e20。
+
+orbit_families.py 要有：
+1. kepler(r, v, mu, dt) -> (r, v)：通用變數法（Curtis Alg. 3.3/3.4，Stumpff 函數），任何圓錐曲線，dt 可為負，牛頓法相對 1e-14。
+2. 各類取樣函式（傳入 random.Random 實例與必要的上下文），全部從軌道參數或物理設計產生狀態，禁止畫面偏移：
+   - leo_mixed、encounter：沿用 build_population_campaign.py 的分布；host 觀測者用 i % 觀測者數；encounter 的交會時刻範圍用 spec 的 encounter_window_s（預設 [60, min(3600, duration_s-60)]）。
+   - high_ellipse、hyperbolic、comet、debris_cloud：交會設計（見下）。
+3. 交會設計 design_point(rng, ctx, family_params)：抽 t_e（encounter_window_s 內）、觀測者 m、距離 d（range_m，預設 [50e3, 500e3]），X = 觀測者在 t_e 的位置（用 kepler 從觀測者初始狀態推）+ d × 視軸。X 必須在日照中（圓柱地影：X·ŝ > 0 或 X 到太陽方向軸的垂直距離 > R）且觀測者到 X 的線段不穿過地球；不符合就重抽，最多 200 次。
+   - high_ellipse：近地點 rp 在 [R+200km, |X|] 內，遠地點 ra 在 [42164e3, 80000e3]；a=(rp+ra)/2、p=2·rp·ra/(rp+ra)、速率由 vis-viva、v_perp = sqrt(mu·p)/|X|、v_rad = ±sqrt(v²−v_perp²)（正負隨機），切向方向是垂直 X 的隨機單位向量。
+   - hyperbolic：v_inf 在 [2e3, 8e3] m/s；速率 sqrt(v_inf² + 2mu/|X|)；方向讓近地點 ≥ R + min_perigee_alt_m（預設 1000e3）：先抽近地點 rp 在 [R+min_perigee_alt_m, |X|]（|X| 不夠高就重抽 X），由 h = sqrt(rp·(rp·v_inf² + 2mu)) 得 v_perp = h/|X|，v_rad 正負隨機。
+   - comet：同 hyperbolic 的做法但 v_inf 在 [15e3, 40e3]；算出地心狀態後，日心狀態 = 地心狀態 + 地球日心狀態（t_e 時刻）；日心 e < 1 才接受，否則重抽（最多 200 次）。elements.json 記 heliocentric_a_m、heliocentric_e。
+   - debris_cloud：母體在 X 以近圓（|v| = sqrt(mu/|X|)，方向垂直 X 的隨機單位向量）通過；母體在解體時刻 tb = breakup_time_s（≤ 0）的狀態 = kepler(母體@t_e, -(t_e − tb))；每片 = 母體@tb 加上各向同性速度增量（每軸 N(0, dv_sigma_m_s)），再用 kepler 推進 −tb 秒到 epoch。breakup_time_s > 0 時立刻丟 ValueError，訊息說明 v1 只支援 epoch 之前或當下解體（D2）。同一群的 debris_cloud_id = cloud-01、cloud-02…
+   - 所有設計出的軌道都用 kepler(狀態@t_e, −t_e) 回推到 epoch。近地點 < R+120km 的物體重抽。
+4. orbit_class 對應：leo_mixed/encounter → bound；high_ellipse → high_ellipse；hyperbolic → hyperbolic；comet → comet；debris_cloud → debris。
+
+build_scenario.py：
+- 檢查 observers.count 在 1..50、目標總數在 1..30000、fps 等於來源情境的 fps，否則 ValueError。
+- 亂數：random.Random(seed) 單一串流，依 targets 列出的順序產生；不得依賴 set 或 dict 的雜湊順序；同一 seed 的輸出檔必須逐位元相同（JSON 用固定的 separators，不含時間戳）。instance_id 從 10001 起連號。
+- scenario.json：scenario_id、seed、epoch_utc、duration_s、fps 取自 spec；用 contracts.validate 的 validate(s, 名稱, output, True) 驗證後才寫。
+- elements.json：每個目標一筆：instance_id、family、orbit_class、debris_cloud_id（或 null）、地心密切根數（a_m、e、inclination_rad、raan_rad、argp_rad；雙曲 a_m 為負）、perigee_m、specific_energy_j_kg、orbit_conditioned_encounter（bool）、encounter_epoch_s、encounter_observer、encounter_range_m，comet 多 heliocentric_a_m、heliocentric_e，debris 多 breakup_time_s。
+- build-manifest.json：contract bastion.build_scenario、spec（全文）、spec_sha256（json.dumps(spec, sort_keys=True, separators=(',',':')) 的 SHA-256）、commit（from adapter.provenance import git_state；git_state(repo 根目錄)）、seed、counts（各 family 數量）、check 結果、labels（分布參數是 inference）、camera_profile（只記錄，T11 才套用）。不要放時間戳以外會變的東西；時間戳只能放在 build-manifest，不能放在 scenario.json 或 elements.json。
+- check=True：對交會設計出來的特殊目標（high_ellipse、hyperbolic、comet、debris 群）做入鏡確認：
+  1. 在 output/_check/attempt-<k>/ 寫一份子情境（全部觀測者 + 這些特殊目標），建立 attempt 資料夾裡的 world/ 子資料夾，再呼叫 from adapter.trajectory import build as build_trajectory；build_trajectory(子情境路徑, attempt/native, duration, step=2)，duration = 最大 t_e + 60 取到 2 的倍數且不超過 spec duration_s。
+  2. from tools.run_ideal_measurements import run；run(子情境路徑, attempt/native/trajectory.bin, attempt/ideal, duration=同上整數秒)；讀 attempt/ideal/events.jsonl（每行有 observer、instance_id、first_visible_frame、last_visible_frame）。
+  3. 單一目標要有 last − first ≥ 1 的事件；碎片群只要群內任一片有。沒有的那些用同一個 rng 重新設計，再試，最多 5 次；仍失敗就丟 RuntimeError，列出失敗的目標。
+  4. 檢查結果（每次嘗試的失敗清單）寫進 build-manifest。不刪除任何檔案。
+- spec 檔內容：
+  v1-5x50.json：照 05 第 4 點的範例，epoch_utc 用 2026-10-12T00:00:00Z，duration_s 10800。
+  v1-special-orbits.json：scenario_id v1-special-orbits，seed 11，duration_s 600，5 顆觀測者；hyperbolic 2、comet 2、high_ellipse 2、debris_cloud 1 群 6 片（breakup_time_s −600、dv_sigma_m_s 30），每項 encounter_window_s [60, 540]。
+  scale-50x30000.json：scenario_id scale-50x30000，seed 3，duration_s 60，50 顆觀測者；leo_mixed 24000、encounter 6000（encounter_window_s [5, 55]）。
+- 不要執行任何 shell 指令（會被拒絕），也不要寫測試或自我檢查；檢查由呼叫者負責。
+輸出格式（繁中，200 字內）：每個新檔一行說明；最後一行列不確定項目。

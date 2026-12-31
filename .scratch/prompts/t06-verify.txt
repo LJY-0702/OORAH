@@ -1,0 +1,30 @@
+任務：新增驗收腳本 Simulation/tools/verify_resume.py，可改檔（只新增這一個檔）。被測程式還不存在（之後才實作），不要去找它們，讀完參考檔後直接寫出完整檔案。現在執行會失敗，這是預期的。
+背景：T06 讓自主世界可以中斷後續跑。規格見 05_v1執行計畫.md 的 T06 一節。參考寫法（輸出資料夾、報告結構、進度、例外處理、--report）：Simulation/tools/verify_consumer_storage.py。Python 3.13，只用 numpy 與標準函式庫。
+
+被測接口（固定，照這個寫）：
+A. 設定：from tools.run_config import load_run_config；consumer 段多一個 checkpoint_interval_s（預設 60，必須 > 0，否則 ValueError）。
+B. 執行：python Simulation/tools/run_autonomous_world.py --scenario <scenario.json> --output <新目錄> --duration <秒> --config <run-config.json>（既有）。新增 --resume <既有 run 目錄>（此時不給 --scenario、--output、--duration，全部從 run 內讀）。預設 runtime 為 Simulation/dist/runtime-autonomous-async-v6/…/BastionSim-Win64-Shipping.exe。工作目錄有未提交修改時 runner 會拒絕，所以腳本呼叫 runner 時一律加 --allow-dirty。
+C. run 目錄內：
+   - run.lock：JSON {pid, start_utc}；runner 執行期間存在。另一個 runner 對同一目錄（--output 或 --resume）啟動時，若 lock 的 pid 還活著就立刻以非 0 結束，stderr 含 lock 字樣；pid 已不存在則接手。
+   - capture/checkpoint.json：每 checkpoint_interval_s 秒牆鐘時間原子寫入：committed_captures、last_committed_world_frame、closed_events（清單）、measurement_chunks、written_utc。
+   - native-process.json：既有，含 Unreal 的 pid。
+   - 續跑完成後：manifest.json 有 status completed、resume_count（整數）、segments（清單，每段 {start_frame, end_frame}，第一段 start_frame 0）；_superseded/<續跑次數>/ 存放被取代的量測分塊、事件資料夾、scratch 與 spool；validation.json 有 passed（或與既有格式相同、可判斷通過的欄位，照 Simulation/tools/verify_streaming_events.py 的 verify 回傳值）。
+D. from tools.resume_world import plan_resume
+   plan_resume(run_dir, current_commit=None) -> dict(restart_frame, warmup_start_frame, capture_index_base, discard_events（清單）, keep_events（清單）)，只讀不改檔。current_commit 為 None 時用 git 取得。run 的 scenario.json、native/trajectory.bin、run-config.json 任一個的 SHA-256 與首次執行時記錄的不同，或 commit 不同，就 ValueError。
+
+資料（真實）：
+- 情境：--scenario 參數，預設 Simulation/outputs/t01-tracer-20261106b/scenario.json（50 觀測者 × 500 目標，事件多）。
+- 時長：--duration 預設 120；中斷時間：--kill-at 預設 60（世界模擬秒數）。
+- 設定：腳本在暫存資料夾寫一份 run-config（以 Simulation/contracts/run-config-default.json 為底，consumer.checkpoint_interval_s 改成 2），兩次執行都用它。
+- 量測表：from adapter.measurements import read_measurements（observer 為 index.json observers 名稱清單的索引，要轉成名稱再比；欄位 frame、target、pixels、u、v）。
+
+判準：
+1. config_checkpoint：load_run_config(None) 的 consumer.checkpoint_interval_s == 60；設定 0 與 −1 各自 ValueError。
+2. uninterrupted：跑一次不中斷（A），manifest status completed、resume_count 為 0 或沒有此欄。
+3. interrupted_and_lock：用 subprocess.Popen 啟動 B（輸出到暫存資料夾），輪詢 B/native/progress.json 的 elapsed_s；在 B 執行中（elapsed_s > 5 之後）用同樣參數 --resume B 啟動第二個 runner，必須在 60 秒內以非 0 結束且 stderr 含 lock（不分大小寫）；等 elapsed_s ≥ kill-at 且 B/capture/checkpoint.json 存在後，強制結束 Python（taskkill /F /T /PID）與 native-process.json 記的 Unreal pid（taskkill /F /PID，已結束就略過），確認兩個程序都不在了。
+4. resume_refusal：(a) plan_resume(B, current_commit=40 個 0) 必須 ValueError；(b) 讀出 B/run-config.json 原始位元組，在結尾加一個換行寫回，plan_resume(B) 必須 ValueError，再寫回原始位元組並確認 SHA-256 與原本相同；(c) plan_resume(B) 正常回傳，restart_frame ≤ checkpoint 的 last_committed_world_frame + 1，warmup_start_frame ≤ restart_frame。回報 plan 的內容。
+5. resumed_matches：執行 --resume B 到完成。比對 A 與 B：capture/manifest.json 的 events 依 (observer_id, first_visible_world_frame, last_visible_world_frame) 排序後完全相同；量測表的列鍵 (觀測者名稱, frame, target) 集合相同且沒有重複鍵；每個鍵的 pixels 相同；u、v 差的最大值 < 0.01 px（兩邊都是 NaN 視為相同）。B 的 manifest resume_count == 1、segments 長度 2；B/_superseded/1/ 存在；A 與 B 的 validation.json 都通過。回報事件數、列數、u/v 最大差。
+6. no_lock_left：A 與 B 完成後都沒有 run.lock。
+
+報告寫到 Simulation/docs/validation/resume.json（--report 可改），結構同 verify_consumer_storage.py；暫存放 Simulation/outputs/verify-resume-<時間戳>/；任何情況都不刪除檔案；腳本結束前確保自己啟動的程序都已結束；有 FAIL 就 sys.exit(1)。
+輸出格式（繁中，120 字內）：新增檔案路徑與行數、讀了哪些檔；最後一行列不確定項目。

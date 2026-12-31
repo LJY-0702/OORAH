@@ -1,0 +1,353 @@
+{
+  "evidence_label": "project-validated",
+  "passed": true,
+  "science_sync": {
+    "evidence_label": "project-validated",
+    "passed": true,
+    "frame_count": 300,
+    "fps": 30,
+    "video_dimensions": [
+      1024,
+      1024
+    ],
+    "video_duration_s": 10.0,
+    "scene_initializations": 1,
+    "actual_persistent_ids": {
+      "scene_actor_ids": [
+        34108,
+        34115,
+        34597,
+        34603,
+        34609
+      ],
+      "rgb_capture_actor_id": 34613,
+      "mask_capture_actor_id": 34616,
+      "rgb_render_target_id": 34768,
+      "mask_render_target_id": 34769
+    },
+    "no_pbr_material_replacement": true,
+    "one_frame_backpressure": true,
+    "first_video_frame_before_last_state": true,
+    "body_fixed_observer_camera": true,
+    "max_persistent_star_projection_error_px": 0.00037323661121945335,
+    "checked_visual_frames": [
+      {
+        "frame_index": 0,
+        "target_pixels": 7168,
+        "background_nonblack_pixels": 380424,
+        "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p3-earthshine-300\\rendered\\observer-1\\frames\\000000\\rgb_000000.png"
+      },
+      {
+        "frame_index": 150,
+        "target_pixels": 8153,
+        "background_nonblack_pixels": 374772,
+        "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p3-earthshine-300\\rendered\\observer-1\\frames\\000150\\rgb_000000.png"
+      },
+      {
+        "frame_index": 299,
+        "target_pixels": 8866,
+        "background_nonblack_pixels": 370255,
+        "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p3-earthshine-300\\rendered\\observer-1\\frames\\000299\\rgb_000000.png"
+      }
+    ],
+    "runtime_sha256": "b0a062f2262b1d1c49482cef1209a3d60f6584c887c2a006154021cec3720db6",
+    "scope": "P1/P2 bounded Earth-neighborhood run; does not accept P3 physical lighting, planetary orientations, eight-planet visuals, GUI or 50 observers"
+  },
+  "display_sync": {
+    "evidence_label": "project-validated",
+    "passed": true,
+    "frame_count": 300,
+    "fps": 30,
+    "video_dimensions": [
+      1024,
+      1024
+    ],
+    "video_duration_s": 10.0,
+    "scene_initializations": 1,
+    "actual_persistent_ids": {
+      "scene_actor_ids": [
+        34108,
+        34115,
+        34121,
+        34127,
+        34133
+      ],
+      "rgb_capture_actor_id": 34137,
+      "mask_capture_actor_id": 34140,
+      "rgb_render_target_id": 34292,
+      "mask_render_target_id": 34293
+    },
+    "no_pbr_material_replacement": true,
+    "one_frame_backpressure": true,
+    "first_video_frame_before_last_state": true,
+    "body_fixed_observer_camera": true,
+    "max_persistent_star_projection_error_px": 0.00037323661121945335,
+    "checked_visual_frames": [
+      {
+        "frame_index": 0,
+        "target_pixels": 7168,
+        "background_nonblack_pixels": 381516,
+        "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p3-catalogue-300\\rendered\\observer-1\\frames\\000000\\rgb_000000.png"
+      },
+      {
+        "frame_index": 150,
+        "target_pixels": 8153,
+        "background_nonblack_pixels": 375879,
+        "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p3-catalogue-300\\rendered\\observer-1\\frames\\000150\\rgb_000000.png"
+      },
+      {
+        "frame_index": 299,
+        "target_pixels": 8866,
+        "background_nonblack_pixels": 371378,
+        "rgb_path": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\p3-catalogue-300\\rendered\\observer-1\\frames\\000299\\rgb_000000.png"
+      }
+    ],
+    "runtime_sha256": "b0a062f2262b1d1c49482cef1209a3d60f6584c887c2a006154021cec3720db6",
+    "scope": "P1/P2 bounded Earth-neighborhood run; does not accept P3 physical lighting, planetary orientations, eight-planet visuals, GUI or 50 observers"
+  },
+  "masks_identical_to_m2x_baseline_frames": 300,
+  "earthshine_samples": 64,
+  "target_max_nearblack_fraction_before": 0.392204827136334,
+  "target_max_nearblack_fraction_after": 0.0,
+  "frame100_nearblack_before": 0.392204827136334,
+  "frame100_nearblack_after": 0.0,
+  "readable_ocean_rgb": [
+    [
+      9,
+      20,
+      34
+    ],
+    [
+      14,
+      23,
+      37
+    ]
+  ],
+  "unclipped_cloud_rgb": [
+    [
+      208,
+      208,
+      208
+    ],
+    [
+      180,
+      182,
+      181
+    ]
+  ],
+  "star_position_checks": [
+    {
+      "frame_index": 0,
+      "isolated_visible_peaks": 207,
+      "max_error_px": 0.4628809486240032,
+      "median_error_px": 0.21257696069941734,
+      "examples": [
+        {
+          "hip": 98688,
+          "expected_xy": [
+            516.1040210098053,
+            977.7803563021727
+          ],
+          "centroid_xy": [
+            515.9968632371393,
+            978.0006273525722
+          ],
+          "error_px": 0.2449533096058215
+        },
+        {
+          "hip": 93864,
+          "expected_xy": [
+            736.3377189617592,
+            991.6853756974399
+          ],
+          "centroid_xy": [
+            736.2344345616264,
+            991.4949174078779
+          ],
+          "error_px": 0.21666108873924375
+        },
+        {
+          "hip": 98162,
+          "expected_xy": [
+            538.2139313791538,
+            967.3673824670254
+          ],
+          "centroid_xy": [
+            538.0803262481463,
+            967.2607513593673
+          ],
+          "error_px": 0.1709401186144536
+        },
+        {
+          "hip": 99825,
+          "expected_xy": [
+            467.02803961203864,
+            965.0994544070327
+          ],
+          "centroid_xy": [
+            466.9942148760331,
+            965.0000000000001
+          ],
+          "error_px": 0.10504899734907111
+        },
+        {
+          "hip": 92041,
+          "expected_xy": [
+            826.3291872787352,
+            991.2018905930582
+          ],
+          "centroid_xy": [
+            826.3196496049467,
+            991.3182755066987
+          ],
+          "error_px": 0.1167750630245578
+        }
+      ],
+      "limitations": "Isolated contrast>=20, separation>=8px in this demo space region; not blended/faint sources or calibrated PSF"
+    },
+    {
+      "frame_index": 149,
+      "isolated_visible_peaks": 207,
+      "max_error_px": 0.46244902072946026,
+      "median_error_px": 0.2138767182907304,
+      "examples": [
+        {
+          "hip": 98688,
+          "expected_xy": [
+            516.1038852045092,
+            977.7803387107194
+          ],
+          "centroid_xy": [
+            515.998753117207,
+            977.9981296758106
+          ],
+          "error_px": 0.24183808685945324
+        },
+        {
+          "hip": 93864,
+          "expected_xy": [
+            736.3375703453737,
+            991.6853570166343
+          ],
+          "centroid_xy": [
+            736.23312,
+            991.49872
+          ],
+          "error_px": 0.2138767182907304
+        },
+        {
+          "hip": 98162,
+          "expected_xy": [
+            538.2137953470816,
+            967.3673653457677
+          ],
+          "centroid_xy": [
+            538.081406787998,
+            967.2594687653715
+          ],
+          "error_px": 0.17078759509229516
+        },
+        {
+          "hip": 99825,
+          "expected_xy": [
+            467.0279063060806,
+            965.0994373774924
+          ],
+          "centroid_xy": [
+            466.99710504549216,
+            965.0012406947891
+          ],
+          "error_px": 0.1029140716703993
+        },
+        {
+          "hip": 92041,
+          "expected_xy": [
+            826.3290317698263,
+            991.201871515568
+          ],
+          "centroid_xy": [
+            826.3171821305842,
+            991.3171821305841
+          ],
+          "error_px": 0.11591786698161988
+        }
+      ],
+      "limitations": "Isolated contrast>=20, separation>=8px in this demo space region; not blended/faint sources or calibrated PSF"
+    },
+    {
+      "frame_index": 299,
+      "isolated_visible_peaks": 206,
+      "max_error_px": 0.46302282157860347,
+      "median_error_px": 0.21424462843518155,
+      "examples": [
+        {
+          "hip": 98688,
+          "expected_xy": [
+            516.1037483071193,
+            977.7803213973525
+          ],
+          "centroid_xy": [
+            515.9968866749689,
+            977.9956413449564
+          ],
+          "error_px": 0.2403790512128777
+        },
+        {
+          "hip": 93864,
+          "expected_xy": [
+            736.3374207384295,
+            991.6853386311334
+          ],
+          "centroid_xy": [
+            736.2357052096569,
+            991.4942820838626
+          ],
+          "error_px": 0.21644549671577668
+        },
+        {
+          "hip": 98162,
+          "expected_xy": [
+            538.213658240917,
+            967.3673484951703
+          ],
+          "centroid_xy": [
+            538.0779636005902,
+            967.2579931136253
+          ],
+          "error_px": 0.1742745962160212
+        },
+        {
+          "hip": 99825,
+          "expected_xy": [
+            467.0277718841352,
+            965.0994206171679
+          ],
+          "centroid_xy": [
+            467.0008291873964,
+            965.0
+          ],
+          "error_px": 0.1030066406869008
+        },
+        {
+          "hip": 92041,
+          "expected_xy": [
+            826.3288753049301,
+            991.2018527396484
+          ],
+          "centroid_xy": [
+            826.3179319821368,
+            991.3179319821367
+          ],
+          "error_px": 0.1165939400243522
+        }
+      ],
+      "limitations": "Isolated contrast>=20, separation>=8px in this demo space region; not blended/faint sources or calibrated PSF"
+    }
+  ],
+  "catalogue_display_training_eligible": false,
+  "limitations": [
+    "Display checks and a grey spherical Lambert Earthshine approximation; not absolute sensor/BRDF validation",
+    "Source NASA core PBR is an illustrative model; specularColorFactor unsupported; no texture images in this source",
+    "Self-shadow, calibrated sensor response and true ocean/cloud BRDF remain unvalidated"
+  ]
+}

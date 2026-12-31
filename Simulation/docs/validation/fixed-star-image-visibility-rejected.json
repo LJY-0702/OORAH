@@ -1,0 +1,10 @@
+{
+  "evidence_kind": "project-validated",
+  "source_frame": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\population-fixedcube-events-6s-srgb\\capture\\rendered\\fleet\\events\\satellite-30\\event-000001\\rgb\\000020.png",
+  "max_rgb": 42,
+  "pixels_above_8": 1048576,
+  "event_artifacts_passed": true,
+  "scope": "fixed sky visibility and 50/500 six-second event artifacts; event truncated by test end",
+  "passed": false,
+  "invalidated_reason": "Weak visibility criterion accepted a grey background caused by out-of-face near-plane spots; superseded by black-background and star-pixel checks"
+}

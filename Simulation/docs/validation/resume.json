@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "evidence_label": "project-validated",
+  "thresholds_label": "inference",
+  "output_root": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\verify-resume-20261115T195511",
+  "scenario": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\t01-tracer-20261106b\\scenario.json",
+  "duration": 120.0,
+  "kill_at": 60.0,
+  "checks": {
+    "config_checkpoint": {
+      "value": "default_60=True, zero_rejected=True, negative_rejected=True",
+      "threshold": "load_run_config(None) has consumer.checkpoint_interval_s == 60; setting checkpoint_interval_s to 0 and -1 each raise ValueError",
+      "passed": true,
+      "detail": "load_run_config(None) consumer.checkpoint_interval_s is 60; 0 and -1 each correctly raised ValueError."
+    },
+    "uninterrupted": {
+      "value": {
+        "status": "completed",
+        "resume_count": 0
+      },
+      "threshold": "Run A completes uninterrupted; manifest status == 'completed', resume_count is 0 or absent",
+      "passed": true,
+      "detail": "Run A completed successfully; status=completed, resume_count=0."
+    },
+    "interrupted_and_lock": {
+      "value": {
+        "second_runner_rejected": true,
+        "lock_stderr_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\tools\\run_autonom",
+        "kill_elapsed_s": 60.03333333333333,
+        "checkpoint_exists": true,
+        "python_terminated": true,
+        "unreal_terminated": true
+      },
+      "threshold": "Second runner with --resume B terminates non-zero within 60s with stderr containing 'lock'; at elapsed_s >= kill-at with checkpoint.json present, Python and Unreal are killed and absent",
+      "passed": true,
+      "detail": "Second runner rejected with 'lock' in stderr; interrupted B at elapsed_s=60.0 >= 60.0; checkpoint.json verified; Python and Unreal processes killed and confirmed absent."
+    },
+    "resume_refusal": {
+      "value": {
+        "restart_frame": 1682,
+        "warmup_start_frame": 1665,
+        "capture_index_base": 4222,
+        "discard_events_count": 10,
+        "keep_events_count": 105
+      },
+      "threshold": "plan_resume(B, current_commit='0'*40) raises ValueError; tampered run-config.json raises ValueError and restores byte-identically; plan_resume(B) succeeds with restart_frame <= checkpoint last_committed_world_frame + 1 and warmup_start_frame <= restart_frame",
+      "passed": true,
+      "detail": "Mismatched commit and tampered run-config.json correctly raised ValueError; plan_resume: restart_frame=1682 (<= 1789), warmup_start_frame=1665 (<= 1682), discard_events=10, keep_events=105."
+    },
+    "resumed_matches": {
+      "value": {
+        "mask_event_count": 258,
+        "orbit_filter_flips": 7,
+        "excluded_rows_a_b": [
+          9,
+          7
+        ],
+        "brightness_diff_rows": 132,
+        "brightness_max_rel_diff": 3000000000.0,
+        "row_count": 603,
+        "max_uv_diff_px": 0.0,
+        "b_resume_count": 1,
+        "b_segments_count": 2
+      },
+      "threshold": "Run B resumed to completion; mask-level events (kept + orbit-filter rejected, keyed by observer and window) match identically; measurement table keys (obs, frame, target) match outside orbit-filter flips, no duplicates; pixels match; RGB brightness differences and orbit-filter flips reported only (user decision 2026-11-15); max |du|, |dv| < 0.01 px; B manifest resume_count == 1, segments length 2; B/_superseded/1/ exists; both A and B validation.json passed",
+      "passed": true,
+      "detail": "mask events=258 identical; orbit-filter flips (brightness near 0, report only)=7 [('satellite-30', 1826, 1837), ('satellite-30', 1935, 1946), ('satellite-30', 2035, 2048), ('satellite-30', 2044, 2057), ('satellite-30', 2247, 2260), ('satellite-30', 3382, 3395), ('satellite-30', 3391, 3404)]; rows compared=603 (excluded in flipped windows A/B=(9, 7)), pixels identical, max_uv_diff=0.000000 px; RGB brightness differs on 132 rows, max rel 3e+09 (report only, 01 todo); Run B resume_count=1, segments=2, _superseded/1/ exists; both validations passed."
+    },
+    "no_lock_left": {
+      "value": "locks_cleaned=True",
+      "threshold": "Neither Run A nor Run B has run.lock after completion",
+      "passed": true,
+      "detail": "No run.lock found in either Run A or Run B."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+重要：只用讀檔與寫檔工具完成；不要執行任何指令（python、git、powershell 都不要），你不需要先試跑。
+
+任務：實作 T07（多世界），可改檔。只能修改 Simulation/tools/run_autonomous_worlds.py（必要時可新增 Simulation/tools/worlds_state.py 放輔助函式）。不可碰其他檔（不得修改任何 verify_*.py），不得刪除任何檔案，不要寫測試或自我檢查。不准用特殊物件、改寫比較方式或任何手段繞過驗收檢查；若覺得驗收期望與規格不符，在回覆中列出。
+規格：05_v1執行計畫.md 的 T07 一節。驗收測試：Simulation/tools/verify_multi_world.py（接口 A、B 在檔頭；提示詞原文 .scratch/prompts/t07-verify.txt），請先讀並讓它通過。現有的 run_autonomous_worlds.py 已有 --scenario（可多個）、--output、--days、--duration、--config、--bug-report-dir、--parallel-worlds（只能 1 或 2），子世界失敗時呼叫 tools.write_bug_report.write_report。以下是實作細節：
+
+1. --parallel-worlds 接受正整數或 auto。auto：讀 --benchmark 指的 JSON 的 recommendations.parallel_worlds；沒給 --benchmark 時在 Simulation/outputs 下找最新修改的 bench*/benchmark.json（含子資料夾一層），找不到就 1。頂層 manifest 記 parallel_worlds（整數）與 parallel_worlds_source（cli 或 benchmark）與 benchmark 路徑。
+2. 子世界：輸出 <output>/world-NN（NN 兩位數，依 --scenario 順序從 01），指令為 sys.executable run_autonomous_world.py --scenario <絕對路徑> --output <world 目錄> --allow-dirty --bug-report-dir <dir>（有 --duration 用 --duration，否則 --days），有 --config 就傳 --config。stdout／stderr 寫到 <output>/world-NN.stdout.log、.stderr.log。每個子世界的環境變數：複製 os.environ，移除 BASTION_FAULT；若 BASTION_FAULT_WORLDS（逗號分隔的 world-NN:故障）有這個世界，就設 BASTION_FAULT 為對應的故障。
+3. 一個世界失敗時其他世界繼續跑（不要中斷佇列）；每個世界結束時記錄 world、scenario、output、status（子世界 manifest.json 的 status 為 completed 且 exit code 0 才算 completed，否則 failed）、exit_code、wall_s、resumed。失敗且 <bug-report-dir>/world-NN/BUG.md 不存在時呼叫 write_report(world 目錄, out_root=bug-report-dir)（包 try，失敗不影響其他世界）。
+4. 頂層 <output>/manifest.json 隨時以原子寫入更新（status running／completed／failed、parallel_worlds、parallel_worlds_source、worlds 清單、pending、running、wall_s、args）；全部結束後有任何 failed 就 status failed 並以 exit code 1 結束，否則 completed、exit code 0。
+5. --resume：此時 --output 指既有目錄（不建立新目錄、不需要 --scenario；scenario 從既有 manifest 的 worlds 讀）。status 為 completed 的世界不動（保留原紀錄，resumed false）；其他世界用 sys.executable run_autonomous_world.py --resume <world 目錄> --allow-dirty --bug-report-dir <dir> 重跑（不帶 --scenario、--duration、--config；子世界的環境同第 2 點規則），結束後該世界 resumed true，wall_s 為這次重跑的時間，status 依結果更新；並行數同第 1 點（可用 --parallel-worlds 覆蓋，預設沿用既有 manifest 的值）。頂層 status 依全部世界重新判定。
+6. 保留原本的 resource_note 說明；進度：每個世界開始與結束印一行（含 已完成數/總數 與百分比）。
+輸出格式（繁中，150 字內）：改了什麼；最後一行列不確定項目。

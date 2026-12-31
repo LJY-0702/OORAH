@@ -1,0 +1,32 @@
+任務：實作 T04（run 設定檔、過度不清楚篩選、CONTEXT 事件清單、渲染與理想層事件比對），可改檔。只能新增或修改下列檔：
+- Simulation/tools/run_config.py（新增）
+- Simulation/contracts/schemas/run-config-1.schema.json（新增，JSON Schema draft 2020-12）
+- Simulation/contracts/run-config-default.json（新增）
+- Simulation/tools/unclear_filter.py（新增）
+- Simulation/adapter/context_events.py（新增）
+- Simulation/tools/compare_events.py（新增）
+- Simulation/tools/filter_orbit_usable.py（修改）
+- Simulation/tools/run_autonomous_world.py（修改）
+不可碰其他檔，不得刪除任何檔案，不要寫測試或自我檢查，不要執行任何 shell 指令（會被拒絕），只用讀檔與寫檔工具。
+規格：05_v1執行計畫.md 的 T04 一節。驗收測試已寫好，接口 A 到 E 都定義在 Simulation/tools/verify_trigger_events.py 的檔頭與判準描述中（其提示詞原文在 .scratch/prompts/t04-verify.txt），請先讀並讓它通過。以下是驗收腳本沒寫到的實作細節：
+
+1. run_config.py：load_run_config 照接口 A；手動檢查型別與鍵（不可用 jsonschema）；bool 不算整數。另提供 CLI：python tools/run_config.py <檔> 印出生效設定。
+2. filter_orbit_usable.py：apply(run, min_frames=2, dry=False, min_visible_pixels=1)；lit 影格條件改成 pixels >= min_visible_pixels 且 brightness > 0（傳 min_visible_pixels 給判定；adapter/measurements.py 不能改，所以在本檔自己算 lit 影格，邏輯同 event_usability）；rejected_events 每筆加 first_frame、last_frame（事件視窗，即 frames[0] 與 frames[-1] 的 world_frame_index）。既有的刪除行為不改（這是既有清理，允許）。
+3. unclear_filter.py：照接口 B；用 shutil.move 移動；CLI：--run、--config。
+4. adapter/context_events.py：照接口 C。
+5. compare_events.py：照接口 E。演算法：
+   - 理想側每個 (observer, instance_id) 的可見影格集合 I = 該配對在 l1 的 frame（l1 只存可見列：在影像內、受光、未被地球擋）。渲染側集合 R = 量測表 pixels >= min_visible_pixels 的 frame（observer 轉 scenario 索引，instance_id 同接口 C）。
+   - 不一致影格 = (I − R) ∪ (R − I)。對這些影格算幾何（照 Simulation/blocks/ideal_geometry.py 的 IdealGeometry.evaluate 公式）：from blocks.trajectory_reader import TrajectoryReader 讀 <渲染 run>/native/trajectory.bin；N = objects 數、M = observers 數、太陽實體索引 = N+M；Cameras(scenario observers).pose(t, m) 得 Rwc 與 off；c = 觀測者位置 + off；dp = 目標 − c；相機座標 cv = Rwc 轉置乘 dp（同 evaluate 的 einsum rji,rj->ri）；u = fx·cv0/cv2 + width/2，v = fy·cv1/cv2 + height/2；range = |dp|；sunlit 與 earth_occluded 同 evaluate。
+   - 目標半徑 radius_m：scenario 的 model_packages（model_id → manifest 路徑，相對 scenario.json 所在資料夾）讀 model.json 的 dimensions_m，radius = 0.5·norm(dimensions_m)（外接球；渲染目前不依 size_m 縮放，見 05 的 D3，縮放在 T08）；objects[i].model_id 找模型，沒有 model_id 時用第一個模型。radius_px = radius_m/range·fx。
+   - 原因判定（依序取第一個成立的）：
+     I − R 的影格：subpixel（2·radius_px < 1）；orbit_filter_rejected（該影格落在 capture manifest orbit_usable_filter.rejected_events 中同 observer_id 的 [first_frame, last_frame]；舊 run 沒有 first_frame 時用 [first_visible_world_frame − pad, first_visible_world_frame + pad]，pad = capture events 的 padding_frames 或 5）；edge_partial（中心在影像內，但到最近影像邊界的距離 < radius_px + 1）；否則 unexplained。
+     R − I 的影格：earth_shadow（sunlit 為 False）；edge_partial（cv2 > 0 且中心在影像外，(u,v) 到影像矩形 [0,width]×[0,height] 的距離 ≤ radius_px + 1）；earth_limb（earth_occluded 為 True，且視線段到地心的最近距離 > R_EARTH_M − radius_m）；subpixel（2·radius_px < 1 且中心在影像內，理想層不該漏，但保留給四捨五入邊界：中心距邊界 < 1 px 時）；否則 unexplained。
+   - 事件：兩側各自用 merge_gap_frames 切事件（同接口 C 的規則；理想側用 events.jsonl 的 first/last_visible_frame）。同一配對、可見區間重疊視為 matched；只在一側的是 ideal_only / rendered_only；matched 但集合不同的是 matched_partial。每個不一致事件的 reasons = 其不一致影格原因的集合；含 unexplained 就算 unclassified_events。
+   - counts.per_camera_events = len(capture manifest events)；orbit_filter_rejected = orbit_usable_filter.rejected（沒有就 0）。
+   - 向量化處理，不要逐影格呼叫 sample；有進度輸出。CLI：--run、--ideal、--report（寫 JSON）、--min-visible-pixels、--merge-gap-frames。
+6. run_autonomous_world.py：
+   - 新增 --config（路徑，可省略）；--padding-frames、--min-orbit-frames 的 default 改成 None，給了就當 overrides（trigger.pad_frames、trigger.min_lit_frames）；新增 --min-visible-pixels（overrides trigger.min_visible_pixels）。cfg, sha = load_run_config(a.config, overrides)；之後所有用到 padding_frames、min_orbit_frames 的地方改用 cfg。
+   - consumer.finish() 之後依序：filter_orbit_usable.apply(root, cfg min_lit_frames, min_visible_pixels=cfg min_visible_pixels) → unclear_filter.apply(root, cfg unclear) → augment(root) → context_events = rendered_pair_events(root, cfg min_visible_pixels, 2·cfg pad_frames)，寫進 capture/manifest.json 的 context_events 與 context_event_definition（說明：每個觀測者 × 每個目標一個事件，可見 = pixels >= min_visible_pixels，間隔大於 merge_gap_frames 切開；錄影資料夾仍是每台相機一個，directories 指向所在資料夾）→ 既有的 verify_streaming_events。
+   - summary 加 run_config、run_config_sha256、run_config_path（字串或 None）、per_camera_events、context_events（數量）、unclear_filter；trigger 欄維持；padding_frames 用 cfg 值。
+   - 其餘行為不變。
+輸出格式（繁中，150 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

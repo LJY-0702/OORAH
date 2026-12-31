@@ -1,0 +1,11 @@
+{
+  "evidence_label": "project-validated",
+  "frames": 30,
+  "aperture": "7x7 projected catalogue rays, sky ROI x>700 y<300",
+  "stars_measured": 7,
+  "median_flux_cv": 0.2999527063048477,
+  "max_flux_cv": 0.40551189158169537,
+  "temporal_AA": false,
+  "physical_scintillation_not_modelled": true,
+  "scope": "measured display variation; does not isolate all causes or measure sensor flux"
+}

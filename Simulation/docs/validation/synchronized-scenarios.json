@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source_supported": "Existing source references/assets retained; see SOURCE_CREDITS.md",
+  "inference": "Synthetic close-range initial states and truth-based ideal pointing; no association algorithm or real-sensor accuracy claim",
+  "project_validated": {
+    "rotation_three_views": {
+      "output": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\rotation-three-observers-m17",
+      "worldstate_sha256": "ab3d7cc2afd5684e923f57a35bdd913a6a1670b9acac66a2d5815645cd8d9fcf",
+      "runtime_sha256": "0b1cd856df8275ad3a034eca669c3cf58ac1aa2cde07deadfa6a3abbf664a34d",
+      "instance_ids": [
+        3101
+      ],
+      "views": {
+        "observer-1": {
+          "frames": 300,
+          "video": "rendered/observer-1/preview.mp4",
+          "video_sha256": "67b3e2cae62e9b16a84cafe44a2af6922189690cf70db8a4d268b0333b45406d",
+          "replay_seconds": 333.021,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 9.966666666666667
+        },
+        "observer-2": {
+          "frames": 300,
+          "video": "rendered/observer-2/preview.mp4",
+          "video_sha256": "2c4ec2d0a81eaf74262972da436a011192bb842b2513ba3595e26b9b2a6ac1ed",
+          "replay_seconds": 319.693,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 9.966666666666667
+        },
+        "observer-3": {
+          "frames": 300,
+          "video": "rendered/observer-3/preview.mp4",
+          "video_sha256": "19fc3e13b1e71c45d434c3f3e26ecec31f55cc106948fb61a2ee0736a9375c7f",
+          "replay_seconds": 321.113,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 9.966666666666667
+        }
+      },
+      "instance_id": 3101,
+      "accumulated_rotation_rad": 5.481666666662334,
+      "expected_rotation_rad": 5.481666666666667,
+      "visible_bbox_extent_change_pixels": {
+        "observer-1": 61,
+        "observer-2": 67,
+        "observer-3": 60
+      }
+    },
+    "similar_objects_crossing": {
+      "output": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\similar-objects-crossing-m17",
+      "worldstate_sha256": "0af37aa6d9ca1262d1b57c9a679ee1cbad1f517a4ffa0e33886213c1e57a8559",
+      "runtime_sha256": "0b1cd856df8275ad3a034eca669c3cf58ac1aa2cde07deadfa6a3abbf664a34d",
+      "instance_ids": [
+        4101,
+        4102
+      ],
+      "views": {
+        "observer-1": {
+          "frames": 300,
+          "video": "rendered/observer-1/preview.mp4",
+          "video_sha256": "7c9b2ee41812852607afbaf60f965e0b0902fa7fdf1a93d26b2e3648937f32cf",
+          "replay_seconds": 317.711,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 9.966666666666667
+        }
+      },
+      "first_last_center_x_difference_pixels": [
+        -133.0215020098762,
+        132.13633720279367
+      ],
+      "crossing_frame": 150,
+      "crossing_time_s": 5.0,
+      "minimum_center_spacing_m": 5.999866766354472,
+      "endpoint_visible_pixels": [
+        [
+          1495,
+          907
+        ],
+        [
+          1430,
+          947
+        ]
+      ]
+    },
+    "two_view_selection": {
+      "output": "C:\\Users\\USER\\Desktop\\BASTION\\Simulation\\outputs\\two-view-m16-smoke",
+      "worldstate_sha256": "b6119e2be5094ba3e9dde8c425fc7b3ab7bdb747dc60573f363985d45c2ad9f2",
+      "runtime_sha256": "0b1cd856df8275ad3a034eca669c3cf58ac1aa2cde07deadfa6a3abbf664a34d",
+      "instance_ids": [
+        3101
+      ],
+      "views": {
+        "observer-1": {
+          "frames": 1,
+          "video": "rendered/observer-1/preview.mp4",
+          "video_sha256": "4f5cce190c565f303a2201eabb259e7ff0aab7639cdcc1a8f1b0491c3d760978",
+          "replay_seconds": 6.71,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 0.0
+        },
+        "observer-3": {
+          "frames": 1,
+          "video": "rendered/observer-3/preview.mp4",
+          "video_sha256": "45b018a3e4b392160551bdcfb2fadb3246f7709bb50c103d31dd78ddafa5f176",
+          "replay_seconds": 4.595,
+          "first_timestamp_s": 0.0,
+          "last_timestamp_s": 0.0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "512x512 acceptance; 1024x1024 five-case scale remains M19",
+    "Invisible targets retain truth; geometric visibility-reason classification remains M18"
+  ]
+}

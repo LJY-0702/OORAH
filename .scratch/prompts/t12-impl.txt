@@ -1,0 +1,37 @@
+任務：實作 T12（量測表真值欄位），可改檔。只能新增或修改下列檔：
+- Simulation/blocks/truth_columns.py（新增）
+- Simulation/tools/augment_measurements.py（新增）
+- Simulation/adapter/measurements.py（只改 read_measurements 與 MeasurementWriter.close 寫 index.json 的部分）
+- Simulation/blocks/ideal_geometry.py（只改 IdealGeometry.evaluate 回傳的欄位）
+- Simulation/tools/run_ideal_measurements.py（只改 TRUTH_TYPES 與傳入 size/albedo 的地方）
+- Simulation/tools/run_autonomous_world.py（只加一行呼叫 augment）
+不可碰其他檔，不得刪除檔案。規格：02_架構與資料規格.md 的「量測表的真值欄位」一節（欄位定義與視星等公式，請照抄公式）；05_v1執行計畫.md 的 T12 一節。驗收測試已寫好，請讀並讓它通過：Simulation/tools/verify_truth_columns.py。
+
+1. blocks/truth_columns.py（純 numpy，向量化，不用 Python 逐筆迴圈）：
+   模組常數 R_EARTH_M = 6378137.0、M_SUN = -26.77（註解寫來源：arXiv 2603.21859 第 3.1 節 Eq. 4、5，m☉ 引 Willmer 2018）。
+   def truth_columns(obs_pos, obs_vel, tgt_pos, tgt_vel, sun_pos, size_m, albedo) -> dict：輸入 (N,3) 與 (N,)；回傳 phase_angle_rad、in_eclipse（bool）、sun_angle_rad、earth_limb_angle_rad、angular_rate_rad_s、apparent_mag、size_m，都是 (N,)。
+   - 夾角一律用 arccos(clip(cos, -1, 1))。
+   - in_eclipse：ŝ = sun_pos/|sun_pos|；along = tgt·ŝ；perp = |tgt − along·ŝ|；in_eclipse = (along < 0) & (perp < R)。
+   - earth_limb_angle_rad = 視線 l = tgt − obs 與 −obs 的夾角 − arcsin(R/|obs|)。
+   - angular_rate = |dv − (dv·l̂)l̂| / |l|，dv = tgt_vel − obs_vel。
+   - apparent_mag：F = 2/(3π²)·((π−Φ)cosΦ + sinΦ)；m = M_SUN − 2.5·log10(albedo·π·(size_m/2)²·F) + 5·log10(|l|)；in_eclipse 或 albedo/size 為 NaN 或對數引數 ≤ 0 時為 NaN（用 np.errstate 抑制警告）。
+   - 模組 docstring 寫明簡化：圓柱地影；太陽到目標固定 1 AU；不含地球反照光與鏡面反射。
+2. tools/augment_measurements.py：
+   def augment(run_dir, scenario_path=None) -> dict。run_dir 有 scenario.json、native/trajectory.bin、capture/measurements/（index.json、measurements-000001.npz…，index.json 的 chunks 是分塊數）。scenario_path 給了就用它，否則用 run_dir/scenario.json。
+   - 量測表欄位（真實資料）：observer、frame、t（秒）、target（mask value = objects 索引 + 1）、u、v、pixels、aux_pixels、brightness、bbox、obs_pos_m、obs_vel_m_s、obs_quat_xyzw、tgt_pos_m、tgt_vel_m_s。
+   - 太陽：from blocks.trajectory_reader import TrajectoryReader；reader = TrajectoryReader(trajectory.bin)；太陽的實體索引 = len(objects) + len(observers)；sun_pos, _ = reader.sample(t, np.full(t.shape, 太陽索引))，t 是該分塊的 t 欄（一維陣列），回傳 (N,3)。用完 reader.close()。
+   - size_m、albedo：依 target 取 objects[target-1] 的 size_m、albedo；物體沒有這兩欄就填 NaN（星等因此為 NaN），並在摘要記錄缺少的物體數。
+   - 每個分塊：讀 npz → 算 truth_columns（obs_pos_m、obs_vel_m_s、tgt_pos_m、tgt_vel_m_s、sun_pos、size_m、albedo）→ 加上這 7 欄與 instance_id（objects[target-1][instance_id]，int64）→ 寫到同目錄的暫存檔（檔名以 .tmp.npz 結尾）再 os.replace 覆蓋原分塊。已經 augment 過的表再跑一次會重新計算並覆蓋同名欄位。
+   - index.json：table_version = 2；columns 加上新欄名（不重複）；truth_columns = dict(source=blocks.truth_columns, magnitude_formula=arXiv 2603.21859 Eq.4-5 p=1, m_sun=-26.77, simplifications=[...])。
+   - 有進度輸出（第 i/N 分塊與百分比）；回傳摘要 dict（chunks、rows、missing_physical_objects）。
+   - CLI：py -B Simulation/tools/augment_measurements.py --run <dir> [--scenario <json>]，印出摘要 JSON。
+3. adapter/measurements.py：
+   - MeasurementWriter.close() 寫的 index.json 加 table_version: 1（之後由 augment 升為 2）。
+   - read_measurements：照舊讀所有分塊的所有欄位（各分塊欄位相同才串接）；回傳的 dict 加 table_version（index.json 沒有就視為 1）。其他函式不動。
+4. blocks/ideal_geometry.py 的 IdealGeometry.evaluate：
+   - __init__ 讀 scenario objects 的 size_m、albedo 成兩個陣列（缺少的填 NaN），存成 self.size_m、self.albedo。
+   - evaluate 在現有輸出 dict（out）加上 truth_columns(c, vc, po, vo, ps, self.size_m[n], self.albedo[n]) 的 7 個欄位（c 是相機中心、vc 觀測者速度、po/vo 目標、ps 太陽，這些變數已經在函式裡）。現有欄位一律不動（包括 phase_rad、sunlit、earth_occluded）。
+5. tools/run_ideal_measurements.py：TRUTH_TYPES 加 phase_angle_rad、sun_angle_rad、earth_limb_angle_rad、angular_rate_rad_s、apparent_mag、size_m 為 <f8，in_eclipse 為 ?（bool）。其他不動。
+6. tools/run_autonomous_world.py：在 consumer.finish() 與 filter 之後、寫 summary 之前，呼叫 from tools.augment_measurements import augment；truth_aug = augment(root)，並把 truth_aug 放進 summary 的 truth_columns 欄位。
+7. 不要執行任何 shell 指令（會被拒絕），不要寫測試或自我檢查；檢查由呼叫者負責。
+輸出格式（繁中，150 字內）：每個檔改了什麼（各一行）；最後一行列不確定項目。

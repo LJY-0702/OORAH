@@ -1,0 +1,1002 @@
+{
+  "evidence_label": "project-validated",
+  "implementation_gate_passed": true,
+  "max_transform_disagreement_arcsec": 0.000490350437977151,
+  "gate_arcsec": 1,
+  "sample_hip_ids": [
+    30438,
+    91262,
+    24436,
+    97649,
+    21421,
+    65474,
+    37826,
+    102098,
+    49669,
+    33579,
+    61084,
+    85927,
+    25336,
+    25428,
+    45238,
+    26311,
+    109268,
+    39953,
+    62956,
+    2021
+  ],
+  "comparisons": [
+    {
+      "hip": 30438,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 90.82018446852634,
+      "residual_arcsec": 0.00028398949464774286,
+      "in_gate": true
+    },
+    {
+      "hip": 91262,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 88.5852510145156,
+      "residual_arcsec": 0.00023484251291374752,
+      "in_gate": true
+    },
+    {
+      "hip": 24436,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 116.55022376264726,
+      "residual_arcsec": 0.0002192064676181255,
+      "in_gate": true
+    },
+    {
+      "hip": 97649,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 101.72428066378465,
+      "residual_arcsec": 0.00016348774668494245,
+      "in_gate": true
+    },
+    {
+      "hip": 21421,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 128.3070733802305,
+      "residual_arcsec": 0.00018642476822231413,
+      "in_gate": true
+    },
+    {
+      "hip": 65474,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 5.89545007485243,
+      "residual_arcsec": 2.134608921656078e-06,
+      "in_gate": false
+    },
+    {
+      "hip": 37826,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 85.13091242386861,
+      "residual_arcsec": 0.000403782308694127,
+      "in_gate": true
+    },
+    {
+      "hip": 102098,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 111.52176051263449,
+      "residual_arcsec": 0.0001628133689791075,
+      "in_gate": true
+    },
+    {
+      "hip": 49669,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 48.48693397620227,
+      "residual_arcsec": 1.1689471430742267e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 33579,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 88.46827013061127,
+      "residual_arcsec": 0.0003340231006029634,
+      "in_gate": true
+    },
+    {
+      "hip": 61084,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 50.442454421479475,
+      "residual_arcsec": 0.0004834452495623216,
+      "in_gate": true
+    },
+    {
+      "hip": 85927,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 66.99934783441495,
+      "residual_arcsec": 0.0002921071267463197,
+      "in_gate": true
+    },
+    {
+      "hip": 25336,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 116.09811756409778,
+      "residual_arcsec": 0.00022968154460206117,
+      "in_gate": true
+    },
+    {
+      "hip": 25428,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 115.60825746630637,
+      "residual_arcsec": 0.00023482358208236877,
+      "in_gate": true
+    },
+    {
+      "hip": 45238,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 72.75623500421734,
+      "residual_arcsec": 0.0003471352908973038,
+      "in_gate": true
+    },
+    {
+      "hip": 26311,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 112.47448786244466,
+      "residual_arcsec": 0.0002407800611714191,
+      "in_gate": true
+    },
+    {
+      "hip": 109268,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 112.89030477803087,
+      "residual_arcsec": 0.00013192399137746614,
+      "in_gate": true
+    },
+    {
+      "hip": 39953,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 74.24655052747094,
+      "residual_arcsec": 0.0003897971648043266,
+      "in_gate": true
+    },
+    {
+      "hip": 62956,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 63.20031427925725,
+      "residual_arcsec": 0.000490350291461971,
+      "in_gate": true
+    },
+    {
+      "hip": 2021,
+      "observer": "observer-1",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 95.36544339194727,
+      "residual_arcsec": 0.0002132640105200392,
+      "in_gate": true
+    },
+    {
+      "hip": 30438,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 90.82093876264942,
+      "residual_arcsec": 0.0001315659630170085,
+      "in_gate": true
+    },
+    {
+      "hip": 91262,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 88.58018016861442,
+      "residual_arcsec": 8.334157167284753e-07,
+      "in_gate": true
+    },
+    {
+      "hip": 24436,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 116.55321328272245,
+      "residual_arcsec": 3.147536705335423e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 97649,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 101.71809657771203,
+      "residual_arcsec": 1.9800904213168147e-06,
+      "in_gate": true
+    },
+    {
+      "hip": 21421,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 128.31030898100198,
+      "residual_arcsec": 6.353000060109789e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 65474,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 5.892698838253316,
+      "residual_arcsec": 0.0003840692447766897,
+      "in_gate": false
+    },
+    {
+      "hip": 37826,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 85.1327783091806,
+      "residual_arcsec": 9.12014919974891e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 102098,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 111.51682239771779,
+      "residual_arcsec": 0.00048356098241969736,
+      "in_gate": true
+    },
+    {
+      "hip": 49669,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 48.488974755051515,
+      "residual_arcsec": 0.0001516481061921856,
+      "in_gate": true
+    },
+    {
+      "hip": 33579,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 88.47017601296822,
+      "residual_arcsec": 7.611907758784196e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 61084,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 50.44133785586028,
+      "residual_arcsec": 0.00028550943361500694,
+      "in_gate": true
+    },
+    {
+      "hip": 85927,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 66.9945591013636,
+      "residual_arcsec": 6.669643123056759e-07,
+      "in_gate": true
+    },
+    {
+      "hip": 25336,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 116.1011728743533,
+      "residual_arcsec": 2.4364453431380858e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 25428,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 115.61070396807881,
+      "residual_arcsec": 7.134892731689388e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 45238,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 72.75569179185115,
+      "residual_arcsec": 0.00020862642607248237,
+      "in_gate": true
+    },
+    {
+      "hip": 26311,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 112.47745037615948,
+      "residual_arcsec": 1.285531805972493e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 109268,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 112.88630843688502,
+      "residual_arcsec": 0.0003711453973059952,
+      "in_gate": true
+    },
+    {
+      "hip": 39953,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 74.24749246764732,
+      "residual_arcsec": 0.000137863702184655,
+      "in_gate": true
+    },
+    {
+      "hip": 62956,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 63.198946869373636,
+      "residual_arcsec": 0.0003027679522843381,
+      "in_gate": true
+    },
+    {
+      "hip": 2021,
+      "observer": "observer-2",
+      "timestamp_s": 0,
+      "solar_elongation_deg": 95.3635081463235,
+      "residual_arcsec": 0.0002621303741994356,
+      "in_gate": true
+    },
+    {
+      "hip": 30438,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 90.82019847092201,
+      "residual_arcsec": 0.0002839896012784249,
+      "in_gate": true
+    },
+    {
+      "hip": 91262,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 88.58522392757095,
+      "residual_arcsec": 0.00023484255418413296,
+      "in_gate": true
+    },
+    {
+      "hip": 24436,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 116.55027049033663,
+      "residual_arcsec": 0.00021920652031644813,
+      "in_gate": true
+    },
+    {
+      "hip": 97649,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 101.72423107138285,
+      "residual_arcsec": 0.00016348794342435521,
+      "in_gate": true
+    },
+    {
+      "hip": 21421,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 128.30713020657754,
+      "residual_arcsec": 0.00018642490942161945,
+      "in_gate": true
+    },
+    {
+      "hip": 65474,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 5.895396427583081,
+      "residual_arcsec": 2.1346444696496625e-06,
+      "in_gate": false
+    },
+    {
+      "hip": 37826,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 85.13096928055046,
+      "residual_arcsec": 0.000403782477597202,
+      "in_gate": true
+    },
+    {
+      "hip": 102098,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 111.52173947366792,
+      "residual_arcsec": 0.0001628136436056283,
+      "in_gate": true
+    },
+    {
+      "hip": 49669,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 48.486991222874174,
+      "residual_arcsec": 1.1689427600449365e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 33579,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 88.46830586149814,
+      "residual_arcsec": 0.00033402319295232965,
+      "in_gate": true
+    },
+    {
+      "hip": 61084,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 50.44243866454217,
+      "residual_arcsec": 0.0004834453405157296,
+      "in_gate": true
+    },
+    {
+      "hip": 85927,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 66.9992925286459,
+      "residual_arcsec": 0.00029210728108324967,
+      "in_gate": true
+    },
+    {
+      "hip": 25336,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 116.09817176236012,
+      "residual_arcsec": 0.00022968171131241565,
+      "in_gate": true
+    },
+    {
+      "hip": 25428,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 115.6083144045827,
+      "residual_arcsec": 0.00023482368305129814,
+      "in_gate": true
+    },
+    {
+      "hip": 45238,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 72.75623068990132,
+      "residual_arcsec": 0.0003471353651256374,
+      "in_gate": true
+    },
+    {
+      "hip": 26311,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 112.4745390211773,
+      "residual_arcsec": 0.00024078016997120975,
+      "in_gate": true
+    },
+    {
+      "hip": 109268,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 112.89025854229627,
+      "residual_arcsec": 0.00013192402713841142,
+      "in_gate": true
+    },
+    {
+      "hip": 39953,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 74.2465704479524,
+      "residual_arcsec": 0.0003897972554655195,
+      "in_gate": true
+    },
+    {
+      "hip": 62956,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 63.20033801284303,
+      "residual_arcsec": 0.000490350437977151,
+      "in_gate": true
+    },
+    {
+      "hip": 2021,
+      "observer": "observer-1",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 95.36541950618218,
+      "residual_arcsec": 0.00021326413662399866,
+      "in_gate": true
+    },
+    {
+      "hip": 30438,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 90.8209527643911,
+      "residual_arcsec": 0.00013156596860466378,
+      "in_gate": true
+    },
+    {
+      "hip": 91262,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 88.58015308132697,
+      "residual_arcsec": 8.334290449207514e-07,
+      "in_gate": true
+    },
+    {
+      "hip": 24436,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 116.55326001015041,
+      "residual_arcsec": 3.1475310583685756e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 97649,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 101.71804698529384,
+      "residual_arcsec": 1.9799874112723023e-06,
+      "in_gate": true
+    },
+    {
+      "hip": 21421,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 128.31036580753212,
+      "residual_arcsec": 6.35299386154121e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 65474,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 5.892645198002305,
+      "residual_arcsec": 0.00038406921058708543,
+      "in_gate": false
+    },
+    {
+      "hip": 37826,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 85.13283516580135,
+      "residual_arcsec": 9.12016063527466e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 102098,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 111.51680135707349,
+      "residual_arcsec": 0.0004835611840699759,
+      "in_gate": true
+    },
+    {
+      "hip": 49669,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 48.48903200172942,
+      "residual_arcsec": 0.00015164810588519327,
+      "in_gate": true
+    },
+    {
+      "hip": 33579,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 88.4702117436988,
+      "residual_arcsec": 7.61190537635893e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 61084,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 50.44132210113199,
+      "residual_arcsec": 0.00028550950656748504,
+      "in_gate": true
+    },
+    {
+      "hip": 85927,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 66.99450379566943,
+      "residual_arcsec": 6.671916639718176e-07,
+      "in_gate": true
+    },
+    {
+      "hip": 25336,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 116.10122707276547,
+      "residual_arcsec": 2.4364352734020143e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 25428,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 115.61076090617472,
+      "residual_arcsec": 7.13489979749574e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 45238,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 72.75568747791773,
+      "residual_arcsec": 0.000208626468270204,
+      "in_gate": true
+    },
+    {
+      "hip": 26311,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 112.47750153491494,
+      "residual_arcsec": 1.2855247335323453e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 109268,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 112.88626219965302,
+      "residual_arcsec": 0.00037114543273304165,
+      "in_gate": true
+    },
+    {
+      "hip": 39953,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 74.24751238842781,
+      "residual_arcsec": 0.00013786376437110816,
+      "in_gate": true
+    },
+    {
+      "hip": 62956,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 63.198970603904776,
+      "residual_arcsec": 0.000302767917889327,
+      "in_gate": true
+    },
+    {
+      "hip": 2021,
+      "observer": "observer-2",
+      "timestamp_s": 5,
+      "solar_elongation_deg": 95.3634842593214,
+      "residual_arcsec": 0.0002621303913227712,
+      "in_gate": true
+    },
+    {
+      "hip": 30438,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 90.82021247343005,
+      "residual_arcsec": 0.00028398956022825735,
+      "in_gate": true
+    },
+    {
+      "hip": 91262,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 88.58519684040856,
+      "residual_arcsec": 0.00023484245574966357,
+      "in_gate": true
+    },
+    {
+      "hip": 24436,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 116.55031721839397,
+      "residual_arcsec": 0.0002192065259810258,
+      "in_gate": true
+    },
+    {
+      "hip": 97649,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 101.72418147857744,
+      "residual_arcsec": 0.00016348764221736946,
+      "in_gate": true
+    },
+    {
+      "hip": 21421,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 128.30718703338303,
+      "residual_arcsec": 0.00018642487968988406,
+      "in_gate": true
+    },
+    {
+      "hip": 65474,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 5.895342779947981,
+      "residual_arcsec": 2.1346097225867073e-06,
+      "in_gate": false
+    },
+    {
+      "hip": 37826,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 85.13102613769169,
+      "residual_arcsec": 0.0004037824039392387,
+      "in_gate": true
+    },
+    {
+      "hip": 102098,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 111.52171843451184,
+      "residual_arcsec": 0.00016281357032464682,
+      "in_gate": true
+    },
+    {
+      "hip": 49669,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 48.48704847000853,
+      "residual_arcsec": 1.1689502029105977e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 33579,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 88.4683415926746,
+      "residual_arcsec": 0.00033402314040580967,
+      "in_gate": true
+    },
+    {
+      "hip": 61084,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 50.4424229075213,
+      "residual_arcsec": 0.0004834453059180428,
+      "in_gate": true
+    },
+    {
+      "hip": 85927,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 66.99923722243172,
+      "residual_arcsec": 0.00029210728079210246,
+      "in_gate": true
+    },
+    {
+      "hip": 25336,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 116.09822596105745,
+      "residual_arcsec": 0.00022968160186491053,
+      "in_gate": true
+    },
+    {
+      "hip": 25428,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 115.6083713433187,
+      "residual_arcsec": 0.0002348235820332127,
+      "in_gate": true
+    },
+    {
+      "hip": 45238,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 72.75622637556812,
+      "residual_arcsec": 0.0003471353399393656,
+      "in_gate": true
+    },
+    {
+      "hip": 26311,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 112.4745901803185,
+      "residual_arcsec": 0.00024078009553215197,
+      "in_gate": true
+    },
+    {
+      "hip": 109268,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 112.89021230617972,
+      "residual_arcsec": 0.0001319238970337588,
+      "in_gate": true
+    },
+    {
+      "hip": 39953,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 74.246590368609,
+      "residual_arcsec": 0.00038979727153167843,
+      "in_gate": true
+    },
+    {
+      "hip": 62956,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 63.20036174664444,
+      "residual_arcsec": 0.0004903503606527323,
+      "in_gate": true
+    },
+    {
+      "hip": 2021,
+      "observer": "observer-1",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 95.3653956202197,
+      "residual_arcsec": 0.00021326410209051197,
+      "in_gate": true
+    },
+    {
+      "hip": 30438,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 90.82096676624515,
+      "residual_arcsec": 0.00013156601194348562,
+      "in_gate": true
+    },
+    {
+      "hip": 91262,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 88.58012599382177,
+      "residual_arcsec": 8.334845085330536e-07,
+      "in_gate": true
+    },
+    {
+      "hip": 24436,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 116.55330673794634,
+      "residual_arcsec": 3.147537364192501e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 97649,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 101.71799739247199,
+      "residual_arcsec": 1.979903257844915e-06,
+      "in_gate": true
+    },
+    {
+      "hip": 21421,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 128.31042263452068,
+      "residual_arcsec": 6.353001481902068e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 65474,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 5.892591557385756,
+      "residual_arcsec": 0.00038406917639748143,
+      "in_gate": false
+    },
+    {
+      "hip": 37826,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 85.13289202288153,
+      "residual_arcsec": 9.120158473703764e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 102098,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 111.51678031623963,
+      "residual_arcsec": 0.0004835611974557312,
+      "in_gate": true
+    },
+    {
+      "hip": 49669,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 48.48908924886984,
+      "residual_arcsec": 0.00015164819799839808,
+      "in_gate": true
+    },
+    {
+      "hip": 33579,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 88.47024747471897,
+      "residual_arcsec": 7.611911813729768e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 61084,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 50.44130634632014,
+      "residual_arcsec": 0.00028550948438086385,
+      "in_gate": true
+    },
+    {
+      "hip": 85927,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 66.9944484895301,
+      "residual_arcsec": 6.671285122790078e-07,
+      "in_gate": true
+    },
+    {
+      "hip": 25336,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 116.10128127161258,
+      "residual_arcsec": 2.436441241660149e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 25428,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 115.61081784473035,
+      "residual_arcsec": 7.134899337928796e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 45238,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 72.75568316396715,
+      "residual_arcsec": 0.00020862641005907638,
+      "in_gate": true
+    },
+    {
+      "hip": 26311,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 112.47755269407892,
+      "residual_arcsec": 1.2855308181015475e-05,
+      "in_gate": true
+    },
+    {
+      "hip": 109268,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 112.88621596203915,
+      "residual_arcsec": 0.00037114546090609234,
+      "in_gate": true
+    },
+    {
+      "hip": 39953,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 74.24753230938344,
+      "residual_arcsec": 0.00013786375149311262,
+      "in_gate": true
+    },
+    {
+      "hip": 62956,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 63.19899433865156,
+      "residual_arcsec": 0.0003027678717661703,
+      "in_gate": true
+    },
+    {
+      "hip": 2021,
+      "observer": "observer-2",
+      "timestamp_s": 10,
+      "solar_elongation_deg": 95.3634603721219,
+      "residual_arcsec": 0.0002621303585967918,
+      "in_gate": true
+    }
+  ],
+  "hip2021_hyg_j2000_source_discrepancy_arcsec": 15.140219874707112,
+  "source_sha256": {
+    "hipparcos.fits": "35825e9c14fc972829b3a24df3777aca097359b833f7f1c8713395d93f3d05c9",
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+  },
+  "limitations": [
+    "shared catalogue/kernel; agreement does not prove absolute sky accuracy",
+    "missing radial velocities assumed zero in both implementations",
+    "catalogue covariance retained but not yet propagated",
+    "this numerical check does not exercise Unreal; see separate star-projection.json and integrated sky smoke",
+    "source data CC BY-NC 3.0 IGO, Credit ESA; not unrestricted commercial data"
+  ]
+}
